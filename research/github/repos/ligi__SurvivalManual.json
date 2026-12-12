@@ -1,0 +1,53 @@
+{
+ "full_name": "ligi/SurvivalManual",
+ "description": "Libre Survival Manual for Android with offline in mind",
+ "html_url": "https://github.com/ligi/SurvivalManual",
+ "homepage": "https://survivalmanual.github.io/",
+ "language": "Kotlin",
+ "stargazers_count": 1337,
+ "forks_count": 161,
+ "open_issues_count": 91,
+ "created_at": "2016-09-16T18:47:11Z",
+ "pushed_at": "2025-09-03T20:07:58Z",
+ "updated_at": "2026-12-12T00:27:15Z",
+ "archived": false,
+ "disabled": false,
+ "is_template": false,
+ "default_branch": "master",
+ "topics": [
+  "android",
+  "android-application",
+  "kotlin",
+  "kotlin-android",
+  "survival",
+  "survival-manual"
+ ],
+ "license": {
+  "key": "gpl-3.0",
+  "name": "GNU General Public License v3.0",
+  "spdx_id": "GPL-3.0",
+  "url": "https://api.github.com/licenses/gpl-3.0",
+  "node_id": "MDc6TGljZW5zZTk="
+ },
+ "owner": {
+  "login": "ligi",
+  "id": 111600,
+  "node_id": "MDQ6VXNlcjExMTYwMA==",
+  "avatar_url": "https://avatars.githubusercontent.com/u/111600?v=4",
+  "gravatar_id": "",
+  "url": "https://api.github.com/users/ligi",
+  "html_url": "https://github.com/ligi",
+  "followers_url": "https://api.github.com/users/ligi/followers",
+  "following_url": "https://api.github.com/users/ligi/following{/other_user}",
+  "gists_url": "https://api.github.com/users/ligi/gists{/gist_id}",
+  "starred_url": "https://api.github.com/users/ligi/starred{/owner}{/repo}",
+  "subscriptions_url": "https://api.github.com/users/ligi/subscriptions",
+  "organizations_url": "https://api.github.com/users/ligi/orgs",
+  "repos_url": "https://api.github.com/users/ligi/repos",
+  "events_url": "https://api.github.com/users/ligi/events{/privacy}",
+  "received_events_url": "https://api.github.com/users/ligi/received_events",
+  "type": "User",
+  "user_view_type": "public",
+  "site_admin": false
+ }
+}

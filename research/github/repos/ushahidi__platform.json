@@ -1,0 +1,48 @@
+{
+ "full_name": "ushahidi/platform",
+ "description": "Ushahidi Platform API version 3+",
+ "html_url": "https://github.com/ushahidi/platform",
+ "homepage": "http://ushahidi.com",
+ "language": "PHP",
+ "stargazers_count": 736,
+ "forks_count": 508,
+ "open_issues_count": 19,
+ "created_at": "2012-10-08T15:40:14Z",
+ "pushed_at": "2026-11-27T11:39:03Z",
+ "updated_at": "2026-12-11T17:17:41Z",
+ "archived": false,
+ "disabled": false,
+ "is_template": false,
+ "default_branch": "develop",
+ "topics": [
+  "hacktoberfest"
+ ],
+ "license": {
+  "key": "other",
+  "name": "Other",
+  "spdx_id": "NOASSERTION",
+  "url": null,
+  "node_id": "MDc6TGljZW5zZTA="
+ },
+ "owner": {
+  "login": "ushahidi",
+  "id": 16959,
+  "node_id": "MDEyOk9yZ2FuaXphdGlvbjE2OTU5",
+  "avatar_url": "https://avatars.githubusercontent.com/u/16959?v=4",
+  "gravatar_id": "",
+  "url": "https://api.github.com/users/ushahidi",
+  "html_url": "https://github.com/ushahidi",
+  "followers_url": "https://api.github.com/users/ushahidi/followers",
+  "following_url": "https://api.github.com/users/ushahidi/following{/other_user}",
+  "gists_url": "https://api.github.com/users/ushahidi/gists{/gist_id}",
+  "starred_url": "https://api.github.com/users/ushahidi/starred{/owner}{/repo}",
+  "subscriptions_url": "https://api.github.com/users/ushahidi/subscriptions",
+  "organizations_url": "https://api.github.com/users/ushahidi/orgs",
+  "repos_url": "https://api.github.com/users/ushahidi/repos",
+  "events_url": "https://api.github.com/users/ushahidi/events{/privacy}",
+  "received_events_url": "https://api.github.com/users/ushahidi/received_events",
+  "type": "Organization",
+  "user_view_type": "public",
+  "site_admin": false
+ }
+}

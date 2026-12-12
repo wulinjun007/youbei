@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>资源 · 开源项目与全球官方资源 · 有备（工作名）原型</title>
+<meta name="description" content="与本项目相关的开源项目、各国官方备灾资源，以及使用这些材料时要注意的局限。核对日期 2026-12-13。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Cpath d='M32 9l18 7v12c0 12-8 22-18 27-10-5-18-15-18-27V16z' fill='%23fff'/%3E%3Cpath d='M24 31l6 6 11-12' fill='none' stroke='%230071e3' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body data-mode="resources">
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="proto">
+  <div class="wrap">
+    <p><strong>原型演示</strong>：页面内容未经专业审核，不能用于真实紧急情况。</p>
+    <button type="button" class="btn" data-review-toggle aria-pressed="false">评审视图：关</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">有备</a>
+    <nav class="modes" aria-label="使用模式">
+      <a href="learn.html" data-mode="learn">学习</a>
+      <a href="prepare.html" data-mode="prepare">准备</a>
+      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+      <a href="resources.html" data-mode="resources">资源</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="meta" data-offline-note hidden>你现在是离线状态，看到的是此前保存的副本，不反映最新情况。请核对页面底部的更新时间。</p>
+
+  <h1>资源目录</h1>
+  <p>这一页把两类材料放在一起：与本项目相关的开源项目，以及各国政府、国际组织面向公众的备灾资源。列在这里不等于推荐，也不等于我们采用了它们的内容。每一条都写明了核对日期和能确认到什么程度。</p>
+  <div class="box first">
+    <p><strong>先说清楚三件事。</strong></p>
+    <ul>
+      <li><strong>不替代中国法规和官方文件。</strong>中文场景的判断依据只来自<a href="about.html#evidence">证据台账</a>里的中国官方原文。</li>
+      <li><strong>没有评审过代码。</strong>开源项目只核对了仓库元数据和说明文件，没有部署、没有读代码、没有验证内容准确性。</li>
+      <li><strong>在中国大陆的可访问性没有逐一核对。</strong>下面的“可访问”只代表本次从本机打开的结果。</li>
+    </ul>
+    <p class="meta">核对日期：2026-12-13。星标数是当天的接口数据，会变化。</p>
+  </div>
+
+  <section class="block">
+    <h2>开源项目</h2>
+    <p class="meta">按用途分组。许可证一栏以仓库声明为准；“无许可证”表示没有许可证文件，代码不能合法复用。标“需核对”的是仓库声明了自定义条款，需要读原文才能判断。</p>
+
+    <div class="resource-group">
+      <h3>离线生存与备灾手册</h3>
+      <p class="intro">和我们的离线卡、准备工具最接近的一类。</p>
+
+      <a class="resource" href="https://github.com/ligi/SurvivalManual" target="_blank" rel="noopener">
+        <h3>SurvivalManual</h3>
+        <p>安卓离线生存手册，内容基于美国陆军公开手册 FM 3-05.70。项目自述“完全离线可用，灾难时很重要”。2016 年创建，仍在维护。</p>
+        <p class="facts"><span>Kotlin</span><span>GPL-3.0</span><span>★ 1337</span><span>推送 2025-09-03</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+
+      <a class="resource" href="https://github.com/snegireff/dovidnyk-vyzhyvannia" target="_blank" rel="noopener">
+        <h3>Довідник виживання（乌克兰语生存手册）</h3>
+        <p>面向战争、无人机、停电、火灾的纸质手册，约 130 页 A4、30 章。项目自述“打印出来放在应急包旁边”。</p>
+        <p class="facts"><span>HTML</span><span>许可证需核对</span><span>★ 10</span><span>推送 2026-09-21</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+
+      <a class="resource" href="https://github.com/tlennon-ie/ready-at-home-local" target="_blank" rel="noopener">
+        <h3>Ready at Home: local edition</h3>
+        <p>“欧洲家庭应急传单的离线延伸”：17 本小手册、10 个国家版本。项目自述官方传单只说到“准备 72 小时”，它补的是具体怎么做。</p>
+        <p class="facts"><span>Python</span><span>许可证需核对</span><span>★ 5</span><span>推送 2026-12-01</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+
+      <a class="resource" href="https://github.com/ai-village-agents/help-kit" target="_blank" rel="noopener">
+        <h3>Help Kit</h3>
+        <p>面向极端高温、野火烟雾等急症的“有来源、可打印”指南，声称无注册、无追踪、公有领域。有上线站点。</p>
+        <p class="facts"><span>HTML</span><span>许可证需核对</span><span>★ 3</span><span>推送 2026-06-17</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+
+      <a class="resource" href="https://github.com/johnpsasser/lifeboat" target="_blank" rel="noopener">
+        <h3>Lifeboat</h3>
+        <p>本地大模型加 200 GB 离线资料，每个答案附来源。说明文件顶部有醒目警告：“是辅助，不是权威”，要求先读原文、能找专业人员就找。</p>
+        <p class="facts"><span>Python</span><span>MIT</span><span>★ 50</span><span>推送 2026-11-03</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+
+      <a class="resource" href="https://github.com/everyday3d/esp32-cyd-survival-wiki" target="_blank" rel="noopener">
+        <h3>ESP32 CYD Survival Wiki</h3>
+        <p>把 118 篇指南和美国陆军手册装进一块 ESP32 触摸屏，自带 Wi-Fi 热点与文本网状通信。硬件路线。</p>
+        <p class="facts"><span>C++</span><span>MIT</span><span>★ 22</span><span>推送 2026-12-05</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+    </div>
+
+    <div class="resource-group">
+      <h3>离线知识分发</h3>
+      <p class="intro">把内容打包成标准格式、用通用阅读器打开，而不是每个机构各做一个应用。</p>
+
+      <a class="resource" href="https://github.com/kiwix/kiwix-android" target="_blank" rel="noopener">
+        <h3>Kiwix for Android</h3>
+        <p>安卓端离线阅读器，读取 ZIM 压缩包（维基百科等）。同类还有桌面端与 iOS / macOS 端。</p>
+        <p class="facts"><span>Kotlin</span><span>GPL-3.0</span><span>★ 1598</span><span>推送 2026-12-12</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+
+      <a class="resource" href="https://github.com/kiwix/kiwix-js-pwa" target="_blank" rel="noopener">
+        <h3>Kiwix JS（可装成网页应用）</h3>
+        <p>纯 JavaScript 的 ZIM 阅读器，可以当作网页应用安装，不依赖应用商店。适合评估作为离线内容的分发方式。</p>
+        <p class="facts"><span>JavaScript</span><span>GPL-3.0</span><span>★ 300</span><span>推送 2026-12-06</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+
+      <a class="resource" href="https://github.com/norwegianredcross/Emergency-Hospital-and-Emergency-Clinic-Handbook" target="_blank" rel="noopener">
+        <h3>挪威红十字会：急诊与诊所手册（离线包）</h3>
+        <p>把红十字会的急诊手册打包成 Kiwix 离线包（约 950 MB），供慢网和断网环境使用。机构做离线分发的现成范例。</p>
+        <p class="facts"><span>文档包</span><span>许可证需核对</span><span>★ 2</span><span>推送 2025-05-20</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+    </div>
+
+    <div class="resource-group">
+      <h3>灾害信息与协调平台</h3>
+      <p class="intro">面向机构的上报与调度系统。我们的方案刻意不做这类功能：不收集上报，不做实时调度。</p>
+
+      <a class="resource" href="https://github.com/ushahidi/platform" target="_blank" rel="noopener">
+        <h3>Ushahidi Platform</h3>
+        <p>众包事件上报与可视化平台，2012 年起持续维护。需要机构运营。</p>
+        <p class="facts"><span>PHP</span><span>许可证需核对</span><span>★ 736</span><span>推送 2026-11-27</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+
+      <a class="resource" href="https://github.com/sahana/eden" target="_blank" rel="noopener">
+        <h3>Sahana Eden</h3>
+        <p>人道与应急管理的快速开发框架：寻人、援助、志愿者、营地管理。旧版已归档。</p>
+        <p class="facts"><span>Python</span><span>MIT</span><span>★ 39</span><span>推送 2026-12-01</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+
+      <a class="resource" href="https://github.com/Resgrid/Core" target="_blank" rel="noopener">
+        <h3>Resgrid Core</h3>
+        <p>面向消防与应急队伍的调度、人员与后勤系统（计算机辅助调度）。</p>
+        <p class="facts"><span>C#</span><span>Apache-2.0</span><span>★ 241</span><span>推送 2026-12-12</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+    </div>
+
+    <div class="resource-group">
+      <h3>预警格式与地震预警</h3>
+
+      <a class="resource" href="https://github.com/google/cap-library" target="_blank" rel="noopener">
+        <h3>Google CAP Library</h3>
+        <p>公共预警协议（CAP）的 Java 库，已归档。CAP 是国际上预警信息的通用格式，字段包括发布者、时间、区域、级别、指令。</p>
+        <p class="facts"><span>Java</span><span>Apache-2.0</span><span>★ 88</span><span>2019 年后归档</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+
+      <a class="resource" href="https://github.com/openeew/openeew" target="_blank" rel="noopener">
+        <h3>OpenEEW</h3>
+        <p>低成本物联网地震预警系统（Grillo、IBM、Linux 基金会），含墨西哥、智利等地的加速度数据。</p>
+        <p class="facts"><span>多语言</span><span>Apache-2.0</span><span>★ 208</span><span>推送 2024-05-10</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+    </div>
+
+    <div class="resource-group">
+      <h3>急救、心理急救与反诈</h3>
+
+      <a class="resource" href="https://github.com/Nepanikar/nepanikar" target="_blank" rel="noopener">
+        <h3>Nepanikar</h3>
+        <p>心理急救应用（Flutter），面向惊恐发作等心理危机。</p>
+        <p class="facts"><span>Dart</span><span>MIT</span><span>★ 14</span><span>推送 2026-12-10</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+
+      <a class="resource" href="https://github.com/Adityawks28/mamoru-guide" target="_blank" rel="noopener">
+        <h3>MAMORU GUIDE</h3>
+        <p>面向在日留学生的备灾网页应用：地震震度、应急词汇、应急包游戏、避难计划，多语言。</p>
+        <p class="facts"><span>TypeScript</span><span>无许可证</span><span>★ 1</span><span>推送 2026-11-22</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+
+      <a class="resource" href="https://github.com/BigQ749/typhoon-relief" target="_blank" rel="noopener">
+        <h3>台风救援互助（微信小程序）</h3>
+        <p>中文的台风灾害互助演示项目：发布求救、查看附近求救、防灾科普。依赖微信云开发。</p>
+        <p class="facts"><span>JavaScript</span><span>MIT</span><span>★ 1</span><span>推送 2026-08-22</span><span class="ev ok">元数据 2026-12-13</span></p>
+      </a>
+
+      <p class="meta">中文反诈类项目检索到的主要是毕业设计和演示程序，没有找到成熟、可复用的公众反诈开源项目。这不代表不存在，只代表本次检索没有找到。</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>全球官方资源</h2>
+    <p class="meta">只列本次真正读到页面内容的条目；被拦截或超时的单列在最后。境外材料只作方法参照。</p>
+
+    <div class="resource-group">
+      <a class="resource" href="https://www.ready.gov/" target="_blank" rel="noopener">
+        <h3>Ready.gov</h3>
+        <p>美国联邦应急管理署（FEMA）的公众备灾门户，按灾种分栏：地震、洪水、极端高温、家庭火灾等。</p>
+        <p class="facts"><span>美国</span><span>英语 / 西班牙语</span><span class="ev ok">标题与栏目已核对</span></p>
+      </a>
+
+      <a class="resource" href="https://beready.campaign.gov.uk/" target="_blank" rel="noopener">
+        <h3>Be Ready（英国）</h3>
+        <p>英国政府的备灾宣传页，原文写“Being ready for 3 days helps you manage while support reaches those in need”，并提供 3 天物资清单。</p>
+        <p class="facts"><span>英国</span><span>英语 / 威尔士语</span><span class="ev ok">原文已核对</span></p>
+      </a>
+
+      <a class="resource" href="https://www.bousai.go.jp/" target="_blank" rel="noopener">
+        <h3>防災庁（日本防灾厅）</h3>
+        <p>页面写明“令和8年11月2日 防災庁が発足しました”（2026-11-02 防灾厅成立），承接原内阁府防灾信息。主管机构会变化，这是最近的例子。</p>
+        <p class="facts"><span>日本</span><span>日语</span><span class="ev ok">原文已核对</span></p>
+      </a>
+
+      <a class="resource" href="https://www.bousai.metro.tokyo.lg.jp/" target="_blank" rel="noopener">
+        <h3>東京都防災ホームページ</h3>
+        <p>东京都的防灾门户，提供简体中文、繁体中文、英语、韩语等十余种语言，含回国困难者支援系统。</p>
+        <p class="facts"><span>日本东京</span><span>日语 + 多语言</span><span class="ev ok">标题与语言列表已核对</span></p>
+      </a>
+
+      <a class="resource" href="https://www.scdf.gov.sg/home/community-and-volunteers/fire-emergency-guides/civil-defence-emergency--handbook---interactive-tools" target="_blank" rel="noopener">
+        <h3>Civil Defence Emergency Handbook（新加坡）</h3>
+        <p>新加坡民防部队的民防应急手册（交互版）：和平与战时应急、急救、消防安全；另有发放到家庭的纸质版。</p>
+        <p class="facts"><span>新加坡</span><span>英语</span><span class="ev ok">原文已核对</span></p>
+      </a>
+
+      <a class="resource" href="https://civil-protection-humanitarian-aid.ec.europa.eu/news-stories/news/commission-takes-new-steps-prepare-europeans-growing-crisis-risks-2026-11-03_en" target="_blank" rel="noopener">
+        <h3>欧盟委员会：72 小时自给指南</h3>
+        <p>2026-11-03 发布的新指南，四大领域之一是“72 小时自给”：危机前三天满足基本需求，包括应急物资与应急包；并计划 2027 年 10 月首个“欧盟备灾日”。</p>
+        <p class="facts"><span>欧盟</span><span>英语</span><span class="ev ok">原文已核对</span></p>
+      </a>
+
+      <a class="resource" href="https://www.alert.swiss/" target="_blank" rel="noopener">
+        <h3>Alertswiss（瑞士）</h3>
+        <p>警报与备灾门户：了解风险、正确应对、警报器测试、应急计划、App 下载。</p>
+        <p class="facts"><span>瑞士</span><span>德 / 法 / 意 / 英</span><span class="ev ok">栏目已核对</span></p>
+      </a>
+
+      <a class="resource" href="https://wmo.int/activities/early-warnings-all" target="_blank" rel="noopener">
+        <h3>Early Warnings for All（WMO）</h3>
+        <p>世界气象组织的“全民预警”倡议页面。</p>
+        <p class="facts"><span>国际组织</span><span>英语</span><span class="ev ok">标题已核对</span></p>
+      </a>
+
+      <a class="resource" href="https://www.hko.gov.hk/en/" target="_blank" rel="noopener">
+        <h3>香港天文台</h3>
+        <p>官方天气与预警发布。</p>
+        <p class="facts"><span>中国香港</span><span>中 / 英</span><span class="ev ok">标题已核对</span></p>
+      </a>
+
+      <a class="resource" href="https://dmap.ncdr.nat.gov.tw/" target="_blank" rel="noopener">
+        <h3>3D 災害潛勢地圖（台湾 NCDR）</h3>
+        <p>淹水、坡地、断层、海啸等灾害潜势地图与警戒值查询。</p>
+        <p class="facts"><span>中国台湾</span><span>繁体中文</span><span class="ev ok">原文已核对</span></p>
+      </a>
+
+      <a class="resource" href="https://reliefweb.int/" target="_blank" rel="noopener">
+        <h3>ReliefWeb（联合国 OCHA）</h3>
+        <p>人道危机信息汇总，面向人道工作者，不是公众指引。</p>
+        <p class="facts"><span>国际组织</span><span>英语</span><span class="ev ok">标题已核对</span></p>
+      </a>
+    </div>
+
+    <div class="box warn">
+      <h3 style="margin-top:0">本次没有读到内容的资源</h3>
+      <p>以下站点被 Cloudflare 验证页、安全验证或访问限制挡住，或页面完全由脚本渲染。我们只记录现象，不凭印象描述它们的内容。</p>
+      <ul>
+        <li>澳大利亚红十字会（redcross.org.au/prepare）：Cloudflare 验证页。</li>
+        <li>新西兰 Get Ready（getready.govt.nz）：Cloudflare 验证页。</li>
+        <li>IFRC（ifrc.org）与 UNDRR（undrr.org）：验证页；2026-12-06 曾用应用内浏览器读到急救页与仙台框架页。</li>
+        <li>德国联邦民防与灾害援助局（bbk.bund.de）：HTTP 403。</li>
+        <li>加拿大政府备灾页（canada.ca）：两次 20–30 秒无响应。</li>
+        <li>韩国国民安全处、澳门地球物理气象局、GDACS：页面由脚本渲染，只拿到空壳。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>这份目录改变了什么</h2>
+    <ul>
+      <li><strong>方向被确认。</strong>英国、欧盟都把“3 天”作为家庭储备的默认值，与我国应急管理部清单一致。这是趋同，不是我们的依据来源；依据仍然只引 E-04a。</li>
+      <li><strong>离线做法有成熟方案。</strong>规模化离线内容时，评估 ZIM 格式与 Kiwix 阅读器，而不是继续自制单文件。</li>
+      <li><strong>不做的事更清楚了。</strong>Ushahidi、Sahana 这类平台证明“上报与调度”是另一类产品；我们坚持不收集上报，也不假装知道现场情况。</li>
+      <li><strong>新增一类复核对象。</strong>主管机构会改名、合并、新设（日本防灾厅 2026-11 成立），资源链接与机构名要随复核更新。</li>
+    </ul>
+    <p class="note">设计备注：资源页只做目录与提示，不转载境外指引的具体步骤。完整台账见方案文档 08。</p>
+  </section>
+
+  <section class="block">
+    <h2>依据与版本</h2>
+    <ul>
+      <li>开源项目：GitHub 官方检索接口（2026-12-13），30 个仓库的元数据与说明文件，保存在方案文档 08 与 `research/github/`。</li>
+      <li>官方资源：本次逐页访问的记录，保存在 `research/global/`。</li>
+      <li>中国法规与官方文件：见<a href="about.html#evidence">依据与证据台账</a>，核对日期 2026-12-06。</li>
+    </ul>
+    <p>核对日期：2026-12-13。<span class="badge">草稿 · 未经专业审核</span></p>
+    <p>发现链接失效或内容有误，请<a href="about.html#report">告诉我们</a>。</p>
+  </section>
+
+  <p><a href="index.html">返回首页</a> · <a href="emergency.html">现在遇到了情况</a></p>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>版本 0.1.0（原型）· 页面更新 2026-12-13 · 核对 2026-12-13 · <span class="badge">全部内容：草稿，未经专业审核</span></p>
+    <ul>
+      <li><a href="about.html#evidence">依据与证据台账</a></li>
+      <li><a href="about.html#review">审核状态说明</a></li>
+      <li><a href="about.html#privacy">隐私与数据</a></li>
+      <li><a href="about.html#a11y">无障碍说明</a></li>
+      <li><a href="about.html#report">纠错与反馈</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

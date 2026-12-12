@@ -18,7 +18,7 @@ const record = (id, name, pass, detail = '') => {
 const hscroll = (page) => page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
 const noScroll = async (page) => { const s = await hscroll(page); return { ok: s.sw <= s.cw, s }; };
 const PAGES = ['index.html', 'emergency.html', 'scenario-warning.html', 'scenario-outage.html', 'scenario-scam.html',
-  'scenario-collapse.html', 'channels.html', 'learn.html', 'prepare.html', 'offline.html', 'states.html', 'unpublished.html', 'about.html'];
+  'scenario-collapse.html', 'channels.html', 'resources.html', 'learn.html', 'prepare.html', 'offline.html', 'states.html', 'unpublished.html', 'about.html'];
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const errors = [];
@@ -171,6 +171,9 @@ await mobile.close();
 const desktop = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'zh-CN' });
 page = await desktop.newPage();
 watch(page, 'desktop');
+await page.goto(base + 'resources.html');
+const resCount = await page.evaluate(() => ({ groups: document.querySelectorAll('.resource-group').length, items: document.querySelectorAll('a.resource').length, nav: document.querySelector('.modes a[aria-current="page"]')?.textContent.trim() }));
+record('R1', '资源页有分组与外链，导航标出“资源”', resCount.groups >= 4 && resCount.items >= 15 && resCount.nav === '资源', JSON.stringify(resCount));
 await page.goto(base + 'learn.html');
 const deskNav = await page.evaluate(() => { const h = document.querySelector('.site'); const b = h.getBoundingClientRect(); return { position: getComputedStyle(h).position, height: Math.round(b.height), rows: Math.round(b.height / parseFloat(getComputedStyle(document.body).lineHeight)) }; });
 record('2.4.11', '宽屏（1280 像素）上导航固定在顶部，只有一行高', deskNav.position === 'sticky' && deskNav.height < 80, JSON.stringify(deskNav));
