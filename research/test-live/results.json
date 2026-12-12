@@ -52,13 +52,13 @@
    "id": "2.4.11 / 1.4.4",
    "name": "文字放大 200% 后，顶部导航不固定、不占大半屏，链接文字不逐字折断",
    "pass": true,
-   "detail": "{\"position\":\"static\",\"headerHeight\":265,\"viewport\":640,\"splitWords\":[]}"
+   "detail": "{\"position\":\"static\",\"headerHeight\":356,\"viewport\":640,\"nowrap\":true,\"tall\":[\"有备\",\"学习\",\"准备\",\"应急查阅应急\",\"资源\",\"搜索\"]}"
   },
   {
    "id": "A5a",
    "name": "打开评审视图后显示行内依据标注",
    "pass": true,
-   "detail": "47 个标注"
+   "detail": "54 个标注"
   },
   {
    "id": "A5b",
@@ -97,6 +97,24 @@
    "detail": "{\"sw\":320,\"cw\":320,\"requests\":[\"https://wulinjun007.github.io/youbei/prototype/offline.html\"]}"
   },
   {
+   "id": "S1",
+   "name": "搜索“停电”只留下相关条目，并报出数量",
+   "pass": true,
+   "detail": "{\"shown\":2,\"count\":\"找到 2 条\",\"empty\":true}"
+  },
+  {
+   "id": "S2",
+   "name": "没有结果时明确说没有找到，不猜测",
+   "pass": true,
+   "detail": "{\"shown\":0,\"empty\":false,\"count\":\"没有找到\"}"
+  },
+  {
+   "id": "S3",
+   "name": "从首页带参数进入搜索页时自动填入并过滤",
+   "pass": true,
+   "detail": "{\"value\":\"96110\",\"shown\":2}"
+  },
+  {
    "id": "M1",
    "name": "首页插图能加载，都有说明文字和宽高",
    "pass": true,
@@ -107,6 +125,12 @@
    "name": "预警页短片：默认不播放、有控件和字幕、有时长和文字稿",
    "pass": true,
    "detail": "{\"exists\":true,\"autoplay\":false,\"controls\":true,\"posterOk\":true,\"tracks\":1,\"duration\":24,\"transcript\":true}"
+  },
+  {
+   "id": "M3",
+   "name": "点封面之后才开始播放，封面收起",
+   "pass": true,
+   "detail": "{\"coverHidden\":true,\"paused\":false,\"time\":0.4}"
   },
   {
    "id": "A9",
@@ -134,13 +158,13 @@
   },
   {
    "id": "A1 全站",
-   "name": "全部 14 个页面在 320 像素下不横向滚动",
+   "name": "全部 15 个页面在 320 像素下不横向滚动",
    "pass": true,
    "detail": "都没有溢出"
   },
   {
    "id": "1.4.4 全站",
-   "name": "全部 14 个页面在 320 像素、文字放大 200% 时不横向滚动",
+   "name": "全部 15 个页面在 320 像素、文字放大 200% 时不横向滚动",
    "pass": true,
    "detail": "都没有溢出"
   },
@@ -214,7 +238,7 @@
    "id": "B5c",
    "name": "可以导出为文本并带走",
    "pass": true,
-   "detail": "家庭联络计划 / 导出时间：2026/12/13 05:28:34 /  / 成员一：（示例）小林"
+   "detail": "家庭联络计划 / 导出时间：2026/12/13 06:37:51 /  / 成员一：（示例）小林"
   },
   {
    "id": "B5d",
@@ -250,7 +274,7 @@
    "id": "C1",
    "name": "自动扫描（axe，WCAG 2.0/2.1/2.2 的 A 与 AA）：没有严重或关键级别的问题",
    "pass": true,
-   "detail": "共 20 次扫描，0 项违规，其中严重或关键 0 项"
+   "detail": "共 21 次扫描，0 项违规，其中严重或关键 0 项"
   },
   {
    "id": "A12",
@@ -268,6 +292,7 @@
   "light/scenario-collapse.html": [],
   "light/channels.html": [],
   "light/resources.html": [],
+  "light/search.html": [],
   "light/learn.html": [],
   "light/prepare.html": [],
   "light/offline.html": [],
