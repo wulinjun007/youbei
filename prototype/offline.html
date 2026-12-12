@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>应急卡（离线单文件）· 有备（工作名）原型</title>
+<meta name="robots" content="noindex">
+<style>
+/* 自包含的离线卡：不引用任何外部文件，保存后可以单独打开和打印 */
+:root { --fg:#1b1b1f; --muted:#4a4a52; --line:#8a8a96; --bg:#ffffff; --urgent:#a4262c; --warn-bg:#fff6dc; --warn-fg:#6b4400; --warn-line:#c99700; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --fg:#f2f2f5; --muted:#c7c7d1; --line:#6a6a7a; --bg:#141419; --urgent:#ffb4ab; --warn-bg:#3a2f12; --warn-fg:#ffe08a; --warn-line:#b08a1e; } }
+* { box-sizing:border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; font-size:1.125rem; line-height:1.65; color:var(--fg); background:var(--bg); }
+main { max-width:40rem; margin:0 auto; padding:1rem; }
+h1 { font-size:1.6rem; margin:.6rem 0; }
+h2 { font-size:1.2rem; margin:1.4rem 0 .4rem; border-bottom:2px solid var(--line); padding-bottom:.15rem; }
+p, ol, ul { margin:0 0 .7rem; padding-left:1.3rem; }
+p { padding-left:0; }
+a { color:var(--fg); }
+.proto { background:var(--warn-bg); color:var(--warn-fg); border-bottom:1px solid var(--warn-line); padding:.5rem 1rem; font-size:.95rem; }
+.meta { color:var(--muted); font-size:.9375rem; }
+.calls { list-style:none; padding:0; }
+.calls li { margin:0 0 .5rem; }
+.calls a { display:block; border:2px solid var(--fg); border-radius:.4rem; padding:.6rem 1rem; text-decoration:none; font-weight:700; font-size:1.25rem; }
+.calls a span { display:block; font-weight:400; font-size:.9375rem; color:var(--muted); }
+strong.urgent { color:var(--urgent); }
+:focus-visible { outline:3px solid var(--urgent); outline-offset:2px; }
+@media print { .proto, .no-print { display:none !important; } body { font-size:11.5pt; background:#fff; color:#000; } a { color:#000; text-decoration:none; } h2 { break-after:avoid; } }
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5394'/%3E%3Cpath d='M32 9l18 7v12c0 12-8 22-18 27-10-5-18-15-18-27V16z' fill='%23fff'/%3E%3Cpath d='M24 31l6 6 11-12' fill='none' stroke='%230b5394' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="proto no-print"><strong>原型演示</strong>：这份应急卡未经专业审核，不能用于真实紧急情况。</div>
+<main>
+  <h1>应急卡</h1>
+  <p class="meta">版本 0.1.0 · 更新 <time datetime="2026-12-06">2026-12-06</time> · 核对 <time datetime="2026-12-06">2026-12-06</time><br>适用地区：全国 · 状态：草稿，未审核</p>
+
+  <h2 id="call">紧急电话</h2>
+  <ul class="calls">
+    <li><a href="tel:110">110<span>有人被困、公共设施险情、灾害事故，或者正在发生的违法犯罪。</span></a></li>
+    <li><a href="tel:119">119<span>火灾等紧急情况。</span></a></li>
+    <li><a href="tel:120">120<span>有人受伤或者身体不适。</span></a></li>
+    <li><a href="tel:12345">12345<span>不紧急的求助、投诉和咨询。</span></a></li>
+    <li><a href="tel:96110">96110<span>它打给你，说明你可能正在被骗，请接听。</span></a></li>
+  </ul>
+
+  <h2 id="warn">收到了橙色或红色预警</h2>
+  <ol>
+    <li>看清是谁发的、什么时候发的、针对哪里。</li>
+    <li>到官方渠道核对。截图和转发的消息不算数。</li>
+    <li><strong>不要外出。不要进入地下车库、地下商场、隧道和低洼地带。</strong></li>
+    <li>政府和社区发了停课、停业、转移的指令，就照做。</li>
+  </ol>
+
+  <h2 id="outage">停水、停电、停气</h2>
+  <ol>
+    <li>弄清是只有自己家，还是整片都停了。</li>
+    <li>饮用水至少 3 升/人，方便食品够 3 天。手电筒放在床头。</li>
+    <li>着火了打 119。不紧急的问题打 12345。</li>
+  </ol>
+
+  <h2 id="scam">有人要我转账、下载或共享屏幕</h2>
+  <ol>
+    <li><strong>挂断。</strong>不转账，不说出密码和验证码。</li>
+    <li>不点对方发来的链接，不下载对方指定的软件。</li>
+    <li>要核实，用自己保存的号码打回去，或者当面问。</li>
+  </ol>
+
+  <h2 id="before">使用这张卡之前</h2>
+  <ul>
+    <li>它<strong>不包含任何实时信息</strong>。预警、道路、避难点和服务时间，以官方发布为准。</li>
+    <li>它<strong>不保证</strong>任何路线或地点的安全。</li>
+    <li>建议在 <strong>2027 年 3 月 6 日</strong>之前重新获取。<span class="meta">（设计判断）</span></li>
+    <li>核对依据见完整网站的“关于与依据”页面。</li>
+  </ul>
+  <p class="no-print"><a href="index.html">返回网站首页</a></p>
+</main>
+</body>
+</html>

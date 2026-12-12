@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有人要我转账、下载或共享屏幕 · 有备（工作名）原型</title>
+<meta name="description" content="接到要求转账、下载软件或共享屏幕的电话或消息时先做什么。本页为未经审核的原型演示。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5394'/%3E%3Cpath d='M32 9l18 7v12c0 12-8 22-18 27-10-5-18-15-18-27V16z' fill='%23fff'/%3E%3Cpath d='M24 31l6 6 11-12' fill='none' stroke='%230b5394' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body data-mode="emergency">
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="proto">
+  <div class="wrap">
+    <p><strong>原型演示</strong>：页面内容未经专业审核，不能用于真实紧急情况。</p>
+    <button type="button" class="btn" data-review-toggle aria-pressed="false">评审视图：关</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">有备</a>
+    <nav class="modes" aria-label="使用模式">
+      <a href="learn.html" data-mode="learn">学习</a>
+      <a href="prepare.html" data-mode="prepare">准备</a>
+      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="meta" data-offline-note hidden>你现在是离线状态，看到的是此前保存的副本，不反映最新情况。请核对页面底部的更新时间。</p>
+
+  <div class="first-screen">
+    <h1>有人要我转账、下载或共享屏幕</h1>
+    <p><strong>适用条件：</strong>有人通过电话、短信或聊天软件要求你转账、提供密码或验证码、下载软件，或者打开屏幕共享。对方可能自称警察、银行、客服、领导或亲友。</p>
+
+    <h2>现在就做</h2>
+    <ol class="steps">
+      <li>挂断。不转账，不提供银行卡密码和验证码。<span class="ev ok">P-11</span></li>
+      <li>不点对方发来的链接，不下载对方指定的软件。<span class="ev ok">P-11</span></li>
+      <li>要核实，就用你自己保存的号码打回去，或者当面问。<span class="ev ok">P-11</span></li>
+      <li>之后告诉家里人说一声，免得对方转头去找他们。<span class="ev">设计判断</span></li>
+    </ol>
+
+    <h2>求助入口</h2>
+    <ul class="calls">
+      <li><a href="tel:110">110<span>已经被骗、已经转了钱，或者有人正在胁迫你。<span class="ev ok">H-05b</span></span></a></li>
+      <li><a href="tel:96110">96110<span>公安的预警劝阻电话。它打给你，说明你可能正在被骗，请接听。<span class="ev ok">P-11</span> <span class="ev ok">L-06 第三十四条</span></span></a></li>
+    </ul>
+  </div>
+
+  <div class="meta-row">
+    <span>适用地区 <b>全国</b></span>
+    <span>更新 <b>2026-12-06</b></span>
+    <span>核对 <b>2026-12-06</b></span>
+    <span>版本 <b>0.1.0</b></span>
+    <span><span class="badge">草稿</span></span>
+  </div>
+
+  <section class="block">
+    <h2>对方这样说，也不要相信</h2>
+    <ul>
+      <li>“我是公检法的，你涉案了，需要转账验资。”<span class="ev ok">P-11</span></li>
+      <li>“我是银行或保险公司的，要帮你关闭扣费。”<span class="ev ok">P-11</span></li>
+      <li>“我是客服，给你主动退费。”<span class="ev ok">P-11</span></li>
+      <li>“我知道你的姓名、身份证号、订单号，所以我是真的。”　对方知道你的信息，不代表他是真的。<span class="ev">设计判断</span></li>
+      <li>“先买个新手机或新卡，把钱取出来、把黄金寄出来。”　这些也是诈骗。<span class="ev ok">P-11</span></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>如果已经转了钱</h2>
+    <ul>
+      <li>立即联系银行和支付平台，说明被骗，申请止付和冻结；同时向公安机关报案。<span class="ev todo">具体流程待核</span> 法律规定了紧急止付、快速冻结和资金返还制度。<span class="ev ok">L-06 第二十条</span></li>
+      <li>保留转账记录、聊天记录和对方的号码、账号。<span class="ev">设计判断</span></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>不要做这些</h2>
+    <ul>
+      <li>不要把自己的电话卡、银行账户、支付账户卖给或借给别人。这是违法的。<span class="ev ok">L-06 第三十一条</span></li>
+      <li>不要继续和对方争论，想让他“证明自己”。<span class="ev">设计判断</span></li>
+      <li>不要在搜索引擎里随手点一个“客服电话”。<span class="ev">设计判断</span></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>依据与版本</h2>
+    <ul>
+      <li>〔P-11〕公安部新闻发布会实录，2026-06-12，“通报当前电信网络诈骗犯罪的最新形势、特点，提示防范电信网络诈骗要点”。</li>
+      <li>〔L-06〕《中华人民共和国反电信网络诈骗法》，2022-09-02 公布，2022-12-01 施行。第二十、三十一、三十四条。</li>
+      <li>〔H-05b〕国务院办公厅，国办发〔2022〕12 号：110 的受理范围。</li>
+    </ul>
+    <p>核对日期：2026-12-06。<span class="badge">草稿 · 需要反诈背景与法律职业审阅</span></p>
+    <p class="note">设计备注：诈骗手法变化很快。本页只写“原理和停止信号”，不列“骗术大全”，以免用户以为不在清单里的就安全。</p>
+  </section>
+
+  <p><a href="learn.html">平时练一练怎样识别</a> · <a href="emergency.html">返回应急查阅</a></p>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>版本 0.1.0（原型）· 页面更新 2026-12-06 · 核对 2026-12-06 · <span class="badge">全部内容：草稿，未经专业审核</span></p>
+    <ul>
+      <li><a href="about.html#evidence">依据与证据台账</a></li>
+      <li><a href="about.html#review">审核状态说明</a></li>
+      <li><a href="about.html#privacy">隐私与数据</a></li>
+      <li><a href="about.html#a11y">无障碍说明</a></li>
+      <li><a href="about.html#report">纠错与反馈</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

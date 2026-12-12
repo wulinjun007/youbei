@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>停水、停电、停气或断网了 · 有备（工作名）原型</title>
+<meta name="description" content="家里的水、电、燃气或网络中断之后先做什么。本页为未经审核的原型演示。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5394'/%3E%3Cpath d='M32 9l18 7v12c0 12-8 22-18 27-10-5-18-15-18-27V16z' fill='%23fff'/%3E%3Cpath d='M24 31l6 6 11-12' fill='none' stroke='%230b5394' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body data-mode="emergency">
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="proto">
+  <div class="wrap">
+    <p><strong>原型演示</strong>：页面内容未经专业审核，不能用于真实紧急情况。</p>
+    <button type="button" class="btn" data-review-toggle aria-pressed="false">评审视图：关</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">有备</a>
+    <nav class="modes" aria-label="使用模式">
+      <a href="learn.html" data-mode="learn">学习</a>
+      <a href="prepare.html" data-mode="prepare">准备</a>
+      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="meta" data-offline-note hidden>你现在是离线状态，看到的是此前保存的副本，不反映最新情况。请核对页面底部的更新时间。</p>
+
+  <div class="first-screen">
+    <h1>停水、停电、停气或断网了</h1>
+    <p><strong>适用条件：</strong>家里的水、电、燃气或网络突然中断，看起来会持续一段时间。没有着火，也没有人受伤。</p>
+
+    <h2>关键行动</h2>
+    <ol class="steps">
+      <li>弄清是只有自己家停了，还是整栋楼、整个片区都停了。看物业、社区和企业发布的通告。<span class="ev">设计判断</span></li>
+      <li>着火了，立即打 119。<span class="ev ok">L-17 第四十四条</span></li>
+      <li>用家里的储备：饮用水至少 3 升/人，够 3 天；方便食品够 3 天；手电筒放在床头。<span class="ev ok">E-04a</span></li>
+      <li>不紧急的求助和咨询，打 12345。<span class="ev ok">H-05</span></li>
+      <li>关于取暖、燃气和食物的内容，本站还没有核对到官方依据。核对之前不发布，见下方说明。<span class="ev todo">待取得</span></li>
+    </ol>
+
+    <h2>求助入口</h2>
+    <ul class="calls">
+      <li><a href="tel:119">119<span>着火或者其他需要消防救援的紧急情况。<span class="ev ok">H-05 紧急热线</span> <span class="ev todo">受理范围待核</span></span></a></li>
+      <li><a href="tel:120">120<span>有人受伤或者身体不适。<span class="ev ok">H-05 紧急热线</span> <span class="ev todo">受理范围待核</span></span></a></li>
+      <li><a href="tel:12345">12345<span>不紧急的求助、投诉和咨询。供水、供电、燃气这些公共事业的诉求，12345 会转给相关部门。<span class="ev ok">H-05</span></span></a></li>
+    </ul>
+    <p>本地的报修电话属于地区信息，<strong>还没有核对</strong>，所以这里没有列出。</p>
+  </div>
+
+  <div class="meta-row">
+    <span>适用地区 <b>全国</b></span>
+    <span>更新 <b>2026-12-06</b></span>
+    <span>核对 <b>2026-12-06</b></span>
+    <span>版本 <b>0.1.0</b></span>
+    <span><span class="badge">草稿</span></span>
+  </div>
+
+  <details class="pending">
+    <summary>有五项内容还没有核对到官方依据，在核对之前不会出现在发布版本里</summary>
+    <ul>
+      <li>不要在室内用炭火、燃气灶或明火取暖；注意一氧化碳中毒。</li>
+      <li>闻到燃气味时该怎么做。</li>
+      <li>停电以后，冰箱里的食物和接出来的水还能不能用。</li>
+      <li>什么情况下必须离开家。</li>
+      <li>家里有人使用需要通电的医疗设备，或者药品需要冷藏，该提前做什么。</li>
+    </ul>
+    <p>这五项都需要卫生健康部门、疾控机构、急救中心或燃气管理部门的原始说明。它们属于最高风险等级（R1）：写错的后果可能很严重。</p>
+    <p class="note">设计备注：这里故意保留“未核对”的状态，用来说明发布门槛是怎样起作用的。补齐依据之后，这些内容才会移到上方的“关键行动”里。</p>
+  </details>
+
+  <section class="block">
+    <h2>1　场景与阶段</h2>
+    <p>你在家里，电灯灭了，或者水龙头不出水，或者燃气灶打不着，或者手机没有了信号。</p>
+  </section>
+
+  <section class="block">
+    <h2>2　适用人群和地区</h2>
+    <p><strong>适用</strong></p>
+    <ul>
+      <li>全国。家里因为故障、检修或灾害而中断供应的人。</li>
+      <li>租房的人和业主一样适用；报修先找物业或房东。<span class="ev">设计判断</span></li>
+    </ul>
+    <p><strong>不适用</strong></p>
+    <ul>
+      <li>已经着火：打 119。</li>
+      <li>有人受伤或身体不适：打 120。</li>
+      <li>燃气泄漏：在核对到官方做法之前，请直接联系燃气公司或拨打 12345、119。</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>3　可观察信号</h2>
+    <ul>
+      <li>电灯灭了，冰箱停止运转。</li>
+      <li>水龙头的水压变小或者不出水。</li>
+      <li>燃气灶打不着火。</li>
+      <li>手机没有信号，或者宽带断开。</li>
+      <li>物业、社区、供水供电燃气企业发布的通告：原因、范围、预计恢复时间。<span class="ev">以上为设计判断</span></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>4　必要判断</h2>
+    <div class="tbl">
+      <table>
+        <caption>你要回答的问题，以及怎样回答</caption>
+        <thead><tr><th scope="col">要回答的问题</th><th scope="col">判断依据</th></tr></thead>
+        <tbody>
+          <tr><td>只有我家停了，还是一大片都停了？</td><td>问物业和邻居，看社区的通告。<span class="ev">设计判断</span></td></tr>
+          <tr><td>大概多久能恢复？</td><td>看企业或社区通告里的预计恢复时间；没有通告时，按“至少 3 天”来安排水和食物。<span class="ev ok">E-04a</span> <span class="ev">“按 3 天安排”为设计判断</span></td></tr>
+          <tr><td>家里有没有离不开电和水的人或东西？</td><td>医疗设备、需要冷藏的药品、需要冲调的婴儿食品。<span class="ev todo">做法待取得</span></td></tr>
+          <tr><td>现在待在室内安全吗？</td><td>温度是否合适，有没有异味。<span class="ev todo">做法待取得</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>5　优先行动</h2>
+    <ol class="steps">
+      <li>确认中断的范围和预计恢复的时间。<span class="ev">设计判断</span></li>
+      <li>着火了立即打 119。<span class="ev ok">L-17 第四十四条</span></li>
+      <li>取出手电筒、饮用水和方便食品。<span class="ev ok">E-04a</span></li>
+      <li>有不紧急的问题，打 12345。<span class="ev ok">H-05</span></li>
+    </ol>
+  </section>
+
+  <section class="block">
+    <h2>6　后续步骤</h2>
+    <ul>
+      <li>恢复之后，补上用掉的储备，并定期给手电筒和收音机充电或换电池。<span class="ev ok">E-04a</span></li>
+      <li>按<a href="prepare.html#supplies">应急物资清单</a>检查一遍家里还缺什么。</li>
+      <li>如果这次中断暴露了家里的短板（比如没有手电筒），记下来补上。<span class="ev">设计判断</span></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>7　停止或转介条件</h2>
+    <ul>
+      <li>着火：打 119。<span class="ev ok">L-17 第四十四条</span></li>
+      <li>有人受伤或身体不适：打 120。</li>
+      <li>出现公共设施险情：打 110。<span class="ev ok">H-05b</span></li>
+      <li>燃气泄漏、有人一氧化碳中毒的迹象：在核对到官方做法之前，离开室内，到室外再拨打 119 或 120。<span class="ev stop">需专业审阅</span></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>8　资源不足时的处理</h2>
+    <p><strong>最低版本（预算很紧）</strong></p>
+    <ul>
+      <li>国家的基础清单里，最便宜的几样是：饮用水、方便食品、手电筒、救生哨子。可以先备这几样。<span class="ev ok">E-04a 清单本身</span> <span class="ev">“先备这几样”为设计判断</span></li>
+      <li>饮用水按“至少 3 升/人、够 3 天”来存。<span class="ev ok">E-04a</span></li>
+      <li>手电筒放在床头，收音机放在应急包里。<span class="ev ok">E-04a</span></li>
+    </ul>
+    <p><strong>没有囤任何东西的时候</strong></p>
+    <ul>
+      <li>先省着用手机现有的电；联系社区或邻居。<span class="ev">设计判断</span></li>
+    </ul>
+    <p><strong>租房的人</strong></p>
+    <ul>
+      <li>报修先找物业或房东；对方不处理时，可以打 12345 反映。<span class="ev ok">H-05</span> <span class="ev">“先找物业”为设计判断</span></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>9　依据与版本</h2>
+    <ul>
+      <li>〔E-04a〕应急管理部，《全国基础版家庭应急物资储备建议清单》，2020-11-29。</li>
+      <li>〔L-01〕《中华人民共和国突发事件应对法》，2024-06-28 修订，2024-11-01 施行；2026-11-06 经全国人大常委会决定修改（只改第二十九条）。第四十六条第三款：国家鼓励公民、法人和其他组织储备基本的应急自救物资和生活必需品。</li>
+      <li>〔L-17〕《中华人民共和国消防法》，2021-04-29 修正。第四十四条。</li>
+      <li>〔H-05〕国务院办公厅，国办发〔2020〕53 号：12345 与“水电气热等公共事业服务热线”建立联动机制。</li>
+      <li>〔H-05b〕国务院办公厅，国办发〔2022〕12 号：110 的受理范围。</li>
+      <li>〔E-08〕国务院办公厅，《国家大面积停电事件应急预案》，国办函〔2015〕134 号（只核对了文号和结构）。</li>
+    </ul>
+    <p>以上条目的逐字摘录、来源链接和限制，见方案文档 03 的证据台账。核对日期：2026-12-06。</p>
+  </section>
+
+  <section class="block">
+    <h2>10　审核状态</h2>
+    <dl>
+      <div><dt><span class="badge">草稿</span></dt><dd>还没有通过任何专业审核。</dd></div>
+      <div><dt>风险等级</dt><dd>R1（其中取暖、燃气、食物、医疗设备相关的段落）；其余段落为 R3</dd></div>
+      <div><dt>需要的审阅</dt><dd>急诊或院前急救方面的专业人员，公共卫生背景的人员（食物与饮水），以及来源核对员和内容编辑。</dd></div>
+      <div><dt>下次复核</dt><dd>发布之后每 3 个月一次；基础清单有新版本时立即复核。</dd></div>
+    </dl>
+  </section>
+
+  <p><a href="prepare.html#supplies">平时把应急物资备好</a> · <a href="emergency.html">返回应急查阅</a></p>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>版本 0.1.0（原型）· 页面更新 2026-12-06 · 核对 2026-12-06 · <span class="badge">全部内容：草稿，未经专业审核</span></p>
+    <ul>
+      <li><a href="about.html#evidence">依据与证据台账</a></li>
+      <li><a href="about.html#review">审核状态说明</a></li>
+      <li><a href="about.html#privacy">隐私与数据</a></li>
+      <li><a href="about.html#a11y">无障碍说明</a></li>
+      <li><a href="about.html#report">纠错与反馈</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

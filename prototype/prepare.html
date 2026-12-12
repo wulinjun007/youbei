@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>准备 · 有备（工作名）原型</title>
+<meta name="description" content="家庭联络计划、应急物资清单、行前检查和离线资料。填写内容只保存在本机。本页为未经审核的原型演示。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5394'/%3E%3Cpath d='M32 9l18 7v12c0 12-8 22-18 27-10-5-18-15-18-27V16z' fill='%23fff'/%3E%3Cpath d='M24 31l6 6 11-12' fill='none' stroke='%230b5394' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body data-mode="prepare">
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="proto">
+  <div class="wrap">
+    <p><strong>原型演示</strong>：页面内容未经专业审核，不能用于真实紧急情况。</p>
+    <button type="button" class="btn" data-review-toggle aria-pressed="false">评审视图：关</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">有备</a>
+    <nav class="modes" aria-label="使用模式">
+      <a href="learn.html" data-mode="learn">学习</a>
+      <a href="prepare.html" data-mode="prepare">准备</a>
+      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="meta" data-offline-note hidden>你现在是离线状态，看到的是此前保存的副本，不反映最新情况。请核对页面底部的更新时间。</p>
+
+  <h1>提前准备</h1>
+  <nav aria-label="本页的工具">
+    <ul>
+      <li><a href="#contact">家庭联络计划</a>（约 15 分钟）</li>
+      <li><a href="#supplies">应急物资清单</a>（约 10 分钟）</li>
+      <li><a href="#offline">离线资料</a></li>
+      <li><a href="#trip">行前检查</a>（去户外之前）</li>
+      <li><a href="#training">线下培训与专业服务</a></li>
+    </ul>
+  </nav>
+
+  <section class="block" id="contact" style="border-top:0">
+    <h2>家庭联络计划</h2>
+    <div class="box first">
+      <p><strong>你填写的内容只保存在这台设备的浏览器里，不会上传。</strong>请不要在共用的设备上填写真实信息。关闭页面之后再打开，内容还在；换一台设备就看不到。你可以导出成文本，或者打印出来随身带着。</p>
+    </div>
+
+    <form data-local-plan="contact" data-title="家庭联络计划" data-reminder="请把这份计划打印出来，每个家庭成员各带一份。建议每 6 个月检查一次。">
+      <fieldset class="field">
+        <legend>家里的成员</legend>
+        <div class="row"><label class="visually-hidden" for="m1n">成员一的称呼</label><input id="m1n" name="m1n" data-label="成员一" autocomplete="off" placeholder="称呼，例如：妈妈"><label class="visually-hidden" for="m1t">成员一的电话</label><input id="m1t" name="m1t" data-label="成员一电话" inputmode="tel" autocomplete="off" placeholder="电话"></div>
+        <div class="row"><label class="visually-hidden" for="m2n">成员二的称呼</label><input id="m2n" name="m2n" data-label="成员二" autocomplete="off" placeholder="称呼"><label class="visually-hidden" for="m2t">成员二的电话</label><input id="m2t" name="m2t" data-label="成员二电话" inputmode="tel" autocomplete="off" placeholder="电话"></div>
+        <div class="row"><label class="visually-hidden" for="m3n">成员三的称呼</label><input id="m3n" name="m3n" data-label="成员三" autocomplete="off" placeholder="称呼"><label class="visually-hidden" for="m3t">成员三的电话</label><input id="m3t" name="m3t" data-label="成员三电话" inputmode="tel" autocomplete="off" placeholder="电话"></div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>约定好去哪里找谁</legend>
+        <p class="lbl" style="font-weight:700"><label for="meet1">住所外面的集合点</label></p>
+        <input id="meet1" name="meet1" data-label="住所外的集合点" autocomplete="off" style="width:100%" placeholder="例如：楼下的便利店门口">
+        <p class="lbl" style="font-weight:700"><label for="meet2">小区或街区外面的集合点</label></p>
+        <input id="meet2" name="meet2" data-label="小区外的集合点" autocomplete="off" style="width:100%" placeholder="例如：某公园东门">
+        <p class="lbl" style="font-weight:700"><label for="out">外地的联系人</label></p>
+        <input id="out" name="out" data-label="外地联系人" autocomplete="off" style="width:100%" placeholder="称呼和电话，例如：舅舅 138……">
+        <span class="ev">“外地联系人”为设计判断 · 需专业审阅</span>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>联系不上的时候怎么办</legend>
+        <p class="lbl" style="font-weight:700"><label for="rule">约定</label></p>
+        <textarea id="rule" name="rule" rows="3" data-label="失联时的约定" placeholder="例如：谁先联系上外地联系人，就在那里留话；到晚上 8 点还没有消息，就去小区外的集合点"></textarea>
+        <p class="lbl" style="font-weight:700"><label for="needs">家里需要特别照顾的人和事</label></p>
+        <textarea id="needs" name="needs" rows="2" data-label="需要特别照顾的成员" placeholder="例如：奶奶需要定期服药；孩子放学由谁去接"></textarea>
+        <p class="lbl" style="font-weight:700"><label for="money">互相转账的约定</label></p>
+        <input id="money" name="money" data-label="互相转账的约定" autocomplete="off" style="width:100%" placeholder="例如：家里人在网上让我转账之前，必须先打电话确认">
+        <span class="ev ok">转账先核实 P-11</span>
+      </fieldset>
+
+      <p class="row">
+        <button type="button" class="btn primary" data-print>打印或存为 PDF</button>
+        <button type="button" class="btn" data-export>导出为文本</button>
+        <button type="button" class="btn" data-sample='{"m1n":"（示例）小林","m1t":"138……","m2n":"（示例）妈妈","m2t":"139……","meet1":"（示例）楼下便利店门口","meet2":"（示例）人民公园东门","out":"（示例）舅舅 137……","rule":"（示例）先给舅舅打电话报平安；晚上 8 点还没消息，就去公园东门","needs":"（示例）爸爸每天要吃的药放在床头柜","money":"（示例）转账之前必须打电话"}'>填入示例</button>
+        <button type="button" class="btn" data-clear>清除本机保存的内容</button>
+      </p>
+      <p class="meta" role="status" data-save-status></p>
+      <label class="visually-hidden" for="export-out">导出的文本</label>
+      <textarea id="export-out" data-export-out readonly hidden rows="8"></textarea>
+    </form>
+
+    <details>
+      <summary>为什么要有这份计划</summary>
+      <ul>
+        <li>预警信息发布之后，政府会对老人、儿童、病人、孕妇等特殊人群和特殊场所采取有针对性的通知措施。家里有这些人，需要更早开始准备。<span class="ev ok">E-02</span> <span class="ev">“更早准备”为设计判断</span></li>
+        <li>国家鼓励公民储备基本的应急自救物资和生活必需品。<span class="ev ok">L-01 第四十六条</span></li>
+        <li>约定集合点和外地联系人，是国内外的应急管理指南中常见的做法。<span class="ev todo">国内官方指南待核</span></li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="block" id="supplies">
+    <h2>应急物资清单</h2>
+    <p>下面是国家的基础版清单，一共 11 项。来源：应急管理部《全国基础版家庭应急物资储备建议清单》，2020-11-29。<span class="ev ok">E-04a</span></p>
+    <p class="meta">勾选状态只保存在这台设备上。</p>
+    <form data-local-plan="supplies" data-title="家庭应急物资清单" data-reminder="建议每 6 个月检查一次电池和食品的保质期。">
+      <ul>
+        <li><label class="choice"><input type="checkbox" name="s1" data-label="饮用水">饮用水：每人 3 天的基本饮水，至少 3 升/人。</label></li>
+        <li><label class="choice"><input type="checkbox" name="s2" data-label="方便食品">方便食品：每人 3 天的基本食物，体积小、热量高。</label></li>
+        <li><label class="choice"><input type="checkbox" name="s3" data-label="灭火器和灭火毯">灭火器和灭火毯：灭火毯放在灶具附近的明显位置。</label></li>
+        <li><label class="choice"><input type="checkbox" name="s4" data-label="呼吸面罩">呼吸面罩：每人 1 个，放在房门等逃生必经处的明显位置。</label></li>
+        <li><label class="choice"><input type="checkbox" name="s5" data-label="手电筒">手电筒：防水防爆。定期充电或换电池。放在床头。</label></li>
+        <li><label class="choice"><input type="checkbox" name="s6" data-label="多功能小刀">多功能小刀：放在应急包里。</label></li>
+        <li><label class="choice"><input type="checkbox" name="s7" data-label="收音机">收音机：接收应急广播。定期充电或换电池。放在应急包里。</label></li>
+        <li><label class="choice"><input type="checkbox" name="s8" data-label="救生哨子">救生哨子：放在应急包里。</label></li>
+        <li><label class="choice"><input type="checkbox" name="s9" data-label="外用药品">外用药品：止血贴、纱布绷带、碘伏棉棒等。放在应急包里。</label></li>
+        <li><label class="choice"><input type="checkbox" name="s10" data-label="消毒湿纸巾">消毒湿纸巾：放在应急包里。</label></li>
+        <li><label class="choice"><input type="checkbox" name="s11" data-label="医用外科口罩">医用外科口罩：放在应急包里。</label></li>
+      </ul>
+      <p class="row">
+        <button type="button" class="btn primary" data-print>打印清单</button>
+        <button type="button" class="btn" data-clear>清除勾选</button>
+      </p>
+      <p class="meta" role="status" data-save-status></p>
+    </form>
+    <p class="note">设计备注：清单是 2020 年的版本，核查当天没有读到更新版本的说明。是否仍然有效，需要人工复核。是否已被国家标准替代，尚未检索。</p>
+  </section>
+
+  <section class="block" id="offline">
+    <h2>离线资料</h2>
+    <p><a class="btn primary" href="offline.html">打开应急卡（单个文件）</a></p>
+    <p>断网的时候打不开网站。应急卡是一个独立的文件，可以保存到手机或电脑，也可以打印出来。</p>
+    <p><strong>使用离线资料之前，请知道这四件事：</strong></p>
+    <ol>
+      <li>它上面的内容有更新时间和核对日期（当前版本：2026-12-06）。</li>
+      <li>它不包含任何实时信息：预警、道路、避难点、服务时间，都要以官方发布为准。</li>
+      <li>建议 3 个月之后重新获取一次。<span class="ev">设计判断</span></li>
+      <li>紧急电话以打印时核对的为准。</li>
+    </ol>
+    <p class="note">设计备注：以 https 打开真实站点时，浏览器会自动缓存核心页面；直接用本地文件打开原型时没有这个功能。</p>
+  </section>
+
+  <section class="block" id="trip">
+    <h2>行前检查（去户外之前）</h2>
+    <p><span class="badge">草稿 · 需要山地救援背景的审阅者</span> 这一项属于条件性进入首版的场景（C10），国内的管理规定和景区公告尚未核对。</p>
+    <form data-local-plan="trip" data-title="行前检查" data-done-label="已确认">
+      <fieldset class="field">
+        <legend>出发之前</legend>
+        <label class="choice"><input type="checkbox" name="trip1" data-label="查过目的地的天气、预警和公告">我查过目的地的天气和预警，以及景区或管理机构的公告。<span class="ev todo">公告入口待核</span></label>
+        <label class="choice"><input type="checkbox" name="trip2" data-label="把路线和预计返回时间告诉了不去的人">我把路线和预计返回的时间告诉了一个不去的人。<span class="ev ok">N-01（境外语境）</span></label>
+        <label class="choice"><input type="checkbox" name="trip3" data-label="定好了折返时间和折返条件">我定好了折返的时间，以及出现什么情况就折返。<span class="ev">设计判断</span></label>
+        <label class="choice"><input type="checkbox" name="trip4" data-label="带了多一天的食物和水">我带了比行程多一天的食物和水。<span class="ev ok">N-01（境外语境）</span></label>
+        <label class="choice"><input type="checkbox" name="trip5" data-label="带了保暖衣物、雨具、手电筒和备用电源">我带了保暖衣物、雨具、手电筒和备用电源。<span class="ev ok">N-01（境外语境）</span></label>
+        <label class="choice"><input type="checkbox" name="trip6" data-label="知道没有信号时怎么办">我知道没有信号的时候怎么办。<span class="ev todo">待核</span></label>
+      </fieldset>
+      <p class="row"><button type="button" class="btn" data-print>打印</button><button type="button" class="btn" data-clear>清除勾选</button></p>
+      <p class="meta" role="status" data-save-status></p>
+    </form>
+    <p>听到雷声之后，至少 30 分钟内留在安全的掩蔽处。<span class="ev ok">N-03　美国国家气象局</span> 这条规则来自美国的官方页面，在国内使用前需要审阅者确认。</p>
+  </section>
+
+  <section class="block" id="training">
+    <h2>线下培训与专业服务</h2>
+    <p>有些事情在网站上学不会，需要线下的课程或者专业的人。下面是转介目录的样例。</p>
+    <div class="tbl">
+      <table>
+        <caption>什么事需要找谁</caption>
+        <thead><tr><th scope="col">你需要</th><th scope="col">去找谁</th><th scope="col">核对情况</th></tr></thead>
+        <tbody>
+          <tr><td>学习心肺复苏和 AED 的操作</td><td>中国红十字会的应急救护培训。<a href="https://www.redcross.org.cn/" rel="noopener">中国红十字会总会官网</a></td><td>官网可以访问；培训页面的地址尚未定位。<span class="ev todo">待核</span></td></tr>
+          <tr><td>请不起律师，需要法律帮助</td><td>法律援助。请求确认劳动关系或者支付劳动报酬，是法律援助的事项之一；家庭暴力的受害人申请法律援助，不受经济困难条件的限制。<span class="ev ok">L-08 第三十一条、第三十二条</span></td><td>申请渠道（中国法律服务网）可以访问；热线号码待核。<span class="ev todo">部分核对</span></td></tr>
+          <tr><td>被诈骗之后求助</td><td>110；96110 是公安的预警劝阻电话。<span class="ev ok">P-11</span></td><td>已核对</td></tr>
+          <tr><td>在境外遇到困难</td><td>外交部全球领事保护与服务应急热线 +86-10-12308（24 小时）。<span class="ev ok">P-19b</span></td><td>已核对</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>网站只能报告有多少人被转介过去，不能报告他们学到了什么。<span class="ev">设计判断</span></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>版本 0.1.0（原型）· 页面更新 2026-12-06 · 核对 2026-12-06 · <span class="badge">全部内容：草稿，未经专业审核</span></p>
+    <ul>
+      <li><a href="about.html#evidence">依据与证据台账</a></li>
+      <li><a href="about.html#review">审核状态说明</a></li>
+      <li><a href="about.html#privacy">隐私与数据</a></li>
+      <li><a href="about.html#a11y">无障碍说明</a></li>
+      <li><a href="about.html#report">纠错与反馈</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

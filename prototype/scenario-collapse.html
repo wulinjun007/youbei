@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>身边有人突然倒地（未发布的草稿）· 有备（工作名）原型</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5394'/%3E%3Cpath d='M32 9l18 7v12c0 12-8 22-18 27-10-5-18-15-18-27V16z' fill='%23fff'/%3E%3Cpath d='M24 31l6 6 11-12' fill='none' stroke='%230b5394' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body data-mode="emergency">
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="proto">
+  <div class="wrap">
+    <p><strong>原型演示</strong>：页面内容未经专业审核，不能用于真实紧急情况。</p>
+    <button type="button" class="btn" data-review-toggle aria-pressed="false">评审视图：关</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">有备</a>
+    <nav class="modes" aria-label="使用模式">
+      <a href="learn.html" data-mode="learn">学习</a>
+      <a href="prepare.html" data-mode="prepare">准备</a>
+      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="box stop">
+    <p><span class="badge stop">未发布的草稿</span> 真实站点上，公众现在看到的是<a href="unpublished.html#unpublished">占位页</a>，而不是这一页。这一页只给评审者看。</p>
+  </div>
+
+  <div class="first-screen" style="border-style:dashed">
+    <h1>身边有人突然倒地</h1>
+    <p><strong>适用条件：</strong>你面前有人倒在地上，没有反应。</p>
+
+    <h2>关键行动（草稿，全部尚未核对）</h2>
+    <ol class="steps">
+      <li>看这个人有没有反应、有没有正常呼吸。<span class="ev todo">待取得</span></li>
+      <li>立即打 120。说清地址；不要先挂断，按调度员的指导做。<span class="ev todo">待取得</span></li>
+      <li>指定一个人去取附近的 AED，再指定一个人到路口接救护车。<span class="ev todo">待取得</span></li>
+      <li>没有受过训练时，在调度员的指导下只做胸外按压。<span class="ev todo">待取得</span></li>
+    </ol>
+
+    <ul class="calls">
+      <li><a href="tel:120">120<span>急救电话。<span class="ev ok">H-05 紧急热线</span> <span class="ev todo">受理范围待核</span></span></a></li>
+    </ul>
+  </div>
+
+  <div class="meta-row">
+    <span>适用地区 <b>全国</b></span>
+    <span>更新 <b>2026-12-06</b></span>
+    <span>版本 <b>0.1.0</b></span>
+    <span><span class="badge stop">草稿 · 等待专业审阅者</span></span>
+  </div>
+
+  <section class="block">
+    <h2>为什么这一页不能发布</h2>
+    <ol>
+      <li><strong>关键行动一条都没有核对到原文。</strong>心肺复苏的频率和深度、AED 的使用步骤、调度员指导下的做法，需要以急救指南原文为准。核查当天，国家卫健委、中国红十字会的相关页面和美国心脏协会的指南都没有取得（见方案文档 03 的未能访问清单）。</li>
+      <li><strong>网站教不会身体技能。</strong>按压做得好不好，只能在线下的培训和考核中验证。网站读得再多，也不等于会做。</li>
+      <li><strong>错误的代价最大。</strong>这个场景属于最高风险等级（R1）。写错一步，可能让人错过最初的几分钟。</li>
+    </ol>
+    <p>所以这一页的发布条件是：落实一名急诊或院前急救背景的审阅者，并且逐条核对原文。落实不了，就只发布占位页。</p>
+  </section>
+
+  <section class="block">
+    <h2>已经核对到的两件事</h2>
+    <ul>
+      <li>多数急救是由在场的普通人实施的。受过训练的人，可以在专业救援到达之前提供基本救护、保住生命。<span class="ev ok">R-01　IFRC</span></li>
+      <li>近三年来，全国红十字系统开展应急救护取证培训 1371 万人次（口径：红十字系统的取证培训，单位人次）。<span class="ev ok">F-09　中国红十字会官网 2026-11-19</span></li>
+    </ul>
+    <p class="note">设计备注：国际联合会的急救指南在 2026 年 3 月发布了 2025 版。起草这一页时要以 2025 版全文为准，不能沿用旧版的数字。</p>
+  </section>
+
+  <section class="block">
+    <h2>网站在这个场景里做到哪一步为止</h2>
+    <div class="tbl">
+      <table>
+        <caption>网站做与不做</caption>
+        <thead><tr><th scope="col">网站做</th><th scope="col">只能线下做</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>帮助识别危及生命的迹象；讲清怎样呼救、怎样派人取 AED；指向线下培训；验收时只测“识别与呼救”的判断。</td>
+            <td>心肺复苏的操作质量；AED 的实际操作；判断伤情；一切需要动手和需要专业知识的事。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>线上任务只评价它实际测到的能力。网站不报告“学员学会了心肺复苏”，也不推断真实危机中的生存率。</p>
+  </section>
+
+  <section class="block">
+    <h2>请审阅者逐项回答</h2>
+    <ul>
+      <li>“看有没有反应、有没有正常呼吸”这句话，对没有受过训练的人来说是否足够明确？</li>
+      <li>呼救的四个要点（地址、情况、派人取 AED、派人接车）有没有遗漏或顺序错误？</li>
+      <li>“只做胸外按压”的说法，对未经训练的旁观者是否恰当？依据是哪一份指南的哪一节？</li>
+      <li>页面上有没有任何表述，可能让人以为读过就会做？</li>
+      <li>在真实事件中，这一页会不会让人做出更冒险的选择？</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>依据与版本</h2>
+    <ul>
+      <li>〔R-01〕IFRC，First aid（页面），以及《IFRC International First Aid, Resuscitation and Education Guidelines 2025》的文件页（全文未读）。</li>
+      <li>〔F-09〕中国红十字会官网转载经济日报，2026-11-19。</li>
+      <li>〔H-05〕国务院办公厅，国办发〔2020〕53 号：120 是紧急热线。</li>
+    </ul>
+    <p>核对日期：2026-12-06。<span class="badge stop">草稿 · 未审核</span></p>
+  </section>
+
+  <p><a href="prepare.html#training">线下急救培训与转介</a> · <a href="emergency.html">返回应急查阅</a></p>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>版本 0.1.0（原型）· 页面更新 2026-12-06 · <span class="badge">全部内容：草稿，未经专业审核</span></p>
+    <ul>
+      <li><a href="about.html#evidence">依据与证据台账</a></li>
+      <li><a href="about.html#review">审核状态说明</a></li>
+      <li><a href="about.html#privacy">隐私与数据</a></li>
+      <li><a href="about.html#a11y">无障碍说明</a></li>
+      <li><a href="about.html#report">纠错与反馈</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>异常状态样例 · 有备（工作名）原型</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5394'/%3E%3Cpath d='M32 9l18 7v12c0 12-8 22-18 27-10-5-18-15-18-27V16z' fill='%23fff'/%3E%3Cpath d='M24 31l6 6 11-12' fill='none' stroke='%230b5394' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="proto">
+  <div class="wrap">
+    <p><strong>原型演示</strong>：页面内容未经专业审核，不能用于真实紧急情况。</p>
+    <button type="button" class="btn" data-review-toggle aria-pressed="false">评审视图：关</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">有备</a>
+    <nav class="modes" aria-label="使用模式">
+      <a href="learn.html" data-mode="learn">学习</a>
+      <a href="prepare.html" data-mode="prepare">准备</a>
+      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="meta" data-offline-note hidden>你现在是离线状态，看到的是此前保存的副本，不反映最新情况。请核对页面底部的更新时间。</p>
+
+  <h1>信息不够、条件不对时，页面是什么样</h1>
+  <p>这一页演示七种情况下的页面表现。每一种都写了四件事：什么时候触发、用户看到什么、系统做什么、不能做什么。完整定义见方案文档 04 的 4.4 节。</p>
+
+  <section class="block">
+    <h2>状态 1：信息不足</h2>
+    <p class="label">触发：某一段没有已核对的依据，或者某个地区没有已核验的具体信息。</p>
+
+    <div class="box warn">
+      <p><span class="badge warn">还缺少可靠依据</span></p>
+      <p><strong>这一段是通用原则，不是你所在地区的具体信息。</strong>本站还没有核对“外地就医备案在突发停诊时的临时办法”。如果你找到了主管部门的原始通知，可以<a href="about.html#report">告诉我们</a>。</p>
+      <p>可以先用的官方入口：见下方“求助入口”，均标注了核对日期。</p>
+    </div>
+
+    <p><strong>系统</strong>：这一段不能标记为已审核。高风险场景如果关键段落信息不足，整页不发布。</p>
+    <p><strong>不能做</strong>：用“一般情况”填补空白而不加标注；生成没有核对过的号码或地址。</p>
+    <p class="note">设计备注：原型中这段的缺口内容是虚构的，只用来演示版式。</p>
+  </section>
+
+  <section class="block">
+    <h2>状态 2：地区未知</h2>
+    <p class="label">触发：用户没有设置地区。本站不请求定位，所以这是默认状态。</p>
+
+    <div class="box first">
+      <p>地区：<strong data-region-name>未设置</strong>
+        <label class="visually-hidden" for="region">选择你所在的省级地区</label>
+        <select id="region" data-region-select>
+          <option value="">请选择</option>
+          <option>北京</option>
+          <option>上海</option>
+          <option>广东</option>
+          <option>四川</option>
+        </select>
+      </p>
+      <p data-region-unset>没有设置地区时，只显示全国通用的内容。涉及地方规则和地方渠道的条目不会出现。</p>
+      <p hidden>你选择了 <span data-region-name></span>。带“仅限”标记的条目只对这个地区显示；没有核对的地区不会出现任何地方条目。</p>
+    </div>
+
+    <p><strong>系统</strong>：标为“全国”的内容必须有全国性依据；地区条目在未设置时不显示。</p>
+    <p><strong>不能做</strong>：根据网络地址猜测地区并显示地区内容；强制要求开启定位。</p>
+    <p class="note">设计备注：地区选择只保存在本机浏览器。打开评审视图可以看到所有地区条目的显示效果。</p>
+  </section>
+
+  <section class="block">
+    <h2>状态 3：网络中断</h2>
+    <p class="label">触发：设备离线，或者页面来自本机保存的副本。</p>
+
+    <div class="box warn">
+      <p><strong>你现在是离线状态</strong>，看到的是此前保存的副本，不反映最新情况。</p>
+      <p>这一页的版本 0.1.0，更新于 2026-12-06，核对于 2026-12-06。</p>
+      <p>本页不包含任何实时信息。预警、道路、避难点和服务时间，以官方发布为准。</p>
+    </div>
+    <p>上面的提示条会在设备断网时自动出现在每一页的顶部。自包含的单文件见<a href="offline.html">离线卡</a>。</p>
+
+    <p><strong>系统</strong>：核心页面自包含；以 https 打开时缓存核心页面；提供可保存的单文件和打印版。</p>
+    <p><strong>不能做</strong>：显示“实时”字样；暗示信息是最新的。</p>
+  </section>
+
+  <section class="block">
+    <h2>状态 4：渠道失效</h2>
+    <p class="label">触发：用户反馈某个号码或入口打不通，或者复核时发现变化。</p>
+
+    <div class="box">
+      <p><span class="badge warn">有人反馈此渠道可能已失效</span>（最近反馈：2026-12-05）</p>
+      <p><strong>12315 消费投诉举报热线</strong>　上次核对：2026-12-06　<span class="badge warn">部分核对</span></p>
+      <p>核对情况：平台入口已核对；热线电话在本地区是否还独立接听，没有核对。<span class="ev ok">H-06</span></p>
+      <p>备选渠道：</p>
+      <ul>
+        <li>12345 政务服务便民热线（请其转接）<span class="ev ok">H-05</span></li>
+        <li>主管机构的官网入口（见“依据与版本”）</li>
+      </ul>
+      <details>
+        <summary>打不通？或号码已经变了？</summary>
+        <p>请告诉我们你遇到的情况。不需要填写姓名、身份证号或案情。</p>
+        <p><a href="about.html#report">报告这个渠道的问题</a></p>
+      </details>
+    </div>
+
+    <p><strong>系统</strong>：进入复核队列。高风险页面上的失效渠道 24 小时内处理；多人确认后标记为暂停。</p>
+    <p><strong>不能做</strong>：未经核实就直接删除；也不继续显示为“可用”。</p>
+    <p class="note">设计备注：原型中的“最近反馈”日期和失效情况是演示数据，不对应真实的反馈。这里选 12315 作样例，是因为它的平台入口已经核对、热线电话却还没有逐地核对，正是最容易出现“渠道失效”的一类条目。</p>
+  </section>
+
+  <section class="block">
+    <h2>状态 5：来源冲突</h2>
+    <p class="label">触发：两个官方来源的说法不一致，或者新旧版本不一致。</p>
+
+    <div class="box stop">
+      <p><span class="badge stop">复核中：两份官方说法不一致</span></p>
+      <ul>
+        <li><strong>来源甲</strong>（虚构来源，仅演示版式）：市应急管理部门，2026-11-20 发布，“三类人员可申请临时安置”。</li>
+        <li><strong>来源乙</strong>（虚构来源，仅演示版式）：省应急管理部门，2026-11-22 发布，“四类人员可申请临时安置”。</li>
+      </ul>
+      <p>我们暂时以<strong>来源乙</strong>为准，因为它发布时间更晚，并且适用范围覆盖本市。</p>
+      <p>如果你属于第四类人员、因此受到影响，请以属地应急管理部门当面的答复为准。</p>
+      <p>官方渠道：<span class="ev todo">待核</span></p>
+    </div>
+
+    <p><strong>系统</strong>：记录冲突，48 小时内人工裁决。裁决之前这一段标记为复核中。</p>
+    <p><strong>不能做</strong>：悄悄选一个；让 AI 自行裁决。</p>
+    <p class="note">设计备注：如果无法判断以谁为准，冲突框写明“我们暂时无法确认”，并给出官方渠道，而不是给出一个猜测的结论。</p>
+  </section>
+
+  <section class="block">
+    <h2>状态 6：内容暂停或已撤回</h2>
+    <p class="label">触发：满足暂停或撤回的条件（方案文档 07 的 7.5 节）。</p>
+    <p>公众看到的是<a href="unpublished.html">占位页</a>，而不是草稿，也不是一条“页面不存在”的错误。占位页说明原因、时间，以及在此期间用什么渠道。</p>
+    <p><a class="btn" href="unpublished.html">查看占位页样例</a></p>
+  </section>
+
+  <section class="block">
+    <h2>状态 7：设备或能力受限</h2>
+    <p class="label">触发：任何设备。这是默认要满足的条件，不是异常。</p>
+    <ul>
+      <li>应急首屏在 320 像素宽、文字放大 200% 时不横向滚动。</li>
+      <li>首屏信息不折叠；可以用读屏软件按顺序读出。</li>
+      <li>状态不只靠颜色表示，每个徽标都带文字。</li>
+      <li>窄屏上导航不固定在顶部，文字放大之后也不会占掉大半屏；宽屏上固定的导航不会遮住正在聚焦的元素。</li>
+    </ul>
+    <p>检查方法见方案文档 06 的 6.10 节；给读者的说明见<a href="about.html#a11y">无障碍说明</a>。</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>版本 0.1.0（原型）· 页面更新 2026-12-06 · <span class="badge">全部内容：草稿，未经专业审核</span></p>
+    <ul>
+      <li><a href="about.html#evidence">依据与证据台账</a></li>
+      <li><a href="about.html#review">审核状态说明</a></li>
+      <li><a href="about.html#privacy">隐私与数据</a></li>
+      <li><a href="about.html#a11y">无障碍说明</a></li>
+      <li><a href="about.html#report">纠错与反馈</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

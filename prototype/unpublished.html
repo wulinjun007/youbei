@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>未发布、暂停与撤回：占位页样例 · 有备（工作名）原型</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5394'/%3E%3Cpath d='M32 9l18 7v12c0 12-8 22-18 27-10-5-18-15-18-27V16z' fill='%23fff'/%3E%3Cpath d='M24 31l6 6 11-12' fill='none' stroke='%230b5394' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="proto">
+  <div class="wrap">
+    <p><strong>原型演示</strong>：页面内容未经专业审核，不能用于真实紧急情况。</p>
+    <button type="button" class="btn" data-review-toggle aria-pressed="false">评审视图：关</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">有备</a>
+    <nav class="modes" aria-label="使用模式">
+      <a href="learn.html" data-mode="learn">学习</a>
+      <a href="prepare.html" data-mode="prepare">准备</a>
+      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>占位页的三种状态</h1>
+  <p>没有通过审核的内容、被暂停的内容和已撤回的内容，都不对公众显示正文。公众看到的是下面三种占位页之一。三种都回答同样的问题：为什么看不到、现在该去哪里。</p>
+
+  <nav aria-label="本页的三种状态">
+    <ul>
+      <li><a href="#unpublished">一、尚未发布（没有通过审核）</a></li>
+      <li><a href="#suspended">二、已暂停</a></li>
+      <li><a href="#withdrawn">三、已撤回</a></li>
+    </ul>
+  </nav>
+
+  <section class="block" id="unpublished" style="border-top:0">
+    <h2>一、尚未发布</h2>
+    <p class="label">适用：内容还在草稿或审阅阶段，或者没有落实专业审阅者。</p>
+
+    <div class="box first" style="border-style:dashed">
+      <h3>“身边有人突然倒地”：本站还没有发布行动指引</h3>
+      <p>这一页需要急诊或院前急救方面的专业审阅。审阅完成之前，我们不发布自己写的行动步骤，因为写错的后果可能很严重。</p>
+      <h4 style="margin-bottom:.2rem">现在可以用的渠道</h4>
+      <dl>
+        <div><dt>120　急救电话</dt><dd>有人没有反应、呼吸困难或严重出血时拨打。核对日期：2026-12-06。<span class="ev todo">H-03 · 待核</span></dd></div>
+        <div><dt>110　报警电话</dt><dd>情况紧急、需要警察到场时拨打。核对日期：2026-12-06。<span class="ev todo">H-01 · 待核</span></dd></div>
+        <div><dt>线下急救培训</dt><dd>心肺复苏和 AED 只能通过线下课程和考核掌握。<a href="prepare.html#training">查看培训与转介</a>。</dd></div>
+      </dl>
+      <p><a href="scenario-collapse.html">给评审者：查看未发布的草稿</a></p>
+    </div>
+
+    <p><strong>为什么不是空白页</strong>：在事件当中，用户需要的是“去哪里”，而不是“没有”。所以占位页只保留已经核对过来源的官方入口，不包含任何行动建议。</p>
+  </section>
+
+  <section class="block" id="suspended">
+    <h2>二、已暂停</h2>
+    <p class="label">适用：内容可能有错但尚未确认；依据的来源暂时无法确认；当地条件已经改变。</p>
+
+    <div class="box stop">
+      <p><span class="badge stop">已暂停</span> 从 2026-12-05 起</p>
+      <h3>“停水、停电、停气或断网”的“必须离开的条件”一段</h3>
+      <p>我们收到多份反馈，反映这一段关于临时安置点的说法与属地的最新通知不一致，正在向主管部门核实。核实完成之前，这一段暂停显示。</p>
+      <h4 style="margin-bottom:.2rem">在此期间</h4>
+      <ul>
+        <li>请以属地政府和应急管理部门、社区的通知为准。</li>
+        <li>紧急情况拨打 110 或 119；有人受伤或身体不适，拨打 120。</li>
+        <li>这一页的其他段落（最低储备、用电用水安全）不受影响，仍然可以查看。</li>
+      </ul>
+      <p class="meta">预计恢复时间：核实之后更新。<a href="#log">查看处理记录</a></p>
+    </div>
+  </section>
+
+  <section class="block" id="withdrawn">
+    <h2>三、已撤回</h2>
+    <p class="label">适用：确认内容有错且不能通过更正解决；依据废止；场景退出范围。</p>
+
+    <div class="box stop">
+      <p><span class="badge stop">已撤回</span> 2026-12-04</p>
+      <h3>撤回：“求职时先交押金是行业惯例”这段说明</h3>
+      <p><strong>撤回了什么</strong>：旧版本中有一段写“部分岗位入职前交纳押金属于行业惯例，可以接受”。</p>
+      <p><strong>为什么撤回</strong>：法律职业审阅指出，这种说法与法律的规定相反。用人单位招用劳动者，不得要求劳动者提供担保或者以其他名义向劳动者收取财物。原文见《中华人民共和国劳动合同法》第九条。<span class="ev ok">L-03 第九条</span></p>
+      <p><strong>正确信息</strong>：遇到要求先交钱、押证件的招聘，不要交，并向当地人力资源社会保障部门反映（反映渠道以当地官方公布为准）。<span class="ev todo">反映渠道待核</span></p>
+      <p class="meta">撤回记录对公众公开。<a href="#log">查看处理记录</a></p>
+    </div>
+    <p class="note">设计备注：上面的撤回事例是为演示而虚构的，本站从未发布过这样一段内容。本页另外两种占位页里的日期、页面名称和处理情况同样是样例。</p>
+  </section>
+
+  <section class="block" id="log">
+    <h2>处理记录（样例）</h2>
+    <div class="tbl">
+      <table>
+        <caption>版本与状态变更记录</caption>
+        <thead><tr><th scope="col">日期</th><th scope="col">页面</th><th scope="col">变更</th><th scope="col">原因</th><th scope="col">处理人</th></tr></thead>
+        <tbody>
+          <tr><td>2026-12-04</td><td>求职（C4）</td><td>已审核 → 已撤回</td><td>审阅者指出与法律相抵触</td><td>内容负责人</td></tr>
+          <tr><td>2026-12-05</td><td>供应中断（C8）</td><td>已审核 → 复核中 → 暂停（一段）</td><td>多份反馈称与属地通知不一致</td><td>内容负责人</td></tr>
+          <tr><td>2026-12-06</td><td>求助入口</td><td>12315 热线：部分核对 → 暂停（部分地区）</td><td>用户反馈打不通</td><td>来源核对员</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meta">表中的记录是为演示而虚构的。</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>版本 0.1.0（原型）· 页面更新 2026-12-06 · <span class="badge">全部内容：草稿，未经专业审核</span></p>
+    <ul>
+      <li><a href="about.html#evidence">依据与证据台账</a></li>
+      <li><a href="about.html#review">审核状态说明</a></li>
+      <li><a href="about.html#privacy">隐私与数据</a></li>
+      <li><a href="about.html#a11y">无障碍说明</a></li>
+      <li><a href="about.html#report">纠错与反馈</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

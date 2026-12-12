@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于与依据 · 有备（工作名）原型</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5394'/%3E%3Cpath d='M32 9l18 7v12c0 12-8 22-18 27-10-5-18-15-18-27V16z' fill='%23fff'/%3E%3Cpath d='M24 31l6 6 11-12' fill='none' stroke='%230b5394' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="proto">
+  <div class="wrap">
+    <p><strong>原型演示</strong>：页面内容未经专业审核，不能用于真实紧急情况。</p>
+    <button type="button" class="btn" data-review-toggle aria-pressed="false">评审视图：关</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">有备</a>
+    <nav class="modes" aria-label="使用模式">
+      <a href="learn.html" data-mode="learn">学习</a>
+      <a href="prepare.html" data-mode="prepare">准备</a>
+      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>关于与依据</h1>
+  <nav aria-label="本页的内容">
+    <ul>
+      <li><a href="#about">本站做什么，不做什么</a></li>
+      <li><a href="#evidence">依据与证据台账</a></li>
+      <li><a href="#review">审核状态</a></li>
+      <li><a href="#privacy">隐私与数据</a></li>
+      <li><a href="#a11y">无障碍</a></li>
+      <li><a href="#ai">人工智能的使用</a></li>
+      <li><a href="#report">纠错与反馈</a></li>
+    </ul>
+  </nav>
+
+  <section class="block" id="about" style="border-top:0">
+    <h2>本站做什么，不做什么</h2>
+    <p><strong>做：</strong>帮你在遇到事情的时候，知道下一步做什么、什么时候该停、去哪里求助。</p>
+    <p><strong>不做：</strong>不替代专业人员，不提供实时信息，不保证任何路线或地点的安全，不要求你上传身份、合同、家庭位置或受害经历。</p>
+    <p>“学校与家庭没有系统教过”是本站的选题动机，不是经过验证的事实。</p>
+  </section>
+
+  <section class="block" id="evidence">
+    <h2>依据与证据台账</h2>
+    <p>每一条行动建议旁边都有一个依据编号。打开页顶的<strong>评审视图</strong>可以看到它们。下表是原型中用到的条目；完整的台账在方案文档 03 中。</p>
+    <div class="tbl">
+      <table>
+        <caption>原型中引用的条目（核对日期：2026-12-06）</caption>
+        <thead><tr><th scope="col">编号</th><th scope="col">内容</th><th scope="col">发布者与日期</th><th scope="col">状态</th></tr></thead>
+        <tbody>
+          <tr><td>L-01</td><td>《中华人民共和国突发事件应对法》</td><td>全国人大常委会，2024-06-28 修订，2024-11-01 施行；2026-11-06 经决定修改，只改第二十九条</td><td><span class="badge ok">已核对原文</span></td></tr>
+          <tr><td>L-02</td><td>《中华人民共和国民法典》（租赁合同、格式条款）</td><td>全国人民代表大会，2021-01-01 施行</td><td><span class="badge ok">已核对原文</span></td></tr>
+          <tr><td>L-03</td><td>《中华人民共和国劳动合同法》</td><td>全国人大常委会，2012-12-28 修正</td><td><span class="badge ok">已核对原文</span></td></tr>
+          <tr><td>L-06</td><td>《中华人民共和国反电信网络诈骗法》</td><td>全国人大常委会，2022-12-01 施行</td><td><span class="badge ok">已核对原文</span></td></tr>
+          <tr><td>L-08</td><td>《中华人民共和国法律援助法》</td><td>全国人大常委会，2022-01-01 施行</td><td><span class="badge ok">已核对原文</span></td></tr>
+          <tr><td>L-15</td><td>《人工智能生成合成内容标识办法》</td><td>国家网信办等四部门，2025-09-01 施行</td><td><span class="badge ok">已核对原文</span></td></tr>
+          <tr><td>L-17</td><td>《中华人民共和国消防法》</td><td>全国人大常委会，2021-04-29 修正</td><td><span class="badge ok">已核对原文</span></td></tr>
+          <tr><td>E-02</td><td>《国家突发事件总体应急预案》</td><td>中共中央、国务院，2025-02-25</td><td><span class="badge ok">已核对原文</span></td></tr>
+          <tr><td>E-04a</td><td>《全国基础版家庭应急物资储备建议清单》</td><td>应急管理部，2020-11-29</td><td><span class="badge ok">已核对原文</span></td></tr>
+          <tr><td>W-02、W-04</td><td>《气象灾害预警信号发布与传播管理办法》及防御指南</td><td>中国气象局第 16 号令，2007-06-12</td><td><span class="badge ok">已核对原文</span></td></tr>
+          <tr><td>H-05、H-05b</td><td>关于政务服务便民热线的两份意见</td><td>国务院办公厅，国办发〔2020〕53 号、国办发〔2022〕12 号</td><td><span class="badge ok">已核对原文</span></td></tr>
+          <tr><td>P-11</td><td>公安部新闻发布会：电信网络诈骗的形势与防范要点</td><td>公安部，2026-06-12</td><td><span class="badge ok">已核对原文</span></td></tr>
+          <tr><td>P-19b</td><td>领事安全提醒；外交部全球领事保护与服务应急热线</td><td>外交部，2026-09-14</td><td><span class="badge ok">已核对原文</span></td></tr>
+          <tr><td>F-09</td><td>近三年应急救护取证培训 1371 万人次</td><td>中国红十字会官网，2026-11-19</td><td><span class="badge ok">已核对原文</span></td></tr>
+          <tr><td>R-01</td><td>急救与 2025 版国际急救指南</td><td>IFRC，2026-03-18（文件页）</td><td><span class="badge ok">已核对原文</span>（指南全文未读）</td></tr>
+          <tr><td>N-01、N-03</td><td>十类必需品；雷电安全</td><td>美国国家公园管理局、美国国家气象局</td><td><span class="badge ok">已核对原文</span>（境外语境）</td></tr>
+          <tr><td>Q-01</td><td>WCAG 2.2</td><td>W3C，2024-12-12</td><td><span class="badge ok">已核对原文</span></td></tr>
+          <tr><td>Q-05</td><td>《生成式人工智能服务管理暂行办法》</td><td>国家网信办等七部门，2023-08-15 施行</td><td><span class="badge ok">已核对原文</span></td></tr>
+          <tr><td>W-01a</td><td>国家突发事件预警信息发布系统</td><td>—</td><td><span class="badge stop">未能访问</span>（系统升级中）</td></tr>
+          <tr><td>—</td><td>取暖、燃气、食物保存、医疗设备、心肺复苏操作的具体建议</td><td>—</td><td><span class="badge warn">待取得</span>（不发布）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>标注为“设计判断”的内容没有外部依据，是本站做出的选择，需要在用户测试中检验，并由审阅者确认。</p>
+  </section>
+
+  <section class="block" id="review">
+    <h2>审核状态</h2>
+    <p>每一页底部都写明了审核状态。状态由发布流程控制，不能手工改写。</p>
+    <div class="tbl">
+      <table>
+        <caption>状态的含义，以及公众能否看到</caption>
+        <thead><tr><th scope="col">状态</th><th scope="col">含义</th><th scope="col">公众能否看到</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge">草稿</span></td><td>还没有提交审核，或者还在等审阅者。</td><td>看不到。</td></tr>
+          <tr><td><span class="badge">待审</span></td><td>已经提交，内容齐全。</td><td>看不到。</td></tr>
+          <tr><td><span class="badge warn">专业审阅中</span></td><td>相应的专业人员正在逐条核对。</td><td>看不到。</td></tr>
+          <tr><td><span class="badge ok">已审核</span></td><td>按风险等级要求的审阅全部通过。页面写明审阅范围、审阅者背景和日期。</td><td>能看到。</td></tr>
+          <tr><td><span class="badge warn">复核中</span></td><td>法规、渠道或当地条件发生了变化，或者有人报告了问题，正在重新核对。</td><td>能看到，页面带有提示。</td></tr>
+          <tr><td><span class="badge stop">暂停</span></td><td>内容可能有错，核实之前暂停显示。</td><td>看到的是暂停说明。</td></tr>
+          <tr><td><span class="badge stop">已撤回</span></td><td>确认有错，并且不能通过更正解决。</td><td>看到的是撤回说明。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>这个原型里的全部内容都是草稿。</strong>没有通过审核的场景（例如“身边有人突然倒地”），公众看到的是<a href="unpublished.html">占位页</a>。</p>
+  </section>
+
+  <section class="block" id="privacy">
+    <h2>隐私与数据</h2>
+    <ul>
+      <li>浏览和学习：不收集任何数据。</li>
+      <li>准备工具里填写的内容（联系人、集合点）：只保存在这台设备的浏览器里，不上传。可以用“清除”按钮删除。</li>
+      <li>地区选择：只保存在这台设备上。本站不请求定位。</li>
+      <li>不请求的权限：定位、通讯录、相机、麦克风。</li>
+      <li>纠错与反馈：由你自愿提交；只用来核实问题。请不要填写身份证号、合同、住址或受害经过。</li>
+    </ul>
+    <p>你填写的内容只保存在这台设备上，我们没有收到，也无法替你删除它。</p>
+    <p class="note">设计依据：处理个人信息应当具有明确、合理的目的，采取对个人权益影响最小的方式（L-07 第六条）；个人信息处理规则应当集中公开展示、清晰易懂（L-14 第二十一条）。</p>
+  </section>
+
+  <section class="block" id="a11y">
+    <h2>无障碍</h2>
+    <ul>
+      <li>可以只用键盘完成所有操作。按 Tab 键在按钮和选项之间移动，焦点有明显的框。</li>
+      <li>文字放大到 200%，或者在窄屏上，内容不会丢失。</li>
+      <li>状态不只靠颜色表示：每个徽标都带文字。</li>
+      <li>选择之后的反馈带有状态标记，读屏软件应当会自动播报。这一点还没有用真实的读屏软件验证。</li>
+      <li>没有时间限制。</li>
+      <li>每一页底部的“纠错与反馈”都在同一个位置。</li>
+    </ul>
+    <p>本站以 WCAG 2.2 的 AA 级为目标（W3C 推荐标准，2024-12-12）。原型做过自动检查和脚本驱动的操作测试，记录见方案文档 06 的测试记录；用真实的读屏软件、真实的手机和真人做的测试还没有做。发现无障碍问题，请<a href="#report">告诉我们</a>。</p>
+  </section>
+
+  <section class="block" id="ai">
+    <h2>人工智能的使用</h2>
+    <p>这个原型是在人工智能助手的协助下起草的。下面写明它能做什么、不能做什么。</p>
+    <ul>
+      <li><strong>它能做：</strong>从官方来源整理候选资料；起草解释性文字的初稿，每一句附上依据；生成练习情境的候选。</li>
+      <li><strong>它不能做：</strong>发布任何内容；生成没有核对过的号码、地址、路线和时间；针对某个人的具体情况给出行动建议；在事件进行中自动生成避险指引。</li>
+      <li><strong>引用范围：</strong>只能引用台账里“已核对原文”的条目。找不到依据时不写。</li>
+      <li><strong>回答不了的时候：</strong>显示“没有找到已核验的信息”，给出最近的官方渠道，不猜测。</li>
+    </ul>
+    <p>人工智能起草的内容，与人工起草的内容走同样的审核，标准不降低。</p>
+    <p class="note">设计依据：《人工智能生成合成内容标识办法》自 2025 年 9 月 1 日起施行，要求对生成合成内容添加显式标识和隐式标识（L-15 第三条至第五条）；《生成式人工智能服务管理暂行办法》要求对生成内容进行标识（Q-05 第十二条）。</p>
+  </section>
+
+  <section class="block" id="report">
+    <h2>纠错与反馈</h2>
+    <p>发现内容有错、电话打不通，或者你有不同的经历，请告诉我们。</p>
+    <form data-demo-form onsubmit="return false">
+      <p class="field"><label for="where" class="lbl">哪一页、哪一条</label><input id="where" autocomplete="off" style="width:100%"></p>
+      <p class="field"><label for="what" class="lbl">你发现了什么</label><textarea id="what" rows="4" style="width:100%"></textarea></p>
+      <p class="field"><label for="link" class="lbl">可以佐证的官方链接（选填）</label><input id="link" type="url" autocomplete="off" style="width:100%"></p>
+      <p class="field"><label for="mail" class="lbl">联系方式（选填）</label><input id="mail" autocomplete="off" style="width:100%"></p>
+      <p><button type="submit" class="btn primary">提交</button></p>
+      <p role="status" data-form-status></p>
+    </form>
+    <p><strong>请不要填写</strong>身份证号、合同内容、家庭住址或受害经过。这个原型不会真的发送任何内容：点了“提交”也只会在页面上显示一行提示，表单里的内容不会离开这台设备。</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>版本 0.1.0（原型）· 页面更新 2026-12-06 · <span class="badge">全部内容：草稿，未经专业审核</span></p>
+    <ul>
+      <li><a href="#evidence">依据与证据台账</a></li>
+      <li><a href="#review">审核状态说明</a></li>
+      <li><a href="#privacy">隐私与数据</a></li>
+      <li><a href="#a11y">无障碍说明</a></li>
+      <li><a href="#report">纠错与反馈</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

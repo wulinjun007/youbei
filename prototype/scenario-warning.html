@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>收到了橙色或红色预警信号 · 有备（工作名）原型</title>
+<meta name="description" content="收到橙色或红色预警信号之后：先核对，再判断，然后行动。本页为未经审核的原型演示。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5394'/%3E%3Cpath d='M32 9l18 7v12c0 12-8 22-18 27-10-5-18-15-18-27V16z' fill='%23fff'/%3E%3Cpath d='M24 31l6 6 11-12' fill='none' stroke='%230b5394' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body data-mode="emergency">
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="proto">
+  <div class="wrap">
+    <p><strong>原型演示</strong>：页面内容未经专业审核，不能用于真实紧急情况。</p>
+    <button type="button" class="btn" data-review-toggle aria-pressed="false">评审视图：关</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">有备</a>
+    <nav class="modes" aria-label="使用模式">
+      <a href="learn.html" data-mode="learn">学习</a>
+      <a href="prepare.html" data-mode="prepare">准备</a>
+      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="meta" data-offline-note hidden>你现在是离线状态，看到的是此前保存的副本，不反映最新情况。请核对页面底部的更新时间。</p>
+
+  <div class="first-screen">
+    <h1>收到了橙色或红色预警信号</h1>
+    <p><strong>适用条件：</strong>你的手机收到了气象或应急管理部门发布的预警，或者在官方渠道看到了预警信号。你所在的地区可能已经受到或者即将受到影响。</p>
+
+    <h2>关键行动</h2>
+    <ol class="steps">
+      <li>看清这条预警是谁发的、什么时候发的、针对哪里。<span class="ev ok">L-01 第六十四条</span></li>
+      <li>到官方渠道核对。截图和转发的消息不算数。<span class="ev ok">W-02 第十条：不得传播虚假、过时的预警信号</span> <span class="ev">“不算数”为设计判断</span></li>
+      <li>橙色表示严重，红色表示特别严重，红色最高。<span class="ev ok">L-01 第六十三条</span> <span class="ev ok">W-02 第三条</span></li>
+      <li>不要外出。不要进入地下车库、地下商场、隧道和低洼地带。<span class="ev stop">需专业审阅</span></li>
+      <li>留意属地政府和社区有没有发布停课、停业、转移的指令。发了就照做。<span class="ev ok">E-02</span> <span class="ev ok">L-01 第七十九条</span></li>
+    </ol>
+
+    <h2>求助入口</h2>
+    <ul class="calls">
+      <li><a href="tel:110">110<span>有人被困、公共设施险情、灾害事故。<span class="ev ok">H-05b</span></span></a></li>
+      <li><a href="tel:120">120<span>有人受伤或身体不适。<span class="ev ok">H-05 紧急热线</span> <span class="ev todo">受理范围待核</span></span></a></li>
+      <li><a href="tel:12345">12345<span>不紧急的求助和咨询。<span class="ev ok">H-05</span></span></a></li>
+    </ul>
+    <p><strong>哪里看官方预警：</strong>以发布这条预警的气象台站、属地政府和应急管理部门的发布为准。本站不发布预警，也不保证任何路线或地点的安全。<span class="ev ok">W-02 第七条</span></p>
+    <p class="note">设计备注：国家突发事件预警信息发布平台的网站（12379.cn）在 2026-12-06 核对时显示“系统升级中”，所以这里没有把它列为可用渠道（状态 4：渠道失效）。复核通过之后再加进来，并写上核对日期。</p>
+  </div>
+
+  <div class="meta-row">
+    <span>适用地区 <b>全国</b></span>
+    <span>更新 <b>2026-12-06</b></span>
+    <span>核对 <b>2026-12-06</b></span>
+    <span>版本 <b>0.1.0</b></span>
+    <span><span class="badge stop">草稿 · 专业审阅中</span></span>
+  </div>
+
+  <section class="block">
+    <h2>1　场景与阶段</h2>
+    <p>你在室内，或者正准备出门，手机收到了橙色或红色的预警信号。现在处于预警期，情况可能在一到几个小时内变化。</p>
+  </section>
+
+  <section class="block">
+    <h2>2　适用人群和地区</h2>
+    <p><strong>适用</strong></p>
+    <ul>
+      <li>全国。预警等级的含义是全国统一的。<span class="ev ok">L-01 第六十三条</span></li>
+      <li>收到预警、但还没有出现人员受伤或被困的人。</li>
+      <li>家里有老人、儿童、病人、孕妇或行动不便者的家庭，需要更早开始准备。<span class="ev ok">E-02：对特殊人群采取针对性通知措施</span> <span class="ev">“更早准备”为设计判断</span></li>
+    </ul>
+    <p><strong>不适用</strong></p>
+    <ul>
+      <li>已经有人受伤或被困：先打 120 或 110。</li>
+      <li>你要找的是实时的避难路线或安全地点：本站不提供，以属地政府和社区的通知为准。</li>
+    </ul>
+    <p><strong>地区差异</strong>：各省、自治区、直辖市可以根据本地灾害的特点，选用或增设预警信号的种类，设置不同的标准，并经国务院气象主管机构审查同意。<span class="ev ok">W-02 第十六条</span> 所以具体某一条预警的意思，要结合当地气象台站发布的说明。</p>
+  </section>
+
+  <section class="block">
+    <h2>3　可观察信号</h2>
+    <ul>
+      <li>预警信号的种类和颜色。<span class="ev ok">W-02 第二条、第三条</span></li>
+      <li>发布单位和发布时间。<span class="ev ok">L-01 第六十四条</span></li>
+      <li>预警写明的起始时间和可能影响的范围。<span class="ev ok">E-02</span></li>
+      <li>属地政府、社区、学校或单位发布的通告：停课、停业、转移。<span class="ev ok">E-02</span></li>
+      <li>窗外的实际变化：雨势、风力、积水上涨、停电。<span class="ev stop">设计判断 · 需专业审阅</span></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>4　必要判断</h2>
+    <div class="tbl">
+      <table>
+        <caption>你要回答的问题，以及怎样回答</caption>
+        <thead><tr><th scope="col">要回答的问题</th><th scope="col">判断依据</th></tr></thead>
+        <tbody>
+          <tr><td>这条预警是真的吗？</td><td>看发布单位是不是气象台站或政府部门，看发布时间；到官方渠道核对。气象预警信号由气象台站统一发布。<span class="ev ok">W-02 第七条、第十条</span></td></tr>
+          <tr><td>它针对我这里吗？</td><td>看预警写明的可能影响范围。<span class="ev ok">E-02</span></td></tr>
+          <tr><td>我现在所在的位置有什么风险？</td><td>是不是在低洼处、地下空间、河道附近、危旧房或临时建筑里。<span class="ev stop">设计判断 · 需专业审阅</span></td></tr>
+          <tr><td>我和家人需要更早行动吗？</td><td>家里有没有老人、儿童、病人、孕妇、行动不便者。<span class="ev ok">E-02</span> <span class="ev">“更早行动”为设计判断</span></td></tr>
+          <tr><td>有没有明确的指令？</td><td>政府发了停课、停业、转移的指令，就照做。个人应当服从指挥和安排。<span class="ev ok">L-01 第七十九条</span> <span class="ev ok">E-02</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>5　优先行动</h2>
+    <ol class="steps">
+      <li>读一遍预警的发布单位、发布时间和影响范围。<span class="ev ok">L-01 第六十四条</span> <span class="ev ok">E-02</span></li>
+      <li>到官方渠道核对这条预警。转发的截图、没有发布单位和时间的消息，不作数。<span class="ev ok">W-02 第十条</span> <span class="ev">“不作数”为设计判断</span></li>
+      <li>弄清等级：橙色是Ⅱ级（严重），红色是Ⅰ级（特别严重）。<span class="ev ok">W-02 第三条</span></li>
+      <li>留在建筑物里，不要外出；不要进入地下车库、地下商场、隧道和低洼地带。<span class="ev stop">W-04 只有面向政府和单位的条目 · 需专业审阅</span></li>
+      <li>查看属地政府和社区有没有发布停课、停业、转移的指令，并照做。<span class="ev ok">E-02</span> <span class="ev ok">L-01 第七十九条</span></li>
+    </ol>
+    <p class="note">设计备注：第 4 条的原型写法来自暴雨预警信号防御指南的转写，原文（“转移危险地带人员和危房居民到安全场所避雨”“处于危险地带的单位应当停课、停业”“停止集会、停课、停业”）是面向政府和单位的。面向个人的表述必须由有应急或气象背景的审阅者逐条确认，并补充各灾种的公众防护指南。</p>
+  </section>
+
+  <section class="block">
+    <h2>6　后续步骤</h2>
+    <ul>
+      <li>继续关注官方发布。发布警报的政府会根据事态适时调整预警级别并重新发布。<span class="ev ok">L-01 第七十条</span></li>
+      <li>给手机充好电；取出手电筒、饮用水和方便食品。<span class="ev ok">E-04a</span></li>
+      <li>告诉家人你在哪里、是否安全。<span class="ev">设计判断</span></li>
+      <li>事件结束之后，再看灾后恢复的内容（本站第二批）。</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>7　停止或转介条件</h2>
+    <p>出现下面任何一种情况，就不要再按这一页自己判断。</p>
+    <ul>
+      <li>有人受伤或身体不适：打 120。</li>
+      <li>发生火灾或有险情：打 119。<span class="ev ok">L-17 第四十四条（发现火灾应当立即报警）</span></li>
+      <li>有人被困，或者出现公共设施险情、灾害事故：打 110。<span class="ev ok">H-05b</span></li>
+      <li>属地政府或社区发布了转移指令：按指令走，不再自己判断去留。<span class="ev ok">L-01 第七十九条</span></li>
+      <li>两条官方消息说法不一致，或者你无法确认：以属地政府和气象台站的发布为准（状态 5：来源冲突）。</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>8　资源不足时的处理</h2>
+    <p><strong>最低版本</strong></p>
+    <ul>
+      <li>不要出门，不要进入地下空间。</li>
+      <li>省着用手机的电，只看官方渠道。</li>
+      <li>按照基础清单，家里至少有每人 3 天的饮用水（至少 3 升/人）和方便食品。<span class="ev ok">E-04a</span></li>
+    </ul>
+    <p><strong>没有网络的时候</strong></p>
+    <ul>
+      <li>用收音机收听应急广播。<span class="ev ok">E-04a</span></li>
+      <li>问社区、物业和邻居有没有新的通告。<span class="ev">设计判断</span></li>
+    </ul>
+    <p><strong>行动不便，或者家里有人需要照护</strong></p>
+    <ul>
+      <li>提前联系社区或物业，说明需要什么帮助。<span class="ev stop">设计判断 · 需专业审阅</span></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>9　依据与版本</h2>
+    <ul>
+      <li>〔L-01〕全国人民代表大会常务委员会，《中华人民共和国突发事件应对法》，2024-06-28 修订，2024-11-01 施行。国家法律法规数据库。第六十三、六十四、六十五、七十、七十九条。</li>
+      <li>〔L-01b〕全国人民代表大会常务委员会，《关于修改〈中华人民共和国突发事件应对法〉等十五部法律的决定》，2026-11-06 通过并施行。对这部法律只改了第二十九条的一处表述，不涉及本页引用的条文。</li>
+      <li>〔E-02〕中共中央、国务院，《国家突发事件总体应急预案》，2025-02-25 新华社发布。</li>
+      <li>〔W-02〕中国气象局，《气象灾害预警信号发布与传播管理办法》（中国气象局第 16 号令），2007-06-12 公布施行。第二、三、七、十、十六条及附件。</li>
+      <li>〔E-04a〕应急管理部，《全国基础版家庭应急物资储备建议清单》，2020-11-29。</li>
+      <li>〔H-05〕国务院办公厅，国办发〔2020〕53 号；〔H-05b〕国办发〔2022〕12 号。</li>
+      <li>〔L-17〕《中华人民共和国消防法》，2021-04-29 修正。</li>
+    </ul>
+    <p>以上条目的逐字摘录、来源链接和限制，见方案文档 03 的证据台账。核对日期：2026-12-06。</p>
+    <p class="note">设计备注：W-02 是 2007 年的部门规章；是否已有更新版本，需要人工向发布机关确认。</p>
+  </section>
+
+  <section class="block">
+    <h2>10　审核状态</h2>
+    <dl>
+      <div><dt><span class="badge stop">草稿 · 专业审阅中</span></dt><dd>还没有通过任何专业审核。</dd></div>
+      <div><dt>风险等级</dt><dd>R1（错误的行为建议可能直接造成人身伤害）</dd></div>
+      <div><dt>需要的审阅</dt><dd>一名有应急管理或气象业务背景的审阅者，逐条核对第 3、4、5、7、8 段；一名来源核对员；一名内容编辑。</dd></div>
+      <div><dt>下次复核</dt><dd>发布之后每 3 个月一次；法规、预警信号规则或属地条件发生变化时立即复核。</dd></div>
+    </dl>
+    <p>这个页面不能用于真实紧急情况。在没有通过审核之前，公众看到的只能是<a href="unpublished.html#unpublished">占位页</a>。</p>
+  </section>
+
+  <p><a href="learn.html">平时练一练怎样判断</a> · <a href="prepare.html">提前做一份家庭联络计划</a></p>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>版本 0.1.0（原型）· 页面更新 2026-12-06 · 核对 2026-12-06 · <span class="badge">全部内容：草稿，未经专业审核</span></p>
+    <ul>
+      <li><a href="about.html#evidence">依据与证据台账</a></li>
+      <li><a href="about.html#review">审核状态说明</a></li>
+      <li><a href="about.html#privacy">隐私与数据</a></li>
+      <li><a href="about.html#a11y">无障碍说明</a></li>
+      <li><a href="about.html#report">纠错与反馈</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

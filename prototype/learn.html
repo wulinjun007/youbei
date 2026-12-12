@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>练一练：这样的电话要不要信 · 有备（工作名）原型</title>
+<meta name="description" content="用分支判断练习识别诈骗电话和消息。本页为未经审核的原型演示。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5394'/%3E%3Cpath d='M32 9l18 7v12c0 12-8 22-18 27-10-5-18-15-18-27V16z' fill='%23fff'/%3E%3Cpath d='M24 31l6 6 11-12' fill='none' stroke='%230b5394' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body data-mode="learn">
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="proto">
+  <div class="wrap">
+    <p><strong>原型演示</strong>：页面内容未经专业审核，不能用于真实紧急情况。</p>
+    <button type="button" class="btn" data-review-toggle aria-pressed="false">评审视图：关</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">有备</a>
+    <nav class="modes" aria-label="使用模式">
+      <a href="learn.html" data-mode="learn">学习</a>
+      <a href="prepare.html" data-mode="prepare">准备</a>
+      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>这样的电话，要不要信</h1>
+
+  <div class="box first">
+    <p><strong>练完这一页，你应该能做到：</strong>在通话当中认出“停止信号”，先挂断，再用你自己找到的渠道核实。</p>
+    <p class="meta">对应应急查阅页：<a href="scenario-scam.html">有人要我转账、下载或共享屏幕</a></p>
+  </div>
+
+  <section class="block">
+    <h2>先想清楚三件事</h2>
+    <ol>
+      <li><strong>对方知道你的信息，证明不了他的身份。</strong>自称公检法、银行、保险、客服的陌生来电，要求转账验资、关闭扣费、主动退费的，一律不要相信。<span class="ev ok">P-11</span> <span class="ev">“证明不了身份”为设计判断</span></li>
+      <li><strong>记住三个“不”。</strong>不相信，不贪利，不转账。凡要求转账、汇款，或者提供银行卡密码、验证码的，一律拒绝。<span class="ev ok">P-11</span></li>
+      <li><strong>不要点陌生链接，不要脱离官方应用市场下载软件。</strong>有的诈骗软件带有屏幕共享和呼叫转移的功能，装上就等于把手机的最高权限交了出去。<span class="ev ok">P-11</span></li>
+    </ol>
+    <p class="note">设计备注：上面三条都有公安部发布会的原文依据。后面的练习里另外用了两条停止信号——“要求共享屏幕”和“要求对家人保密”——它们是从同一逻辑推出的，属于设计判断，需要审阅者确认，并在用户测试中检验。</p>
+  </section>
+
+  <section class="block">
+    <h2>两个案例</h2>
+    <p><span class="badge ok">官方发布中的真实案例</span> 公安部在 2026 年 6 月 12 日的发布会上介绍了王女士的遭遇：她 63 岁，在网上结识了自称军人的诈骗分子，被诱导下载一款小众聊天软件，又扫描对方发来的二维码进入一个虚假的投资平台，从 4 月 16 日开始陆续充值共 58 万多元，还购买了 300 克黄金交给上门取金的人员，共计损失 100.97 万元。期间民警多次通过 96110 电话提示她防骗，她都以生活正常需要搪塞，拒绝和民警见面；在商场买金时售货员也提示过她。<span class="ev ok">P-11</span></p>
+    <p><span class="badge">教学虚构的案例</span> 下面练习中“冒充警察”的通话，是根据常见的诈骗特征编写的，不对应任何一起真实事件。真实的脱敏通话记录与聊天记录尚未取得。<span class="ev todo">G-03 待取得</span></p>
+  </section>
+
+  <section class="block">
+    <h2>分支判断：一通来电</h2>
+    <p>每一步先选一个做法，再看反馈。没有时间限制。</p>
+    <div data-branch="scam-graph"></div>
+    <noscript>
+      <div class="box warn">
+        <p>这个练习需要浏览器启用脚本。没有脚本时，你可以直接阅读下面的<a href="#answer-key">关键判断说明</a>和<a href="#transfer">迁移练习</a>。</p>
+      </div>
+    </noscript>
+  </section>
+
+  <section class="block" id="answer-key">
+    <h2>这个练习里的关键判断</h2>
+    <div class="tbl">
+      <table>
+        <caption>每一步容易错在哪里</caption>
+        <thead><tr><th scope="col">走到哪一步</th><th scope="col">关键错误</th><th scope="col">更稳妥的做法</th><th scope="col">依据</th></tr></thead>
+        <tbody>
+          <tr><td>对方报出你的姓名和身份证号</td><td>因为对方知道你的信息就相信</td><td>先挂断，之后自己找官方号码核实</td><td><span class="ev">设计判断</span></td></tr>
+          <tr><td>对方发来写着你名字的“逮捕令”</td><td>被图片吓住，按对方说的做</td><td>不相信自称公检法、要求转账验资的来电</td><td><span class="ev ok">P-11</span></td></tr>
+          <tr><td>对方让你添加聊天软件、下载软件</td><td>照做</td><td>不脱离官方应用市场下载软件</td><td><span class="ev ok">P-11</span></td></tr>
+          <tr><td>对方让你转账到“安全账户”，并要求保密</td><td>转账；或者继续和对方争论</td><td>一律拒绝转账，挂断</td><td><span class="ev ok">P-11</span> <span class="ev">“保密要求”为设计判断</span></td></tr>
+          <tr><td>第二个号码自称“真警察”</td><td>因为号码不同就相信第二个</td><td>都不接，拨打 96110 或到派出所当面核实</td><td><span class="ev ok">P-11</span> <span class="ev">96110</span></td></tr>
+          <tr><td>想提醒正在被骗的亲人</td><td>只发一条消息就放心了</td><td>用你本来就有的号码打电话确认</td><td><span class="ev ok">P-11（亲友转账先核实）</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="transfer">
+    <h2>迁移练习：换一种情况，你还认得出来吗</h2>
+    <p>情境变了，停止信号是一样的。每题选一个做法。</p>
+
+    <fieldset class="field" data-exercise>
+      <legend>1．“客服”来电说你的航班取消了，要给你退款。对方准确说出了你的姓名和订单号，然后请你打开屏幕共享，“协助你操作退款”。</legend>
+      <label class="choice"><input type="radio" name="t1" data-verdict="good" data-why="更稳妥。退款不需要共享屏幕。停止使用对方发来的任何链接和应用，用你自己下载的航空公司的应用或官方客服电话核实。">挂断。打开航空公司自己的应用，或打官方客服电话核实。</label>
+      <label class="choice"><input type="radio" name="t1" data-verdict="bad" data-why="关键错误。屏幕共享会让对方看到你的密码和验证码。对方知道订单信息，证明不了他是客服。">对方知道订单号，应该是真的。打开屏幕共享。</label>
+      <label class="choice"><input type="radio" name="t1" data-verdict="weak" data-why="不够稳妥。你没有共享屏幕，这很好；但你的银行卡号和验证码在任何情况下都不应该交给陌生来电的一方。">不共享屏幕，但把退款需要的银行卡号和刚收到的验证码报给对方。</label>
+      <p class="js-only-inline"><button type="button" class="btn" data-check>查看反馈</button></p>
+      <div data-feedback aria-live="polite"></div>
+    </fieldset>
+
+    <fieldset class="field" data-exercise>
+      <legend>2．“领导”在一个新加的聊天窗口里发来一段语音，声音很像他本人。他要你马上替他转一笔款，说“正在开会，不方便接电话”。</legend>
+      <label class="choice"><input type="radio" name="t2" data-verdict="bad" data-why="关键错误。声音像，证明不了是本人。转账的要求加上“不方便接电话”的理由，正是需要停下来核实的时候。">声音很像，而且催得很急。先转了再说。</label>
+      <label class="choice"><input type="radio" name="t2" data-verdict="good" data-why="更稳妥。用你原本保存的号码打电话，或者当面确认。对亲友和领导要求转账的，一定要先核实。">不转账。用你本来就有的号码打给领导，或者到他办公室当面确认。</label>
+      <label class="choice"><input type="radio" name="t2" data-verdict="weak" data-why="不够稳妥。你提出了疑问，但仍在对方指定的渠道里等他证明自己。对方可以继续施压，或者伪造证明。核实必须通过你自己找到的渠道。">在这个新窗口里问他几个只有领导才知道的问题，看他能不能答上来。</label>
+      <p class="js-only-inline"><button type="button" class="btn" data-check>查看反馈</button></p>
+      <div data-feedback aria-live="polite"></div>
+    </fieldset>
+
+    <fieldset class="field" data-exercise>
+      <legend>3．室友发来消息说“我的手机快没电了，有一个验证码会发到你手机上，你帮我报给我”。这条消息来自室友常用的聊天账号。</legend>
+      <label class="choice"><input type="radio" name="t3" data-verdict="weak" data-why="不够稳妥。你多了心，这是对的；但“只报给他本人”这个做法仍然有风险：账号可能被盗，电话也可能被仿冒。最稳妥的是完全不肯提供验证码，等见面再说。">把验证码报给他，但先问一个只有你们俩才知道的问题。</label>
+      <label class="choice"><input type="radio" name="t3" data-verdict="good" data-why="更稳妥。验证码不能提供给任何人。真实的室友可以通过另一条途径解决；如果他真的需要帮助，见面再说也不迟。">不提供验证码。等见到他本人再说。</label>
+      <label class="choice"><input type="radio" name="t3" data-verdict="bad" data-why="关键错误。账号来自室友，不代表消息是室友发的；账号可能被盗。验证码是你账户的最后一道门。">是室友常用的账号，直接把验证码报给他。</label>
+      <p class="js-only-inline"><button type="button" class="btn" data-check>查看反馈</button></p>
+      <div data-feedback aria-live="polite"></div>
+    </fieldset>
+
+    <details class="nojs-only">
+      <summary>对答案（没有脚本时的静态答案）</summary>
+      <p>第 1 题：第一项更稳妥。第 2 题：第二项更稳妥。第 3 题：第二项更稳妥。每一项的说明见方案文档 06 的任务卡。</p>
+    </details>
+    <p class="note">设计备注：三个情境中，航班退款和“领导”语音两条与公安部发布会列出的高发类型（机票退改签、冒充领导熟人）对应；第三条是设计判断。三条都需要反诈背景的审阅者确认。</p>
+  </section>
+
+  <section class="block">
+    <h2>下一步</h2>
+    <ul>
+      <li>遇到类似情况，按<a href="scenario-scam.html">应急查阅页</a>做。</li>
+      <li>在<a href="prepare.html#contact">家庭联络计划</a>里加一条约定：家里人互相转账之前，必须先打电话确认。<span class="ev">设计判断</span></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>依据与版本</h2>
+    <ul>
+      <li>〔P-11〕公安部新闻发布会实录，2026-06-12。</li>
+      <li>〔L-06〕《中华人民共和国反电信网络诈骗法》，2022-12-01 施行。第三十四条规定了预警劝阻系统。</li>
+    </ul>
+    <p>核对日期：2026-12-06。<span class="badge">草稿 · 需要反诈背景审阅</span></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>版本 0.1.0（原型）· 页面更新 2026-12-06 · 核对 2026-12-06 · <span class="badge">全部内容：草稿，未经专业审核</span></p>
+    <ul>
+      <li><a href="about.html#evidence">依据与证据台账</a></li>
+      <li><a href="about.html#review">审核状态说明</a></li>
+      <li><a href="about.html#privacy">隐私与数据</a></li>
+      <li><a href="about.html#a11y">无障碍说明</a></li>
+      <li><a href="about.html#report">纠错与反馈</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script type="application/json" id="scam-graph">
+{
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "title": "来电",
+      "scene": "你接到一个电话。对方自称是某市公安局的民警，说你的电话卡在外地发过诈骗短信，涉案金额很大，要你配合调查。对方能说出你的姓名和身份证号。",
+      "options": [
+        { "text": "对方连我的身份证号都知道，应该是真的。我听他继续说。", "verdict": "bad", "brief": "因为对方知道个人信息就相信了", "feedback": "对方知道你的信息，证明不了他的身份。继续听下去，你就在按对方的节奏走了。", "principle": "身份只能通过你自己找到的渠道核实。", "next": "n2" },
+        { "text": "先挂断。我不在电话里处理，之后自己找官方号码核实。", "verdict": "good", "brief": "先挂断，再独立核实", "feedback": "这是更稳妥的做法。挂断之后做什么，决定了后面会不会再被对方找到。", "principle": "先停下来，再核实。", "next": "n4" },
+        { "text": "我不理他，也不告诉家里人。", "verdict": "weak", "brief": "挂断了，但没有核实，也没有告诉家人", "feedback": "你没有按对方说的做，这很好。但对方知道你的信息，可能转头去找你的家人。说一声，家里人就有了防备。", "principle": "被盯上的人不只是你一个。", "next": "n4" }
+      ]
+    },
+    "n2": {
+      "title": "“逮捕令”",
+      "scene": "对方把电话转给一位“刑警队长”，让你添加一个聊天软件“做笔录”，并发来一张印着你名字和照片的“逮捕令”图片。",
+      "options": [
+        { "text": "按要求添加聊天软件。", "verdict": "bad", "brief": "按对方的要求添加聊天软件", "feedback": "离开电话、转到对方指定的聊天软件，是为了让你脱离原来的通信渠道，也方便对方发链接和软件给你。", "principle": "不要转到对方指定的渠道。", "next": "n3" },
+        { "text": "看到逮捕令，我害怕了。先按他说的做。", "verdict": "bad", "brief": "被“逮捕令”吓住，按对方说的做", "feedback": "自称公检法、要求你配合调查并转账验资的，一律不要相信。图片可以伪造。害怕是正常的，但决定要在平静的时候做。", "principle": "自称公检法的陌生来电，一律不要相信。", "next": "n3" },
+        { "text": "挂断。我不会添加，也不会再接。", "verdict": "good", "brief": "不相信，不添加", "feedback": "这是更稳妥的做法。自称公检法、要求转账验资的陌生来电，一律不要相信。", "principle": "不相信，不转账。", "next": "n4" }
+      ]
+    },
+    "n3": {
+      "title": "“安全账户”",
+      "scene": "对方说要对你做“资金清查”，让你把存款转到指定的“安全账户”，还特别叮嘱：不许告诉任何人，否则就是泄密。",
+      "options": [
+        { "text": "把钱转到安全账户，配合清查。", "verdict": "bad", "brief": "把钱转到了所谓的“安全账户”", "feedback": "这是一个关键错误。凡要求转账、汇款的，一律拒绝。如果已经转了，立即联系银行和支付平台，并向公安机关报案。", "principle": "凡要求转账的，一律拒绝。", "next": "" },
+        { "text": "不转账。挂断，然后拨打 96110，或者到派出所当面问。", "verdict": "good", "brief": "拒绝转账，并通过公安的渠道核实", "feedback": "这是更稳妥的做法。96110 是公安的预警劝阻电话；拿不准的时候，也可以直接到派出所。", "principle": "拒绝转账，通过公安的渠道核实。", "next": "" },
+        { "text": "不转账。但我继续跟他理论，让他证明这个账户是真的。", "verdict": "weak", "brief": "没有转账，但继续和对方纠缠", "feedback": "你没有转账，这是最重要的。但继续争论，等于给自己更多被说服的时间。对方靠的就是拖时间：谈得越久，你越可能按他的思路走。", "principle": "拒绝之后，结束对话。", "next": "" }
+      ]
+    },
+    "n4": {
+      "title": "第二个号码",
+      "scene": "挂断之后，另一个号码打来，说“刚才那个是骗子，我才是真警察”。同时你收到一条短信，说你“涉嫌洗钱，两小时内不配合就冻结账户”。",
+      "options": [
+        { "text": "两个号码不一样，那第二个可能是真的。我接起来听他说。", "verdict": "bad", "brief": "因为号码不同就相信了第二个来电", "feedback": "号码不同，不代表第二个人是真的。对方可能有多个人、多个号码轮流联系你。短信里的“两小时内”是在制造紧迫感。", "principle": "紧迫感是停止信号，不是行动的理由。", "next": "n5" },
+        { "text": "都不接。拨打 96110，或者到派出所当面核实。", "verdict": "good", "brief": "都不接，通过公安的渠道核实", "feedback": "这是更稳妥的做法。核实要走你自己找到的渠道，而不是对方提供的渠道。", "principle": "用你自己找到的渠道核实。", "next": "n5" }
+      ]
+    },
+    "n5": {
+      "title": "室友",
+      "scene": "你想起室友昨天说过，“领导”让她帮忙转一笔钱。你想提醒她。",
+      "options": [
+        { "text": "在聊天窗口里给她发一句“那是骗局，别转”，就算提醒过了。", "verdict": "weak", "brief": "只发了一条消息就算提醒过了", "feedback": "你提醒了，这很好。但如果她的聊天账号已经被对方盯上，她可能看不到，或者对方会替“你”回话。再往前做一步。", "principle": "提醒要确认对方真的收到并且停手了。", "next": "" },
+        { "text": "用我本来就存的号码给她打电话，确认她没有转；如果她正在转，让她立刻停手并联系银行。", "verdict": "good", "brief": "打电话确认，并让她停手", "feedback": "这是更稳妥的做法。对亲友要求转账的，一定要先核实；反过来也一样。", "principle": "转账之前先核实，提醒也要核实。", "next": "" }
+      ]
+    }
+  }
+}
+</script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
