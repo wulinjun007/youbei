@@ -117,6 +117,56 @@ def main(argv):
                 problems.append('%s：链接指向不存在的文件 %s' % (name, href))
             elif anchor and tname in docs and anchor not in docs[tname].ids:
                 problems.append('%s：锚点不存在 %s' % (name, href))
+    # 图片与视频：文件存在、alt 与尺寸齐全、视频有字幕且不自动播放
+    media_report = []
+    for name in sorted(docs):
+        with open(os.path.join(root, name), encoding='utf-8') as f:
+            raw = f.read()
+        for tag in re.findall(r'<img\b[^>]*>', raw):
+            attrs = dict(re.findall(r'([a-zA-Z-]+)="([^"]*)"', tag))
+            src = attrs.get('src', '')
+            if not src:
+                problems.append('%s：<img> 缺少 src' % name)
+                continue
+            if not os.path.exists(os.path.join(root, src)):
+                problems.append('%s：图片不存在 %s' % (name, src))
+            if 'alt' not in attrs:
+                problems.append('%s：图片缺少 alt %s' % (name, src))
+            for dim in ('width', 'height'):
+                if dim not in attrs:
+                    problems.append('%s：图片缺少 %s %s（避免加载时跳动）' % (name, dim, src))
+        for block in re.findall(r'<video\b[^>]*>.*?</video>', raw, flags=re.S):
+            open_tag = re.match(r'<video\b[^>]*>', block).group(0)
+            attrs = dict(re.findall(r'([a-zA-Z-]+)="([^"]*)"', open_tag))
+            if 'autoplay' in open_tag:
+                problems.append('%s：视频设置了 autoplay，应改为用户自己点播放' % name)
+            if not re.search(r'\bcontrols\b', open_tag):
+                problems.append('%s：视频缺少 controls' % name)
+            poster = attrs.get('poster')
+            if not poster or not os.path.exists(os.path.join(root, poster)):
+                problems.append('%s：视频封面不存在 %s' % (name, poster))
+            for tag in re.findall(r'<(?:source|track)\b[^>]*>', block):
+                a = dict(re.findall(r'([a-zA-Z-]+)="([^"]*)"', tag))
+                src = a.get('src', '')
+                if not src or not os.path.exists(os.path.join(root, src)):
+                    problems.append('%s：视频或字幕文件不存在 %s' % (name, src))
+            if not re.search(r'kind="captions"', block):
+                problems.append('%s：视频缺少字幕（kind="captions"）' % name)
+            if '文字稿' not in block and 'transcript' not in block:
+                problems.append('%s：视频周边没有文字稿' % name)
+    print('== 图片与视频 ==')
+    for sub in ('img', 'video'):
+        d = os.path.join(root, 'assets', sub)
+        if os.path.isdir(d):
+            files = sorted(os.listdir(d))
+            total = sum(os.path.getsize(os.path.join(d, f)) for f in files)
+            for f in files:
+                size = os.path.getsize(os.path.join(d, f))
+                media_report.append('%-28s %8.1f KB %s' % ('assets/%s/%s' % (sub, f), size / 1024,
+                                                           '（视频超过 3 MB 预算）' if sub == 'video' and f.endswith('.mp4') and size > 3 * 1024 * 1024 else ''))
+            media_report.append('%-28s %8.1f KB' % ('assets/%s 合计' % sub, total / 1024))
+    print('\n'.join(media_report))
+
     # 对比度
     with open(os.path.join(root, 'assets', 'style.css'), encoding='utf-8') as f:
         css = f.read()

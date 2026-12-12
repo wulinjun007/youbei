@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="lvTitle lvDesc">
+  <title id="lvTitle">预警信号的四个等级</title>
+  <desc id="lvDesc">从高到低依次是红色一级特别严重、橙色二级严重、黄色三级较重、蓝色四级一般。一级为最高级别。</desc>
+  <rect width="640" height="400" rx="20" fill="#ffffff"/>
+  <text x="32" y="48" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="28" font-weight="700" fill="#1d1d1f">四个等级，一级最高</text>
+  <text x="32" y="76" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" fill="#6e6e73">红色最高，蓝色最低。</text>
+
+  <g font-family="-apple-system, 'PingFang SC', sans-serif">
+    <rect x="32" y="100" width="150" height="50" rx="25" fill="#d70015"/>
+    <text x="107" y="133" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">红色 Ⅰ级</text>
+    <text x="206" y="134" font-size="26" font-weight="600" fill="#1d1d1f">特别严重</text>
+
+    <rect x="32" y="168" width="150" height="50" rx="25" fill="#e8730c"/>
+    <text x="107" y="201" text-anchor="middle" font-size="24" font-weight="700" fill="#1d1d1f">橙色 Ⅱ级</text>
+    <text x="206" y="202" font-size="26" font-weight="600" fill="#1d1d1f">严重</text>
+
+    <rect x="32" y="236" width="150" height="50" rx="25" fill="#f0c419"/>
+    <text x="107" y="269" text-anchor="middle" font-size="24" font-weight="700" fill="#1d1d1f">黄色 Ⅲ级</text>
+    <text x="206" y="270" font-size="26" font-weight="600" fill="#1d1d1f">较重</text>
+
+    <rect x="32" y="304" width="150" height="50" rx="25" fill="#1e6fd9"/>
+    <text x="107" y="337" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">蓝色 Ⅳ级</text>
+    <text x="206" y="338" font-size="26" font-weight="600" fill="#1d1d1f">一般</text>
+
+    <text x="32" y="386" font-size="14" fill="#6e6e73">依据 L-01 第六十三条、W-02 第三条。本图由本项目绘制，不是官方图标。</text>
+  </g>
+</svg>

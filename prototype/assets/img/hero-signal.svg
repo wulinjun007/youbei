@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">示意图：手机收到预警信号，旁边是核对通过的标记</title>
+  <desc id="heroDesc">一部手机显示橙色预警卡片，左侧是表示信号扩散的波纹，右侧是蓝色盾牌和对勾。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef4fd"/>
+      <stop offset="1" stop-color="#f7f7fa"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a84ff"/>
+      <stop offset="1" stop-color="#0066cc"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#1d1d1f" flood-opacity=".16"/>
+    </filter>
+    <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#d70015" flood-opacity=".14"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" rx="0" fill="url(#bg)"/>
+  <circle cx="1010" cy="120" r="190" fill="#dbe9fb" opacity=".75"/>
+  <circle cx="150" cy="590" r="150" fill="#e4e4ec" opacity=".75"/>
+
+  <!-- 信号波纹 -->
+  <g fill="none" stroke="#0071e3" stroke-linecap="round">
+    <circle cx="352" cy="330" r="52" stroke-width="10" opacity=".55"/>
+    <circle cx="352" cy="330" r="96" stroke-width="8" opacity=".32"/>
+    <circle cx="352" cy="330" r="140" stroke-width="6" opacity=".16"/>
+  </g>
+
+  <!-- 手机 -->
+  <g filter="url(#soft)">
+    <rect x="438" y="78" width="330" height="536" rx="48" fill="#1d1d1f"/>
+    <rect x="452" y="92" width="302" height="508" rx="36" fill="#ffffff"/>
+    <rect x="548" y="108" width="110" height="12" rx="6" fill="#e8e8ed"/>
+  </g>
+
+  <!-- 预警卡片 -->
+  <g filter="url(#cardShadow)">
+    <rect x="476" y="164" width="254" height="210" rx="26" fill="#fff1f2" stroke="#d70015" stroke-width="3"/>
+  </g>
+  <circle cx="512" cy="202" r="13" fill="#d70015"/>
+  <text x="536" y="210" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="22" font-weight="600" fill="#8f1d1d">气象预警</text>
+  <text x="500" y="262" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="40" font-weight="700" fill="#1d1d1f">橙色预警</text>
+  <text x="500" y="302" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="20" fill="#4a4a52">Ⅱ级 · 严重</text>
+
+  <g font-family="-apple-system, 'PingFang SC', sans-serif" font-size="19" fill="#3f3f48">
+    <text x="500" y="342">发布单位：市气象台</text>
+    <text x="500" y="372">发布时间：今天 18:40</text>
+  </g>
+
+  <!-- 下方提示条 -->
+  <g>
+    <rect x="476" y="408" width="254" height="58" rx="16" fill="#f5f5f7"/>
+    <text x="498" y="444" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="19" font-weight="600" fill="#3f3f48">到官方渠道核对</text>
+  </g>
+
+  <!-- 盾牌与对勾 -->
+  <g transform="translate(902,318)">
+    <path d="M0 -128 L112 -82 V22 C112 116 48 174 0 200 C-48 174 -112 116 -112 22 V-82 Z" fill="url(#shield)"/>
+    <path d="M-46 22 L-10 62 L54 -14" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="902" y="590" text-anchor="middle" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="24" font-weight="600" fill="#1d1d1f">先核对，再行动</text>
+  <text x="902" y="622" text-anchor="middle" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" fill="#6e6e73">本站不发布预警</text>
+</svg>

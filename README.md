@@ -54,10 +54,13 @@ prototype/                        可交互原型：13 个页面，纯 HTML、CS
   resources.html                  资源：相关开源项目与全球官方资源（核对 2026-12-13）
   about.html                      关于与依据、隐私、无障碍、人工智能的使用
   assets/style.css、assets/app.js、sw.js
+  assets/img/                     三张自己绘制的 SVG 插图
+  assets/video/                   24 秒说明短片（mp4）、封面、中文字幕
 tools/                            核查与测试用的脚本
   flk.py                          国家法律法规数据库的检索、取文、修改决定排查
   govsearch.sh、get.sh、h2t.py     国务院文件库检索；下载页面；把 HTML、docx 转成文字
-  check_site.py                   原型的静态检查
+  check_site.py                   原型的静态检查（含图片、视频、字幕与体积）
+  make_media.mjs                  生成说明短片的画面、封面与字幕（需要 ffmpeg）
   e2e.mjs                         原型的真实操作测试与自动无障碍扫描
 research/
   fetched/<编号>/                 已核对条目的原文摘录，只用于审计
@@ -113,6 +116,8 @@ python3 -m http.server 8917 --bind 127.0.0.1
 ```
 
 然后访问 `http://127.0.0.1:8917/`。打开过几个页面之后断开网络，再打开“收到了橙色或红色预警信号”，页面仍然能显示，顶部会出现“你现在是离线状态”的提示。
+
+**短片：** 预警场景页里的《60 秒看懂》默认不自动播放，带中文字幕和文字稿；视频不进入离线缓存。
 
 **离线应急卡：** 单独打开 `prototype/offline.html`，另存到手机或电脑，之后可以离线打开和打印。
 

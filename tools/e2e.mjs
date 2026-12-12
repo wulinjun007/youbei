@@ -120,6 +120,29 @@ record('A8', '离线卡是自包含的单文件（不请求任何外部资源）
 reqs.length = 0;
 await page.screenshot({ path: outDir + '/320-offline.png' });
 
+// 图片与视频
+await page.goto(base + 'index.html');
+const media = await page.evaluate(() => {
+  const imgs = Array.from(document.images);
+  return { n: imgs.length, bad: imgs.filter((i) => !i.complete || !i.naturalWidth || !i.getAttribute('alt') || !i.getAttribute('width') || !i.getAttribute('height')).map((i) => i.getAttribute('src')) };
+});
+record('M1', '首页插图能加载，都有说明文字和宽高', media.n >= 1 && media.bad.length === 0, JSON.stringify(media));
+await page.goto(base + 'scenario-warning.html');
+await page.waitForFunction(() => { const v = document.querySelector('video'); return v && v.readyState >= 1; }, null, { timeout: 8000 }).catch(() => {});
+const vid = await page.evaluate(() => {
+  const v = document.querySelector('video');
+  const poster = v && v.getAttribute('poster');
+  return {
+    exists: !!v, autoplay: v ? v.autoplay : null, controls: v ? v.controls : null,
+    posterOk: !!poster && new URL(poster, location.href).pathname.endsWith('.jpg'),
+    tracks: v ? v.querySelectorAll('track[kind="captions"]').length : 0,
+    duration: v ? Math.round(v.duration || 0) : 0,
+    transcript: !!document.querySelector('#video-transcript'),
+  };
+});
+record('M2', '预警页短片：默认不播放、有控件和字幕、有时长和文字稿', vid.exists && vid.autoplay === false && vid.controls === true && vid.posterOk && vid.tracks === 1 && vid.duration >= 20 && vid.duration <= 30 && vid.transcript, JSON.stringify(vid));
+await page.screenshot({ path: outDir + '/320-warning-video.png', fullPage: false });
+
 // 供应中断页
 await page.goto(base + 'scenario-outage.html');
 const outage = await page.evaluate(() => {

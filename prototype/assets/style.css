@@ -212,6 +212,16 @@ a:hover { text-decoration-thickness: .12em; }
 .quick a small { display: block; font-weight: 400; font-size: .875rem; color: var(--muted); margin-top: .15rem; }
 .quick a:not([href]) { color: var(--muted); font-weight: 400; }
 
+/* 插图与视频：矢量图自适应；视频默认不播放，封面与字幕随页面加载 */
+.hero-art { margin: 2.25rem auto 0; max-width: 40rem; }
+.hero-art img { display: block; width: 100%; height: auto; border-radius: 1.5rem; box-shadow: var(--shadow); }
+figure.figure { margin: 1.5rem 0 1rem; }
+figure.figure img { display: block; width: 100%; height: auto; border-radius: 1rem; border: 1px solid var(--hairline); background: #fff; }
+figure.figure figcaption { margin-top: .6rem; color: var(--muted); font-size: .875rem; }
+figure.media { margin: 0 0 1rem; }
+figure.media video { display: block; width: 100%; height: auto; border-radius: 1rem; background: #000; }
+figure.media figcaption { margin-top: .6rem; color: var(--muted); font-size: .875rem; }
+
 /* 资源页 */
 .resource-group { margin: 0 0 2rem; }
 .resource-group > h2 { margin: 0 0 .35rem; font-size: 1.3rem; }
@@ -337,6 +347,13 @@ summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .sr-live { position: absolute; left: -999px; }
 
+@media (max-width: 39.99rem) {
+  /* 窄屏把导航压紧，五个入口排在一行；触控高度仍然是 44 像素 */
+  .brand { font-size: 1rem; padding: .45rem 0; }
+  .modes a { padding: .4rem .5rem; font-size: .875rem; }
+  .site .wrap { gap: .1rem .4rem; }
+}
+
 @media (min-width: 40rem) {
   .site { position: sticky; top: 0; }
   .cards { grid-template-columns: 1fr 1fr; }
@@ -357,7 +374,7 @@ summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* 打印：去掉导航与交互，保留来源、版本与审核状态 */
 @media print {
-  .site, .proto, .skip, .btn, .no-print, .modes { display: none !important; }
+  .site, .proto, .skip, .btn, .no-print, .modes, figure.media { display: none !important; }
   body { font-size: 12pt; line-height: 1.5; background: #fff; color: #000; }
   main, .wrap { max-width: none; padding: 0; }
   .ev, body.review .ev { display: none !important; }

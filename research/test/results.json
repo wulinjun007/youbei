@@ -40,7 +40,7 @@
    "id": "A2b",
    "name": "320×640 的第一屏里能看到标题、适用条件和前几条行动",
    "pass": true,
-   "detail": "标题 213，行动 491，第 5 条 816，求助 954（屏高 640）"
+   "detail": "标题 164，行动 441，第 5 条 766，求助 905（屏高 640）"
   },
   {
    "id": "1.4.4",
@@ -52,7 +52,7 @@
    "id": "2.4.11 / 1.4.4",
    "name": "文字放大 200% 后，顶部导航不固定、不占大半屏，链接文字不逐字折断",
    "pass": true,
-   "detail": "{\"position\":\"static\",\"headerHeight\":371,\"viewport\":640,\"splitWords\":[]}"
+   "detail": "{\"position\":\"static\",\"headerHeight\":265,\"viewport\":640,\"splitWords\":[]}"
   },
   {
    "id": "A5a",
@@ -95,6 +95,18 @@
    "name": "离线卡是自包含的单文件（不请求任何外部资源），窄屏不横向滚动",
    "pass": true,
    "detail": "{\"sw\":320,\"cw\":320,\"requests\":[\"http://127.0.0.1:8917/offline.html\"]}"
+  },
+  {
+   "id": "M1",
+   "name": "首页插图能加载，都有说明文字和宽高",
+   "pass": true,
+   "detail": "{\"n\":1,\"bad\":[]}"
+  },
+  {
+   "id": "M2",
+   "name": "预警页短片：默认不播放、有控件和字幕、有时长和文字稿",
+   "pass": true,
+   "detail": "{\"exists\":true,\"autoplay\":false,\"controls\":true,\"posterOk\":true,\"tracks\":1,\"duration\":24,\"transcript\":true}"
   },
   {
    "id": "A9",
@@ -202,7 +214,7 @@
    "id": "B5c",
    "name": "可以导出为文本并带走",
    "pass": true,
-   "detail": "家庭联络计划 / 导出时间：2026/12/13 05:18:55 /  / 成员一：（示例）小林"
+   "detail": "家庭联络计划 / 导出时间：2026/12/13 05:27:29 /  / 成员一：（示例）小林"
   },
   {
    "id": "B5d",
