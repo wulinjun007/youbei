@@ -270,7 +270,7 @@ const before = sent;
 await page.locator('#what').fill('测试内容');
 await page.getByRole('button', { name: '提交' }).click();
 const form = await page.evaluate(() => ({ status: document.querySelector('[data-form-status]').textContent, path: location.pathname }));
-record('B7', '纠错表单在原型中不发送任何内容，只显示提示', form.status.includes('没有发送') && form.path === '/about.html' && sent === before, form.status.slice(0, 40));
+record('B7', '纠错表单在原型中不发送任何内容，只显示提示', form.status.includes('没有发送') && form.path.endsWith('/about.html') && sent === before, form.status.slice(0, 40));
 
 record('B8', '全部页面没有脚本错误', errors.length === 0, errors.slice(0, 3).join(' | '));
 

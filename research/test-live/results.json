@@ -1,0 +1,273 @@
+{
+ "results": [
+  {
+   "id": "A1",
+   "name": "应急入口页在 320 像素下不横向滚动",
+   "pass": true,
+   "detail": "{\"sw\":320,\"cw\":320}"
+  },
+  {
+   "id": "A2a",
+   "name": "入口页有一个指向预警场景的链接",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "T-V2-01a",
+   "name": "一次点按后到达预警场景页",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "T-V2-01b",
+   "name": "首屏写明“怎样核对”：先看发布单位、时间、地区",
+   "pass": true,
+   "detail": "看清这条预警是谁发的、什么时候发的、针对哪里。L-01 第六十四条"
+  },
+  {
+   "id": "T-V2-01c",
+   "name": "首屏有五条关键行动",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "T-V2-01d",
+   "name": "首屏有三个求助入口（110、120、12345）",
+   "pass": true,
+   "detail": "110有人被困、公共设施 | 120有人受伤或身体不适 | 12345不紧急的求助和"
+  },
+  {
+   "id": "A2b",
+   "name": "320×640 的第一屏里能看到标题、适用条件和前几条行动",
+   "pass": true,
+   "detail": "标题 213，行动 491，第 5 条 816，求助 954（屏高 640）"
+  },
+  {
+   "id": "1.4.4",
+   "name": "文字放大到 200% 时不横向滚动、不丢内容",
+   "pass": true,
+   "detail": "{\"sw\":320,\"cw\":320,\"actions\":5,\"clipped\":0,\"calls\":3,\"font\":\"34px\",\"clippedCalls\":0}"
+  },
+  {
+   "id": "2.4.11 / 1.4.4",
+   "name": "文字放大 200% 后，顶部导航不固定、不占大半屏，链接文字不逐字折断",
+   "pass": true,
+   "detail": "{\"position\":\"static\",\"headerHeight\":371,\"viewport\":640,\"splitWords\":[]}"
+  },
+  {
+   "id": "A5a",
+   "name": "打开评审视图后显示行内依据标注",
+   "pass": true,
+   "detail": "47 个标注"
+  },
+  {
+   "id": "A5b",
+   "name": "评审视图的开关在本机保留",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5c",
+   "name": "关闭评审视图后标注隐藏",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A6",
+   "name": "按关键词“停电”过滤后只剩一个场景",
+   "pass": true,
+   "detail": "{\"shown\":1,\"count\":\"找到 1 条\"}"
+  },
+  {
+   "id": "A7a",
+   "name": "设置地区后显示地区名，并收起“未设置”的提示",
+   "pass": true,
+   "detail": "{\"name\":\"北京\",\"unsetHidden\":true}"
+  },
+  {
+   "id": "A7b",
+   "name": "地区设置跨页面保留；未核对的地区不会出现地方条目",
+   "pass": true,
+   "detail": "{\"name\":\"北京\",\"rows\":11,\"regionOnlyVisible\":0}"
+  },
+  {
+   "id": "A8",
+   "name": "离线卡是自包含的单文件（不请求任何外部资源），窄屏不横向滚动",
+   "pass": true,
+   "detail": "{\"sw\":320,\"cw\":320,\"requests\":[\"https://wulinjun007.github.io/youbei/prototype/offline.html\"]}"
+  },
+  {
+   "id": "A9",
+   "name": "供应中断页：未核对的五项内容默认折叠，并写明核对之前不发布",
+   "pass": true,
+   "detail": "有五项内容还没有核对到官方依据，在核对之前不会出现在发布版本里"
+  },
+  {
+   "id": "A10a",
+   "name": "“突然倒地”草稿页醒目写明“未发布的草稿”，并链接到占位页",
+   "pass": true,
+   "detail": "未发布的草稿 真实站点上，公众现在看到的是占位页，而不是这一页。这一页只给评审者看。"
+  },
+  {
+   "id": "A10b",
+   "name": "占位页说明三种状态；未发布页只列已核对的求助入口",
+   "pass": true,
+   "detail": "一、尚未发布 | 二、已暂停 | 三、已撤回 | 处理记录（样例）　120　急救电话 | 110　报警电话 | 线下急救培训"
+  },
+  {
+   "id": "A11",
+   "name": "断网后仍能打开预警场景页，并在顶部显示离线提示",
+   "pass": true,
+   "detail": "{\"h1\":\"收到了橙色或红色预警信号\",\"note\":true,\"online\":false}"
+  },
+  {
+   "id": "A1 全站",
+   "name": "全部 14 个页面在 320 像素下不横向滚动",
+   "pass": true,
+   "detail": "都没有溢出"
+  },
+  {
+   "id": "1.4.4 全站",
+   "name": "全部 14 个页面在 320 像素、文字放大 200% 时不横向滚动",
+   "pass": true,
+   "detail": "都没有溢出"
+  },
+  {
+   "id": "R1",
+   "name": "资源页有分组与外链，导航标出“资源”",
+   "pass": true,
+   "detail": "{\"groups\":6,\"items\":28,\"nav\":\"资源\"}"
+  },
+  {
+   "id": "2.4.11",
+   "name": "宽屏（1280 像素）上导航固定在顶部，只有一行高",
+   "pass": true,
+   "detail": "{\"position\":\"sticky\",\"height\":47,\"rows\":2}"
+  },
+  {
+   "id": "B1a",
+   "name": "分支判断：选择“因为对方知道信息就相信”后给出“关键错误”的反馈",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "B1b",
+   "name": "选择挂断后给出“更稳妥”的反馈",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "B1c",
+   "name": "结果页列出关键错误的清单，而不是分数",
+   "pass": true,
+   "detail": "这次练习的结果你走了 4 个判断点，其中关键错误 1 个，不够稳妥的选择 0 个。关键错误 · 第 1 步「来电」：因为对方知道个人信息就相信了每一步容易错在哪里，见下面的“这个练"
+  },
+  {
+   "id": "B2",
+   "name": "没有选择就点“确认”时，提示先选择",
+   "pass": true,
+   "detail": "请先选择一项，再查看反馈。"
+  },
+  {
+   "id": "B3a",
+   "name": "只用 Tab 键可以到达第一个判断点",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "B3b",
+   "name": "方向键可以选择，回车确认，焦点移到反馈标题",
+   "pass": true,
+   "detail": "{\"focused\":\"H4:这个选择更稳妥\",\"title\":\"这个选择更稳妥\",\"live\":\"status\"}"
+  },
+  {
+   "id": "B4",
+   "name": "迁移练习：选择后给出即时反馈",
+   "pass": true,
+   "detail": "更稳妥。退款不需要共享屏幕。停止使用对方发来的任何链接和应用，用你自己下载的航空公司的应用或官方客服"
+  },
+  {
+   "id": "B5a",
+   "name": "准备工具：填写后提示“只保存在本机”，刷新后内容还在",
+   "pass": true,
+   "detail": "已保存在这台设备的浏览器中（未上传）。"
+  },
+  {
+   "id": "B5b",
+   "name": "保存的位置是本机的浏览器存储（没有发出任何请求）",
+   "pass": true,
+   "detail": "yb_plan_contact"
+  },
+  {
+   "id": "B5c",
+   "name": "可以导出为文本并带走",
+   "pass": true,
+   "detail": "家庭联络计划 / 导出时间：2026/12/13 05:21:31 /  / 成员一：（示例）小林"
+  },
+  {
+   "id": "B5d",
+   "name": "清除（需要确认）之后，输入框和本机存储都被清空",
+   "pass": true,
+   "detail": "{\"v\":\"\",\"k\":0}"
+  },
+  {
+   "id": "B6",
+   "name": "物资清单的勾选在本机保留，未勾选的不会被误存",
+   "pass": true,
+   "detail": "{\"s1\":true,\"s3\":false}"
+  },
+  {
+   "id": "B6b",
+   "name": "同一页上的第二个工具（行前检查）也能保存和清除",
+   "pass": true,
+   "detail": "{\"sCleared\":false,\"tripKept\":true}"
+  },
+  {
+   "id": "B7",
+   "name": "纠错表单在原型中不发送任何内容，只显示提示",
+   "pass": true,
+   "detail": "原型演示：这条反馈没有发送，内容仍只在这台设备上。真实站点上，它会进入核实流程。"
+  },
+  {
+   "id": "B8",
+   "name": "全部页面没有脚本错误",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "C1",
+   "name": "自动扫描（axe，WCAG 2.0/2.1/2.2 的 A 与 AA）：没有严重或关键级别的问题",
+   "pass": true,
+   "detail": "共 20 次扫描，0 项违规，其中严重或关键 0 项"
+  },
+  {
+   "id": "A12",
+   "name": "预警场景页在 375 像素下不横向滚动",
+   "pass": true,
+   "detail": "{\"sw\":375,\"cw\":375}"
+  }
+ ],
+ "axeAll": {
+  "light/index.html": [],
+  "light/emergency.html": [],
+  "light/scenario-warning.html": [],
+  "light/scenario-outage.html": [],
+  "light/scenario-scam.html": [],
+  "light/scenario-collapse.html": [],
+  "light/channels.html": [],
+  "light/resources.html": [],
+  "light/learn.html": [],
+  "light/prepare.html": [],
+  "light/offline.html": [],
+  "light/states.html": [],
+  "light/unpublished.html": [],
+  "light/about.html": [],
+  "dark/index.html": [],
+  "dark/scenario-warning.html": [],
+  "dark/channels.html": [],
+  "dark/learn.html": [],
+  "dark/prepare.html": [],
+  "dark/about.html": []
+ },
+ "errors": []
+}
