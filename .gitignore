@@ -3,3 +3,5 @@
 # 检索的原始响应与被拦截页面的原文不纳入公开仓库（体积大，且夹杂大量无关内容）
 research/github/raw/
 research/global/raw/
+research/test-live/*.png
+research/test/*.png
