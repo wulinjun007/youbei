@@ -24,8 +24,9 @@
     <nav class="modes" aria-label="使用模式">
       <a href="learn.html" data-mode="learn">学习</a>
       <a href="prepare.html" data-mode="prepare">准备</a>
-      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+      <a href="emergency.html" class="emg" data-mode="emergency"><span class="long">应急查阅</span><span class="short">应急</span></a>
       <a href="resources.html" data-mode="resources">资源</a>
+      <a href="search.html" data-mode="search">搜索</a>
     </nav>
   </div>
 </header>
@@ -59,8 +60,20 @@
     <span>版本 <b>0.1.0</b></span>
     <span><span class="badge">草稿</span></span>
   </div>
+  <div class="page-summary">
+    <p class="label">30 秒版</p>
+    <dl>
+      <div><dt>这是什么</dt><dd>有人通过电话、短信或聊天软件，要你转账、给验证码、下载软件，或者打开屏幕共享。</dd></div>
+      <div><dt>现在做什么</dt><dd>挂断。不转账，不给密码和验证码；不点链接，不下载对方指定的软件；用你自己保存的号码核实。</dd></div>
+      <div><dt>什么时候停</dt><dd>已经转了钱，或者有人正在胁迫你：打 110。96110 打给你，说明你可能正在被骗，请接听。</dd></div>
+    </dl>
+  </div>
 
-  <section class="block">
+  <nav class="toc" aria-label="本页目录">
+    <a href="#signals">对方这样说</a><a href="#openings">三类开场</a><a href="#money">已经转了钱</a><a href="#avoid">不要做</a><a href="#faq">常见问题</a><a href="#basis">依据</a>
+  </nav>
+
+  <section class="block" id="signals">
     <h2>对方这样说，也不要相信</h2>
     <ul>
       <li>“我是公检法的，你涉案了，需要转账验资。”<span class="ev ok">P-11</span></li>
@@ -71,15 +84,34 @@
     </ul>
   </section>
 
-  <section class="block">
+  <section class="block" id="openings">
+    <h2>三类最常见的开场</h2>
+    <p>开场不同，要的东西是一样的：钱、密码验证码，或者让你按他的节奏走。按“他要什么”判断，比记住话术更管用。<span class="ev ok">P-11 列出的高发类型</span> <span class="ev">按“要什么”归类为设计判断</span></p>
+    <div class="tbl">
+      <table>
+        <caption>对方常说什么，实际想要什么</caption>
+        <thead><tr><th scope="col">对方常说什么</th><th scope="col">他实际想要</th><th scope="col">你做什么</th></tr></thead>
+        <tbody>
+          <tr><td>“我是公检法的，你涉案了，要转账验资、清查资金。”</td><td>让你把钱转到所谓的“安全账户”。</td><td>一律不要相信，挂断；打 110 或 96110，或到派出所当面问。<span class="ev ok">P-11</span></td></tr>
+          <tr><td>“我是银行、保险或客服，帮你关闭扣费、主动退费。”</td><td>银行卡号、密码、验证码，或者让你开屏幕共享。</td><td>不提供验证码，不共享屏幕；用你自己找到的官方号码核实。<span class="ev ok">P-11</span> <span class="ev">“不共享屏幕”为设计判断</span></td></tr>
+          <tr><td>“我是领导/熟人，正在开会不方便接电话，先帮我转一笔。”</td><td>转账、代付，或者买卡、买黄金再寄出。</td><td>先挂断，用你本来就存的号码打回去确认。<span class="ev ok">P-11</span></td></tr>
+          <tr><td>“你的航班取消了，给你退款，打开屏幕共享我教你操作。”</td><td>屏幕共享之后看到你的密码和验证码。</td><td>挂断，用航空公司自己的应用或官方客服电话核实。<span class="ev ok">P-11 机票退改签类型</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="money">
     <h2>如果已经转了钱</h2>
     <ul>
-      <li>立即联系银行和支付平台，说明被骗，申请止付和冻结；同时向公安机关报案。<span class="ev todo">具体流程待核</span> 法律规定了紧急止付、快速冻结和资金返还制度。<span class="ev ok">L-06 第二十条</span></li>
-      <li>保留转账记录、聊天记录和对方的号码、账号。<span class="ev">设计判断</span></li>
+      <li><strong>先报警，同时联系银行和支付平台。</strong>说明被骗，申请止付和冻结；报警打 110。<span class="ev ok">P-11：第一时间报警</span> <span class="ev ok">L-06 第二十条：紧急止付、快速冻结和资金返还制度</span> <span class="ev todo">各银行的具体操作流程待核</span></li>
+      <li><strong>保留证据。</strong>转账记录、聊天记录、对方的号码和账号、通话记录；不要删除聊天窗口。<span class="ev ok">P-11：保留转账、聊天记录等证据</span></li>
+      <li><strong>告诉家里人。</strong>对方可能转头去找你的家人，说一声，让他们有防备。<span class="ev">设计判断</span></li>
+      <li><strong>不要再按对方的要求做任何操作。</strong>包括“再转一笔就能解冻”“交保证金才能退款”。<span class="ev ok">P-11：凡要求转账的一律拒绝</span></li>
     </ul>
   </section>
 
-  <section class="block">
+  <section class="block" id="avoid">
     <h2>不要做这些</h2>
     <ul>
       <li>不要把自己的电话卡、银行账户、支付账户卖给或借给别人。这是违法的。<span class="ev ok">L-06 第三十一条</span></li>
@@ -88,7 +120,35 @@
     </ul>
   </section>
 
-  <section class="block">
+  <section class="block" id="faq">
+    <h2>常见问题</h2>
+    <details>
+      <summary>对方知道我的姓名、身份证号、订单号，还不能信吗？</summary>
+      <p>不能。知道你的信息，证明不了他的身份。信息可能从别处泄露；身份证照片和“逮捕令”图片也可以伪造。<span class="ev ok">P-11：自称公检法等要求转账的，一律不要相信</span> <span class="ev">“证明不了身份”为设计判断</span></p>
+    </details>
+    <details>
+      <summary>96110 打来，要不要接？</summary>
+      <p>要接。它打给你，通常说明你可能正在被骗。96110 是公安的预警劝阻电话，不是报警电话。<span class="ev ok">P-11</span> <span class="ev ok">L-06 第三十四条</span></p>
+    </details>
+    <details>
+      <summary>已经转了钱，第一步做什么？</summary>
+      <p>报警（110），同时联系银行和支付平台申请止付、冻结；保留转账和聊天记录。<span class="ev ok">P-11</span> <span class="ev ok">L-06 第二十条</span></p>
+    </details>
+    <details>
+      <summary>对方让我下载一个“安全软件”，或者打开屏幕共享？</summary>
+      <p>不要。不要脱离官方应用市场下载软件。带屏幕共享功能的诈骗 App 装上之后，对方能看到你的密码和验证码。<span class="ev ok">P-11</span></p>
+    </details>
+    <details>
+      <summary>把电话卡、银行卡借给朋友用一下，有关系吗？</summary>
+      <p>有。出租、出借、买卖电话卡、银行账户、支付账户是违法的。<span class="ev ok">L-06 第三十一条</span></p>
+    </details>
+    <details>
+      <summary>不确定是不是诈骗，找谁问？</summary>
+      <p>先挂断，再打 110 或 96110，或者到派出所当面问。不要用对方提供的号码核实。<span class="ev ok">P-11</span> <span class="ev">“到派出所”为设计判断</span></p>
+    </details>
+  </section>
+
+  <section class="block" id="basis">
     <h2>依据与版本</h2>
     <ul>
       <li>〔P-11〕公安部新闻发布会实录，2026-06-12，“通报当前电信网络诈骗犯罪的最新形势、特点，提示防范电信网络诈骗要点”。</li>
@@ -111,6 +171,7 @@
       <li><a href="about.html#privacy">隐私与数据</a></li>
       <li><a href="about.html#a11y">无障碍说明</a></li>
       <li><a href="about.html#report">纠错与反馈</a></li>
+      <li><a href="#main">返回顶部</a></li>
     </ul>
   </div>
 </footer>

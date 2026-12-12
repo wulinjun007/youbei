@@ -2,11 +2,11 @@
    只缓存最核心的静态页面，供断网时查阅。
    未通过审核的草稿页和演示页不进入离线包。视频体积大，不缓存；只缓存封面。
    页面上的“更新时间”不因离线而改变含义。 */
-var CACHE = 'youbel-v0.2.0-2026-12-13';
+var CACHE = 'youbel-v0.3.0-2026-12-13';
 var CORE = [
   './', './index.html', './emergency.html', './scenario-warning.html',
   './scenario-outage.html', './scenario-scam.html', './unpublished.html',
-  './offline.html', './channels.html', './resources.html', './assets/style.css', './assets/app.js',
+  './offline.html', './channels.html', './resources.html', './search.html', './assets/style.css', './assets/app.js',
   './assets/img/hero-signal.svg', './assets/img/warning-levels.svg', './assets/img/local-device.svg',
   './assets/video/warning-poster.jpg'
 ];

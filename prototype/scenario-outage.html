@@ -24,8 +24,9 @@
     <nav class="modes" aria-label="使用模式">
       <a href="learn.html" data-mode="learn">学习</a>
       <a href="prepare.html" data-mode="prepare">准备</a>
-      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+      <a href="emergency.html" class="emg" data-mode="emergency"><span class="long">应急查阅</span><span class="short">应急</span></a>
       <a href="resources.html" data-mode="resources">资源</a>
+      <a href="search.html" data-mode="search">搜索</a>
     </nav>
   </div>
 </header>
@@ -62,6 +63,18 @@
     <span>版本 <b>0.1.0</b></span>
     <span><span class="badge">草稿</span></span>
   </div>
+  <div class="page-summary">
+    <p class="label">30 秒版</p>
+    <dl>
+      <div><dt>这是什么</dt><dd>家里的水、电、燃气或网络突然中断，没有着火，也没有人受伤。</dd></div>
+      <div><dt>现在做什么</dt><dd>先弄清是只有自己家还是整片都停了；用家里的水和食物；着火打 119，不紧急的事打 12345。</dd></div>
+      <div><dt>什么时候停</dt><dd>着火、有人受伤、出现公共设施险情、闻到燃气味或有人一氧化碳中毒的迹象：离开室内，到室外打 119 或 120。</dd></div>
+    </dl>
+  </div>
+
+  <nav class="toc" aria-label="本页目录">
+    <a href="#s1">1 场景</a><a href="#s2">2 适用</a><a href="#s3">3 信号</a><a href="#s4">4 判断</a><a href="#s5">5 行动</a><a href="#s6">6 后续</a><a href="#s7">7 停止</a><a href="#s8">8 资源不足</a><a href="#s9">9 依据</a><a href="#s10">10 审核</a><a href="#faq">常见问题</a>
+  </nav>
 
   <details class="pending">
     <summary>有五项内容还没有核对到官方依据，在核对之前不会出现在发布版本里</summary>
@@ -77,12 +90,12 @@
   </details>
 
   <section class="block">
-    <h2>1　场景与阶段</h2>
+    <h2 id="s1">1　场景与阶段</h2>
     <p>你在家里，电灯灭了，或者水龙头不出水，或者燃气灶打不着，或者手机没有了信号。</p>
   </section>
 
   <section class="block">
-    <h2>2　适用人群和地区</h2>
+    <h2 id="s2">2　适用人群和地区</h2>
     <p><strong>适用</strong></p>
     <ul>
       <li>全国。家里因为故障、检修或灾害而中断供应的人。</li>
@@ -97,7 +110,7 @@
   </section>
 
   <section class="block">
-    <h2>3　可观察信号</h2>
+    <h2 id="s3">3　可观察信号</h2>
     <ul>
       <li>电灯灭了，冰箱停止运转。</li>
       <li>水龙头的水压变小或者不出水。</li>
@@ -108,7 +121,7 @@
   </section>
 
   <section class="block">
-    <h2>4　必要判断</h2>
+    <h2 id="s4">4　必要判断</h2>
     <div class="tbl">
       <table>
         <caption>你要回答的问题，以及怎样回答</caption>
@@ -124,7 +137,7 @@
   </section>
 
   <section class="block">
-    <h2>5　优先行动</h2>
+    <h2 id="s5">5　优先行动</h2>
     <ol class="steps">
       <li>确认中断的范围和预计恢复的时间。<span class="ev">设计判断</span></li>
       <li>着火了立即打 119。<span class="ev ok">L-17 第四十四条</span></li>
@@ -134,7 +147,7 @@
   </section>
 
   <section class="block">
-    <h2>6　后续步骤</h2>
+    <h2 id="s6">6　后续步骤</h2>
     <ul>
       <li>恢复之后，补上用掉的储备，并定期给手电筒和收音机充电或换电池。<span class="ev ok">E-04a</span></li>
       <li>按<a href="prepare.html#supplies">应急物资清单</a>检查一遍家里还缺什么。</li>
@@ -143,7 +156,7 @@
   </section>
 
   <section class="block">
-    <h2>7　停止或转介条件</h2>
+    <h2 id="s7">7　停止或转介条件</h2>
     <ul>
       <li>着火：打 119。<span class="ev ok">L-17 第四十四条</span></li>
       <li>有人受伤或身体不适：打 120。</li>
@@ -153,7 +166,7 @@
   </section>
 
   <section class="block">
-    <h2>8　资源不足时的处理</h2>
+    <h2 id="s8">8　资源不足时的处理</h2>
     <p><strong>最低版本（预算很紧）</strong></p>
     <ul>
       <li>国家的基础清单里，最便宜的几样是：饮用水、方便食品、手电筒、救生哨子。可以先备这几样。<span class="ev ok">E-04a 清单本身</span> <span class="ev">“先备这几样”为设计判断</span></li>
@@ -170,8 +183,36 @@
     </ul>
   </section>
 
+  <section class="block" id="faq">
+    <h2>常见问题</h2>
+    <details>
+      <summary>只有我家停了，邻居家正常，怎么办？</summary>
+      <p>先问物业和邻居，确认是不是只有你家或这一户；租房先找房东或物业。不紧急的诉求打 12345。<span class="ev ok">H-05</span> <span class="ev">“先找物业或房东”为设计判断</span></p>
+    </details>
+    <details>
+      <summary>冰箱里的食物、接出来的水还能不能用？</summary>
+      <p><strong>这一条本站还没有核对到官方依据，不回答。</strong>以当地疾控或市场监管部门发布的说明为准。见下方“留在页面外的五项”。<span class="ev todo">待取得</span></p>
+    </details>
+    <details>
+      <summary>停电时能在室内用炭火或燃气取暖吗？</summary>
+      <p><strong>这一条本站还没有核对到官方依据，不回答。</strong>一氧化碳中毒的后果很重，必须由卫生健康或燃气管理部门给出原文说明之后才发布。<span class="ev todo">待取得</span></p>
+    </details>
+    <details>
+      <summary>家里有人用需要电的医疗设备，或者药品要冷藏，怎么办？</summary>
+      <p>本站还没有核对到官方做法，不给出具体步骤。先联系社区、物业和设备的供应方；紧急情况打 120。<span class="ev todo">待取得</span></p>
+    </details>
+    <details>
+      <summary>大概多久能恢复？</summary>
+      <p>看供水、供电、燃气企业或社区通告里的预计恢复时间。没有通告时，按“至少 3 天”来安排水和食物。<span class="ev ok">E-04a</span> <span class="ev">“按 3 天安排”为设计判断</span></p>
+    </details>
+    <details>
+      <summary>什么情况下必须离开家？</summary>
+      <p>本站还没有核对到“必须离开”的官方条件，不发布判断标准。以属地政府、社区和消防的现场指令为准；闻到燃气味或有人出现中毒迹象，先离开室内，到室外打 119 或 120。<span class="ev stop">需专业审阅</span></p>
+    </details>
+  </section>
+
   <section class="block">
-    <h2>9　依据与版本</h2>
+    <h2 id="s9">9　依据与版本</h2>
     <ul>
       <li>〔E-04a〕应急管理部，《全国基础版家庭应急物资储备建议清单》，2020-11-29。</li>
       <li>〔L-01〕《中华人民共和国突发事件应对法》，2024-06-28 修订，2024-11-01 施行；2026-11-06 经全国人大常委会决定修改（只改第二十九条）。第四十六条第三款：国家鼓励公民、法人和其他组织储备基本的应急自救物资和生活必需品。</li>
@@ -184,7 +225,7 @@
   </section>
 
   <section class="block">
-    <h2>10　审核状态</h2>
+    <h2 id="s10">10　审核状态</h2>
     <dl>
       <div><dt><span class="badge">草稿</span></dt><dd>还没有通过任何专业审核。</dd></div>
       <div><dt>风险等级</dt><dd>R1（其中取暖、燃气、食物、医疗设备相关的段落）；其余段落为 R3</dd></div>
@@ -205,6 +246,7 @@
       <li><a href="about.html#privacy">隐私与数据</a></li>
       <li><a href="about.html#a11y">无障碍说明</a></li>
       <li><a href="about.html#report">纠错与反馈</a></li>
+      <li><a href="#main">返回顶部</a></li>
     </ul>
   </div>
 </footer>

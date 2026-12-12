@@ -52,6 +52,7 @@ prototype/                        可交互原型：13 个页面，纯 HTML、CS
   states.html                     七种异常状态的样例
   unpublished.html                占位页的三种状态
   resources.html                  资源：相关开源项目与全球官方资源（核对 2026-12-13）
+  search.html                     站内搜索（静态索引，不联网）
   about.html                      关于与依据、隐私、无障碍、人工智能的使用
   assets/style.css、assets/app.js、sw.js
   assets/img/                     三张自己绘制的 SVG 插图

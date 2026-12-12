@@ -24,8 +24,9 @@
     <nav class="modes" aria-label="使用模式">
       <a href="learn.html" data-mode="learn">学习</a>
       <a href="prepare.html" data-mode="prepare">准备</a>
-      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+      <a href="emergency.html" class="emg" data-mode="emergency"><span class="long">应急查阅</span><span class="short">应急</span></a>
       <a href="resources.html" data-mode="resources">资源</a>
+      <a href="search.html" data-mode="search">搜索</a>
     </nav>
   </div>
 </header>
@@ -38,8 +39,11 @@
     <p class="meta">对应应急查阅页：<a href="scenario-scam.html">有人要我转账、下载或共享屏幕</a></p>
   </div>
 
+  <nav class="toc" aria-label="本页目录">
+    <a href="#three">三件事</a><a href="#cases">案例</a><a href="#branch">分支判断</a><a href="#answer-key">关键判断</a><a href="#transfer">迁移练习</a><a href="#next">下一步</a><a href="#basis">依据</a>
+  </nav>
   <section class="block">
-    <h2>先想清楚三件事</h2>
+    <h2 id="three">先想清楚三件事</h2>
     <ol>
       <li><strong>对方知道你的信息，证明不了他的身份。</strong>自称公检法、银行、保险、客服的陌生来电，要求转账验资、关闭扣费、主动退费的，一律不要相信。<span class="ev ok">P-11</span> <span class="ev">“证明不了身份”为设计判断</span></li>
       <li><strong>记住三个“不”。</strong>不相信，不贪利，不转账。凡要求转账、汇款，或者提供银行卡密码、验证码的，一律拒绝。<span class="ev ok">P-11</span></li>
@@ -49,13 +53,13 @@
   </section>
 
   <section class="block">
-    <h2>两个案例</h2>
+    <h2 id="cases">两个案例</h2>
     <p><span class="badge ok">官方发布中的真实案例</span> 公安部在 2026 年 6 月 12 日的发布会上介绍了王女士的遭遇：她 63 岁，在网上结识了自称军人的诈骗分子，被诱导下载一款小众聊天软件，又扫描对方发来的二维码进入一个虚假的投资平台，从 4 月 16 日开始陆续充值共 58 万多元，还购买了 300 克黄金交给上门取金的人员，共计损失 100.97 万元。期间民警多次通过 96110 电话提示她防骗，她都以生活正常需要搪塞，拒绝和民警见面；在商场买金时售货员也提示过她。<span class="ev ok">P-11</span></p>
     <p><span class="badge">教学虚构的案例</span> 下面练习中“冒充警察”的通话，是根据常见的诈骗特征编写的，不对应任何一起真实事件。真实的脱敏通话记录与聊天记录尚未取得。<span class="ev todo">G-03 待取得</span></p>
   </section>
 
   <section class="block">
-    <h2>分支判断：一通来电</h2>
+    <h2 id="branch">分支判断：一通来电</h2>
     <p>每一步先选一个做法，再看反馈。没有时间限制。</p>
     <div data-branch="scam-graph"></div>
     <noscript>
@@ -65,8 +69,8 @@
     </noscript>
   </section>
 
-  <section class="block" id="answer-key">
-    <h2>这个练习里的关键判断</h2>
+  <section class="block">
+    <h2 id="answer-key">这个练习里的关键判断</h2>
     <div class="tbl">
       <table>
         <caption>每一步容易错在哪里</caption>
@@ -83,8 +87,8 @@
     </div>
   </section>
 
-  <section class="block" id="transfer">
-    <h2>迁移练习：换一种情况，你还认得出来吗</h2>
+  <section class="block">
+    <h2 id="transfer">迁移练习：换一种情况，你还认得出来吗</h2>
     <p>情境变了，停止信号是一样的。每题选一个做法。</p>
 
     <fieldset class="field" data-exercise>
@@ -122,7 +126,7 @@
   </section>
 
   <section class="block">
-    <h2>下一步</h2>
+    <h2 id="next">下一步</h2>
     <ul>
       <li>遇到类似情况，按<a href="scenario-scam.html">应急查阅页</a>做。</li>
       <li>在<a href="prepare.html#contact">家庭联络计划</a>里加一条约定：家里人互相转账之前，必须先打电话确认。<span class="ev">设计判断</span></li>
@@ -130,7 +134,7 @@
   </section>
 
   <section class="block">
-    <h2>依据与版本</h2>
+    <h2 id="basis">依据与版本</h2>
     <ul>
       <li>〔P-11〕公安部新闻发布会实录，2026-06-12。</li>
       <li>〔L-06〕《中华人民共和国反电信网络诈骗法》，2022-12-01 施行。第三十四条规定了预警劝阻系统。</li>
@@ -148,6 +152,7 @@
       <li><a href="about.html#privacy">隐私与数据</a></li>
       <li><a href="about.html#a11y">无障碍说明</a></li>
       <li><a href="about.html#report">纠错与反馈</a></li>
+      <li><a href="#main">返回顶部</a></li>
     </ul>
   </div>
 </footer>

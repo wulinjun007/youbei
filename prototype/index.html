@@ -24,8 +24,9 @@
     <nav class="modes" aria-label="使用模式">
       <a href="learn.html" data-mode="learn">学习</a>
       <a href="prepare.html" data-mode="prepare">准备</a>
-      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+      <a href="emergency.html" class="emg" data-mode="emergency"><span class="long">应急查阅</span><span class="short">应急</span></a>
       <a href="resources.html" data-mode="resources">资源</a>
+      <a href="search.html" data-mode="search">搜索</a>
     </nav>
   </div>
 </header>
@@ -45,6 +46,23 @@
       <figure class="hero-art">
         <img src="assets/img/hero-signal.svg" alt="示意图：手机收到橙色预警，旁边是“先核对，再行动”的蓝色盾牌标记" width="1200" height="675" fetchpriority="high" decoding="async">
       </figure>
+    </section>
+
+    <section class="home-section">
+      <div class="section-head">
+        <p class="eyebrow">第一次来</p>
+        <h2>三步找到你要的</h2>
+      </div>
+      <ol class="steps">
+        <li><strong>现在有情况。</strong>打开<a href="emergency.html">应急查阅</a>，先看适用条件和关键行动；不需要登录，核心内容不依赖网络和脚本。</li>
+        <li><strong>不确定该信谁。</strong>到<a href="learn.html">学习</a>里用分支判断练一遍，记住“停止信号”：要转账、要验证码、让你脱离官方渠道。</li>
+        <li><strong>想提前准备。</strong>花二十分钟做一份<a href="prepare.html#contact">家庭联络计划</a>，勾一遍<a href="prepare.html#supplies">物资清单</a>，存好<a href="offline.html">离线应急卡</a>。</li>
+      </ol>
+      <form class="searchbar" role="search" action="search.html" method="get">
+        <label class="visually-hidden" for="home-q">搜索本站内容</label>
+        <input id="home-q" name="q" type="search" autocomplete="off" placeholder="也可以直接搜：预警、停电、96110、集合点">
+        <button class="btn" type="submit">搜索</button>
+      </form>
     </section>
 
     <section class="home-section">
@@ -89,12 +107,57 @@
 
     <section class="home-section">
       <div class="section-head">
+        <p class="eyebrow">范围</p>
+        <h2>覆盖什么，不覆盖什么</h2>
+        <p>写清楚边界，比说得越多越好更重要。</p>
+      </div>
+      <div class="cards">
+        <div>
+          <h3>首版计划覆盖</h3>
+          <ul>
+            <li>收到预警信号之后（已做出样例）</li>
+            <li>停水、停电、停气、断网（已做出样例，缺依据的部分不发布）</li>
+            <li>转账、下载、屏幕共享类诈骗（已做出样例）</li>
+            <li>不知道该打哪个电话（已做出目录）</li>
+            <li>家庭联络计划、物资清单、离线卡（已做出工具）</li>
+            <li>身边有人突然倒地、户外行前检查（等专业审阅）</li>
+          </ul>
+        </div>
+        <div>
+          <h3>不覆盖</h3>
+          <ul>
+            <li>实时的预警、道路、避难点和服务时间：以官方发布为准</li>
+            <li>具体的撤离路线，或保证某个地点安全</li>
+            <li>医疗诊断、用药和急救操作的具体手法</li>
+            <li>法律代理、心理治疗、救援调度</li>
+            <li>战争地区的实时安全评估：只做平民保护的通识内容，且排在后续阶段</li>
+          </ul>
+        </div>
+      </div>
+      <p class="meta">判断依据与缺口见<a href="about.html#evidence">依据与证据台账</a>。</p>
+    </section>
+
+    <section class="home-section">
+      <div class="section-head">
         <p class="eyebrow">全球与开源</p>
         <h2>看看世界上还有谁在做同类的事</h2>
         <p>我们核对了 30 个相关开源项目和 14 个国家和地区的官方资源，整理成一页目录。</p>
       </div>
       <p><a class="btn" href="resources.html">打开资源目录</a></p>
       <p class="meta">境外材料只作方法参照，不替代中国法规和官方文件；在中国大陆的适用性未核对。</p>
+    </section>
+
+    <section class="home-section">
+      <div class="section-head">
+        <p class="eyebrow">更新</p>
+        <h2>最近改了什么</h2>
+      </div>
+      <dl>
+        <div><dt>2026-12-13</dt><dd>新增资源目录、三张插图和一支 24 秒短片；加了全站搜索、页内目录和常见问题。</dd></div>
+        <div><dt>2026-12-06</dt><dd>完成第一轮证据核对：44 条原文已核对，54 条关键建议逐条对应依据。</dd></div>
+        <div><dt>2026-12-05</dt><dd>建立风险等级、审核状态和占位页规则。</dd></div>
+      </dl>
+      <p class="meta">这些日期记录的是原型的变动，不等于内容已经通过审核。</p>
     </section>
 
     <section class="home-section">
@@ -139,6 +202,7 @@
       <li><a href="about.html#privacy">隐私与数据</a></li>
       <li><a href="about.html#a11y">无障碍说明</a></li>
       <li><a href="about.html#report">纠错与反馈</a></li>
+      <li><a href="#main">返回顶部</a></li>
     </ul>
   </div>
 </footer>

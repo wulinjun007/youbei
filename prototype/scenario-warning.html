@@ -24,8 +24,9 @@
     <nav class="modes" aria-label="使用模式">
       <a href="learn.html" data-mode="learn">学习</a>
       <a href="prepare.html" data-mode="prepare">准备</a>
-      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+      <a href="emergency.html" class="emg" data-mode="emergency"><span class="long">应急查阅</span><span class="short">应急</span></a>
       <a href="resources.html" data-mode="resources">资源</a>
+      <a href="search.html" data-mode="search">搜索</a>
     </nav>
   </div>
 </header>
@@ -63,15 +64,34 @@
     <span>版本 <b>0.1.0</b></span>
     <span><span class="badge stop">草稿 · 专业审阅中</span></span>
   </div>
+  <div class="page-summary">
+    <p class="label">30 秒版</p>
+    <dl>
+      <div><dt>这是什么</dt><dd>手机收到橙色或红色预警。先确认来源，再决定动不动。</dd></div>
+      <div><dt>现在做什么</dt><dd>核对发布单位、时间和影响范围；不要外出，不去地下空间；留意停课、停业、转移的指令。</dd></div>
+      <div><dt>什么时候停</dt><dd>有人受伤打 120，有人被困打 110，着火打 119；政府发了转移指令，就照做。</dd></div>
+    </dl>
+  </div>
+
+  <nav class="toc" aria-label="本页目录">
+    <a href="#s1">1 场景</a><a href="#s2">2 适用</a><a href="#s3">3 信号</a><a href="#s4">4 判断</a><a href="#s5">5 行动</a><a href="#s6">6 后续</a><a href="#s7">7 停止</a><a href="#s8">8 资源不足</a><a href="#s9">9 依据</a><a href="#s10">10 审核</a><a href="#faq">常见问题</a>
+  </nav>
 
   <section class="block" id="watch" style="border-top:0">
-    <h2>60 秒看懂：收到预警先做什么</h2>
+    <h2>24 秒看懂：收到预警先做什么</h2>
     <figure class="media">
-      <video controls preload="metadata" poster="assets/video/warning-poster.jpg" width="1280" height="720" playsinline>
-        <source src="assets/video/warning-explainer.mp4" type="video/mp4">
-        <track kind="captions" src="assets/video/warning-explainer.zh-CN.vtt" srclang="zh-CN" label="中文字幕">
-        你的浏览器不能播放这段视频。下面是完整的<a href="#video-transcript">文字稿</a>。
-      </video>
+      <div class="video-shell" data-video>
+        <video controls preload="metadata" poster="assets/video/warning-poster.jpg" width="1280" height="720" playsinline>
+          <source src="assets/video/warning-explainer.mp4" type="video/mp4">
+          <track kind="captions" src="assets/video/warning-explainer.zh-CN.vtt" srclang="zh-CN" label="中文字幕">
+          你的浏览器不能播放这段视频。下面是完整的<a href="#video-transcript">文字稿</a>。
+        </video>
+        <a class="video-cover" href="assets/video/warning-explainer.mp4" data-video-cover>
+          <img src="assets/video/warning-poster.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          <span class="play">播放 24 秒短片</span>
+          <span class="hint">无声，有中文字幕与文字稿</span>
+        </a>
+      </div>
       <figcaption>无声短片，文字都在画面上。草稿示例，未经专业审核；“不要进入地下空间”一条需专业审阅。视频不进入离线缓存，断网时请看下面的文字和<a href="offline.html">应急卡</a>。</figcaption>
     </figure>
     <details id="video-transcript">
@@ -89,12 +109,12 @@
   </section>
 
   <section class="block">
-    <h2>1　场景与阶段</h2>
+    <h2 id="s1">1　场景与阶段</h2>
     <p>你在室内，或者正准备出门，手机收到了橙色或红色的预警信号。现在处于预警期，情况可能在一到几个小时内变化。</p>
   </section>
 
   <section class="block">
-    <h2>2　适用人群和地区</h2>
+    <h2 id="s2">2　适用人群和地区</h2>
     <p><strong>适用</strong></p>
     <ul>
       <li>全国。预警等级的含义是全国统一的。<span class="ev ok">L-01 第六十三条</span></li>
@@ -110,7 +130,7 @@
   </section>
 
   <section class="block">
-    <h2>3　可观察信号</h2>
+    <h2 id="s3">3　可观察信号</h2>
     <ul>
       <li>预警信号的种类和颜色。<span class="ev ok">W-02 第二条、第三条</span></li>
       <li>发布单位和发布时间。<span class="ev ok">L-01 第六十四条</span></li>
@@ -125,7 +145,7 @@
   </section>
 
   <section class="block">
-    <h2>4　必要判断</h2>
+    <h2 id="s4">4　必要判断</h2>
     <div class="tbl">
       <table>
         <caption>你要回答的问题，以及怎样回答</caption>
@@ -142,7 +162,7 @@
   </section>
 
   <section class="block">
-    <h2>5　优先行动</h2>
+    <h2 id="s5">5　优先行动</h2>
     <ol class="steps">
       <li>读一遍预警的发布单位、发布时间和影响范围。<span class="ev ok">L-01 第六十四条</span> <span class="ev ok">E-02</span></li>
       <li>到官方渠道核对这条预警。转发的截图、没有发布单位和时间的消息，不作数。<span class="ev ok">W-02 第十条</span> <span class="ev">“不作数”为设计判断</span></li>
@@ -154,7 +174,7 @@
   </section>
 
   <section class="block">
-    <h2>6　后续步骤</h2>
+    <h2 id="s6">6　后续步骤</h2>
     <ul>
       <li>继续关注官方发布。发布警报的政府会根据事态适时调整预警级别并重新发布。<span class="ev ok">L-01 第七十条</span></li>
       <li>给手机充好电；取出手电筒、饮用水和方便食品。<span class="ev ok">E-04a</span></li>
@@ -164,7 +184,7 @@
   </section>
 
   <section class="block">
-    <h2>7　停止或转介条件</h2>
+    <h2 id="s7">7　停止或转介条件</h2>
     <p>出现下面任何一种情况，就不要再按这一页自己判断。</p>
     <ul>
       <li>有人受伤或身体不适：打 120。</li>
@@ -176,7 +196,7 @@
   </section>
 
   <section class="block">
-    <h2>8　资源不足时的处理</h2>
+    <h2 id="s8">8　资源不足时的处理</h2>
     <p><strong>最低版本</strong></p>
     <ul>
       <li>不要出门，不要进入地下空间。</li>
@@ -194,8 +214,36 @@
     </ul>
   </section>
 
+  <section class="block" id="faq">
+    <h2>常见问题</h2>
+    <details>
+      <summary>预警是朋友转发的一张截图，算数吗？</summary>
+      <p>不算。到发布这条预警的气象台站、属地政府或应急管理部门核对。转发时常常丢掉发布单位和发布时间。<span class="ev ok">W-02 第十条</span></p>
+    </details>
+    <details>
+      <summary>我在外地，这条预警对我有用吗？</summary>
+      <p>看预警写明的“可能影响的范围”。你不在范围内，就按你所在地的发布行动。<span class="ev ok">E-02</span></p>
+    </details>
+    <details>
+      <summary>橙色预警一定会停课、停工吗？</summary>
+      <p>颜色本身不直接决定停课停工。看属地政府、学校、单位有没有发停课、停业、转移的指令；发了就照做。<span class="ev ok">E-02</span> <span class="ev ok">L-01 第七十九条</span></p>
+    </details>
+    <details>
+      <summary>手机快没电了，先做什么？</summary>
+      <p>先给手机充电、省电，只看官方渠道；取出手电筒、饮用水和方便食品；没有网络时用收音机听应急广播。<span class="ev ok">E-04a</span></p>
+    </details>
+    <details>
+      <summary>家里有老人或行动不便的人，要更早做什么？</summary>
+      <p>更早开始准备，并提前联系社区或物业，说明需要什么帮助。<span class="ev stop">设计判断 · 需专业审阅</span></p>
+    </details>
+    <details>
+      <summary>什么时候不要再看这一页？</summary>
+      <p>有人受伤、被困或发生火灾，先打电话；政府或社区发了转移指令，按指令走，不再自己判断去留。见第 7 段。<span class="ev ok">L-01 第七十九条</span></p>
+    </details>
+  </section>
+
   <section class="block">
-    <h2>9　依据与版本</h2>
+    <h2 id="s9">9　依据与版本</h2>
     <ul>
       <li>〔L-01〕全国人民代表大会常务委员会，《中华人民共和国突发事件应对法》，2024-06-28 修订，2024-11-01 施行。国家法律法规数据库。第六十三、六十四、六十五、七十、七十九条。</li>
       <li>〔L-01b〕全国人民代表大会常务委员会，《关于修改〈中华人民共和国突发事件应对法〉等十五部法律的决定》，2026-11-06 通过并施行。对这部法律只改了第二十九条的一处表述，不涉及本页引用的条文。</li>
@@ -210,7 +258,7 @@
   </section>
 
   <section class="block">
-    <h2>10　审核状态</h2>
+    <h2 id="s10">10　审核状态</h2>
     <dl>
       <div><dt><span class="badge stop">草稿 · 专业审阅中</span></dt><dd>还没有通过任何专业审核。</dd></div>
       <div><dt>风险等级</dt><dd>R1（错误的行为建议可能直接造成人身伤害）</dd></div>
@@ -232,6 +280,7 @@
       <li><a href="about.html#privacy">隐私与数据</a></li>
       <li><a href="about.html#a11y">无障碍说明</a></li>
       <li><a href="about.html#report">纠错与反馈</a></li>
+      <li><a href="#main">返回顶部</a></li>
     </ul>
   </div>
 </footer>

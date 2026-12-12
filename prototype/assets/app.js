@@ -308,6 +308,70 @@
     });
   });
 
+
+  /* 10. 站内搜索：只在当前页面内的静态索引里过滤，不发请求 */
+  var searchForm = doc.querySelector('[data-search-form]');
+  if (searchForm) {
+    var list = doc.querySelector('[data-search-list]');
+    var input = searchForm.querySelector('input[name="q"]');
+    var countOut = doc.querySelector('[data-search-count]');
+    var emptyOut = doc.querySelector('[data-search-empty]');
+    var items = Array.prototype.slice.call(list.querySelectorAll('.search-item'));
+    var groups = Array.prototype.slice.call(list.querySelectorAll('.search-group'));
+    var filter = function () {
+      var q = (input.value || '').toLowerCase().trim();
+      var terms = q ? q.split(/\s+/) : [];
+      var shown = 0;
+      items.forEach(function (a) {
+        var hay = (a.textContent + ' ' + (a.getAttribute('data-keywords') || '')).toLowerCase();
+        var ok = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+        a.hidden = !ok;
+        if (ok) shown++;
+      });
+      groups.forEach(function (g) {
+        var any = Array.prototype.some.call(g.querySelectorAll('.search-item'), function (a) { return !a.hidden; });
+        g.hidden = !any;
+      });
+      if (emptyOut) emptyOut.hidden = shown !== 0;
+      if (countOut) countOut.textContent = q ? (shown ? '找到 ' + shown + ' 条' : '没有找到') : '';
+    };
+    input.addEventListener('input', filter);
+    searchForm.addEventListener('submit', function (e) { e.preventDefault(); filter(); });
+    try {
+      var q0 = new URLSearchParams(location.search).get('q');
+      if (q0) input.value = q0;
+    } catch (e) { /* 旧浏览器忽略 */ }
+    filter();
+  }
+
+  /* 11. 视频封面：点击封面再播放，避免原生大播放按钮压住标题文字。
+     封面本身是链接，没有脚本时可以直接打开视频文件。 */
+  Array.prototype.forEach.call(doc.querySelectorAll('[data-video]'), function (shell) {
+    var video = shell.querySelector('video');
+    var cover = shell.querySelector('[data-video-cover]');
+    if (!video || !cover) return;
+    cover.addEventListener('click', function (e) {
+      e.preventDefault();
+      cover.hidden = true;
+      var playing = video.play();
+      if (playing && playing.catch) playing.catch(function () { cover.hidden = false; });
+    });
+    video.addEventListener('ended', function () { cover.hidden = false; });
+  });
+
+  /* 12. 清单完成度：勾了几项，显示几项，不评价“够不够” */
+  Array.prototype.forEach.call(doc.querySelectorAll('form[data-local-plan]'), function (form) {
+    var out = form.querySelector('[data-progress]');
+    if (!out) return;
+    var boxes = form.querySelectorAll('input[type="checkbox"]');
+    var update = function () {
+      var done = Array.prototype.filter.call(boxes, function (b) { return b.checked; }).length;
+      out.textContent = '已备 ' + done + ' / ' + boxes.length + ' 项（只保存在本机）';
+    };
+    Array.prototype.forEach.call(boxes, function (b) { b.addEventListener('change', update); });
+    update();
+  });
+
   /* 9. 离线：仅在以 http(s) 打开时注册缓存；以本地文件方式打开时由浏览器直接保存页面 */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     navigator.serviceWorker.register('sw.js').catch(function () { /* 离线缓存不可用时，页面仍可正常阅读 */ });

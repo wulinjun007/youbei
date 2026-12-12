@@ -57,6 +57,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html {
   font-size: 100%;
@@ -221,6 +222,82 @@ figure.figure figcaption { margin-top: .6rem; color: var(--muted); font-size: .8
 figure.media { margin: 0 0 1rem; }
 figure.media video { display: block; width: 100%; height: auto; border-radius: 1rem; background: #000; }
 figure.media figcaption { margin-top: .6rem; color: var(--muted); font-size: .875rem; }
+
+
+/* 页内导航与 30 秒摘要：长页面先给结论，再给十段正文 */
+.page-summary {
+  background: var(--panel); border-radius: var(--radius); padding: 1rem 1.2rem; margin: 0 0 1rem;
+}
+.page-summary .label { margin: 0 0 .55rem; font-size: .8125rem; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
+.page-summary dl { margin: 0; display: grid; gap: .55rem; }
+.page-summary dl > div { border: 0; padding: 0; display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
+.page-summary dt { font-size: .875rem; color: var(--muted); font-weight: 600; }
+.page-summary dd { margin: 0; font-size: .9375rem; }
+@media (max-width: 22rem) {
+  .page-summary dl > div { grid-template-columns: 1fr; gap: .1rem; }
+}
+
+.toc {
+  display: flex; flex-wrap: wrap; gap: .3rem .35rem; margin: 0 0 1.25rem;
+  padding: .55rem .6rem; border: 1px solid var(--hairline); border-radius: .9rem;
+}
+.toc a {
+  display: inline-flex; align-items: center; min-height: 1.75rem; padding: .2rem .6rem;
+  border-radius: 980px; background: var(--panel); color: var(--fg); text-decoration: none; font-size: .8125rem;
+}
+.toc a:hover { background: var(--panel-2); }
+
+/* 正文行宽：桌面上中文一行约 40 个字，表格和清单不受影响 */
+section.block > p, section.block > ul, section.block > ol { max-width: 42rem; }
+
+/* 页脚链接的点击高度不小于 24 像素 */
+.site-foot a { display: inline-block; padding: .3rem 0; }
+
+/* 搜索 */
+.searchbar { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.25rem; }
+.searchbar input[type="search"] {
+  flex: 1 1 14rem; min-width: 0; font-size: 1.0625rem; border-radius: 980px; padding: .6rem 1rem;
+}
+.searchbar .btn { flex: none; }
+.search-item {
+  display: block; padding: .85rem 1.1rem; margin: 0 0 .55rem; border: 1px solid var(--hairline);
+  border-radius: 1rem; color: var(--fg); text-decoration: none; background: var(--bg);
+}
+.search-item:hover { background: var(--panel); }
+.search-item strong { display: block; font-size: 1rem; margin-bottom: .15rem; }
+.search-item span { display: block; color: var(--muted); font-size: .875rem; }
+.search-group { margin: 0 0 1.5rem; }
+.search-group h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+.search-empty { padding: 1rem 1.1rem; border: 1px dashed var(--line); border-radius: 1rem; }
+
+/* 窄屏导航：六个入口排一行，“应急查阅”缩成“应急” */
+.modes .short { display: none; }
+@media (max-width: 39.99rem) {
+  .modes .long { display: none; }
+  .modes .short { display: inline; }
+}
+
+/* 视频封面：用自定义播放按钮盖住原生控件，避免大播放按钮压住标题文字。
+   没有脚本时，链接直接打开视频文件。 */
+.video-shell { position: relative; }
+.video-shell video { display: block; width: 100%; height: auto; border-radius: 1rem; background: #000; }
+.video-cover {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end;
+  padding: 0; border: 0; border-radius: 1rem; cursor: pointer; overflow: hidden;
+  background: #f5f5f7; color: #1d1d1f; text-decoration: none; font: inherit;
+}
+.video-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video-cover .play {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: .5rem;
+  width: 100%; background: rgba(255,255,255,.94); color: #1d1d1f; padding: .8rem 1rem;
+  font-weight: 600; font-size: 1rem; border-radius: 0 0 1rem 1rem;
+}
+.video-cover .play::before {
+  content: ""; width: 0; height: 0; border-left: 12px solid #0071e3;
+  border-top: 8px solid transparent; border-bottom: 8px solid transparent;
+}
+.video-cover .hint { display: none; }
+.js .video-cover { display: flex; }
 
 /* 资源页 */
 .resource-group { margin: 0 0 2rem; }

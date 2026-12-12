@@ -24,8 +24,9 @@
     <nav class="modes" aria-label="使用模式">
       <a href="learn.html" data-mode="learn">学习</a>
       <a href="prepare.html" data-mode="prepare">准备</a>
-      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+      <a href="emergency.html" class="emg" data-mode="emergency"><span class="long">应急查阅</span><span class="short">应急</span></a>
       <a href="resources.html" data-mode="resources">资源</a>
+      <a href="search.html" data-mode="search">搜索</a>
     </nav>
   </div>
 </header>
@@ -34,6 +35,10 @@
   <p class="meta" data-offline-note hidden>你现在是离线状态，看到的是此前保存的副本，不反映最新情况。请核对页面底部的更新时间。</p>
 
   <h1>该打哪个电话</h1>
+  <nav class="toc" aria-label="本页目录">
+    <a href="#calls">紧急电话</a><a href="#table">全国入口目录</a><a href="#why">为什么很多号码没列</a><a href="#how">打通了说不清</a><a href="#fail">打不通或号码变了</a><a href="#basis">依据与版本</a>
+  </nav>
+
 
   <div class="box first">
     <p>地区：<strong data-region-name>未设置</strong>
@@ -50,7 +55,7 @@
     <p hidden>你选择了 <strong data-region-name></strong>。这个地区的地方渠道<strong>还没有核对</strong>，所以不显示。</p>
   </div>
 
-  <ul class="calls">
+  <ul class="calls" id="calls">
     <li><a href="tel:110">110<span>报警、紧急求助、警务投诉。<span class="ev ok">H-05b</span></span></a></li>
     <li><a href="tel:119">119<span>紧急热线。<span class="ev ok">H-05</span> <span class="ev todo">受理范围待核</span></span></a></li>
     <li><a href="tel:120">120<span>紧急热线。<span class="ev ok">H-05</span> <span class="ev todo">受理范围待核</span></span></a></li>
@@ -58,7 +63,7 @@
     <li><a href="tel:12345">12345<span>不紧急的求助、投诉、咨询。全天有人工服务。<span class="ev ok">H-05</span></span></a></li>
   </ul>
 
-  <div class="tbl">
+  <div class="tbl" id="table">
     <table>
       <caption>全国入口目录（核对日期：2026-12-06）</caption>
       <thead>
@@ -144,14 +149,14 @@
   </div>
 
   <section class="block">
-    <h2>为什么很多号码没有列在这里</h2>
+    <h2 id="why">为什么很多号码没有列在这里</h2>
     <p>国务院办公厅 2020 年的文件要求，除了 110、119、120、122 等紧急热线，各地的政务服务便民热线归并为一个号码 12345。归并的方式有“整体并入”“双号并行”和“设分中心”。文件还写明：“热线号码在一些地区已经取消的，原则上不再恢复。”<span class="ev ok">H-05</span></p>
     <p>所以像 12315、12333、12348 这样的号码，在有的地区还能独立接听，在有的地区已经并入 12345。没有逐地核对之前，本站不把它们列为“可用”的号码，只推荐 12345 这个稳定的入口。</p>
     <p>没有核对过的号码（12333、12348、12119、12395、12350、12321、12367、12355、12338 等）都不在这张表里。</p>
   </section>
 
   <section class="block">
-    <h2>打通了说不清，或者打了没有回音</h2>
+    <h2 id="how">打通了说不清，或者打了没有回音</h2>
     <ul>
       <li>打电话之前先想好三件事：在哪里、发生了什么、现在最需要什么。<span class="ev">设计判断</span></li>
       <li>记下工单编号，之后可以查询办理进度。<span class="ev ok">H-05：派发工单；办理进度自助查询</span> <span class="ev">“记下编号”为设计判断，各地做法待核</span></li>
@@ -160,13 +165,13 @@
   </section>
 
   <section class="block">
-    <h2>打不通，或者号码变了</h2>
+    <h2 id="fail">打不通，或者号码变了</h2>
     <p>每一条渠道旁边都可以报告问题。处理规则见<a href="states.html">异常状态样例的状态 4</a>。高风险页面上的失效渠道，24 小时内处理。</p>
     <p><a href="about.html#report">报告一个渠道的问题</a></p>
   </section>
 
   <section class="block">
-    <h2>依据与版本</h2>
+    <h2 id="basis">依据与版本</h2>
     <ul>
       <li>〔H-05〕国务院办公厅，《关于进一步优化地方政务服务便民热线的指导意见》，国办发〔2020〕53 号。</li>
       <li>〔H-05b〕国务院办公厅，《关于推动 12345 政务服务便民热线与 110 报警服务台高效对接联动的意见》，国办发〔2022〕12 号。</li>
@@ -187,6 +192,7 @@
       <li><a href="about.html#privacy">隐私与数据</a></li>
       <li><a href="about.html#a11y">无障碍说明</a></li>
       <li><a href="about.html#report">纠错与反馈</a></li>
+      <li><a href="#main">返回顶部</a></li>
     </ul>
   </div>
 </footer>

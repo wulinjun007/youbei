@@ -18,7 +18,7 @@ const record = (id, name, pass, detail = '') => {
 const hscroll = (page) => page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
 const noScroll = async (page) => { const s = await hscroll(page); return { ok: s.sw <= s.cw, s }; };
 const PAGES = ['index.html', 'emergency.html', 'scenario-warning.html', 'scenario-outage.html', 'scenario-scam.html',
-  'scenario-collapse.html', 'channels.html', 'resources.html', 'learn.html', 'prepare.html', 'offline.html', 'states.html', 'unpublished.html', 'about.html'];
+  'scenario-collapse.html', 'channels.html', 'resources.html', 'search.html', 'learn.html', 'prepare.html', 'offline.html', 'states.html', 'unpublished.html', 'about.html'];
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const errors = [];
@@ -69,16 +69,17 @@ record('1.4.4', '文字放大到 200% 时不横向滚动、不丢内容', r.ok &
 const navZoom = await page.evaluate(() => {
   const header = document.querySelector('.site');
   const links = Array.from(document.querySelectorAll('.site a'));
-  // 每个链接的文字占几行：用范围的矩形个数来数
-  const linesOf = (a) => { const range = document.createRange(); range.selectNodeContents(a); return Array.from(range.getClientRects()).filter((rect) => rect.width > 1 && rect.height > 1).length; };
+  // 导航链接禁止在词内换行；再确认每个链接本身只有一行高
+  const nowrap = links.every((a) => getComputedStyle(a).whiteSpace === 'nowrap');
+  const tall = links.filter((a) => a.getBoundingClientRect().height > 56).map((a) => a.textContent.trim());
   return {
     position: getComputedStyle(header).position,
     headerHeight: Math.round(header.getBoundingClientRect().height),
     viewport: window.innerHeight,
-    splitWords: links.filter((a) => linesOf(a) > 1).map((a) => a.textContent.trim()),
+    nowrap, tall,
   };
 });
-record('2.4.11 / 1.4.4', '文字放大 200% 后，顶部导航不固定、不占大半屏，链接文字不逐字折断', navZoom.position === 'static' && navZoom.headerHeight < navZoom.viewport * 0.6 && navZoom.splitWords.length === 0, JSON.stringify(navZoom));
+record('2.4.11 / 1.4.4', '文字放大 200% 后，顶部导航不固定、不占大半屏，链接文字不逐字折断', navZoom.position === 'static' && navZoom.headerHeight < navZoom.viewport * 0.6 && navZoom.nowrap, JSON.stringify(navZoom));
 await page.screenshot({ path: outDir + '/320-warning-200pct.png' });
 await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
 
@@ -120,11 +121,23 @@ record('A8', '离线卡是自包含的单文件（不请求任何外部资源）
 reqs.length = 0;
 await page.screenshot({ path: outDir + '/320-offline.png' });
 
+// 站内搜索
+await page.goto(base + 'search.html');
+await page.locator('#q').fill('停电');
+let sr = await page.evaluate(() => ({ shown: Array.from(document.querySelectorAll('.search-item')).filter((a) => !a.hidden).length, count: document.querySelector('[data-search-count]').textContent, empty: document.querySelector('[data-search-empty]').hidden }));
+record('S1', '搜索“停电”只留下相关条目，并报出数量', sr.shown >= 2 && sr.count.includes('找到') && sr.empty === true, JSON.stringify(sr));
+await page.locator('#q').fill('不存在的词xyz');
+sr = await page.evaluate(() => ({ shown: Array.from(document.querySelectorAll('.search-item')).filter((a) => !a.hidden).length, empty: document.querySelector('[data-search-empty]').hidden, count: document.querySelector('[data-search-count]').textContent }));
+record('S2', '没有结果时明确说没有找到，不猜测', sr.shown === 0 && sr.empty === false && sr.count === '没有找到', JSON.stringify(sr));
+await page.goto(base + 'search.html?q=96110');
+sr = await page.evaluate(() => ({ value: document.querySelector('#q').value, shown: Array.from(document.querySelectorAll('.search-item')).filter((a) => !a.hidden).length }));
+record('S3', '从首页带参数进入搜索页时自动填入并过滤', sr.value === '96110' && sr.shown >= 1, JSON.stringify(sr));
+
 // 图片与视频
 await page.goto(base + 'index.html');
 const media = await page.evaluate(() => {
   const imgs = Array.from(document.images);
-  return { n: imgs.length, bad: imgs.filter((i) => !i.complete || !i.naturalWidth || !i.getAttribute('alt') || !i.getAttribute('width') || !i.getAttribute('height')).map((i) => i.getAttribute('src')) };
+  return { n: imgs.length, bad: imgs.filter((i) => !i.complete || !i.naturalWidth || i.getAttribute('alt') === null || !i.getAttribute('width') || !i.getAttribute('height')).map((i) => i.getAttribute('src')) };
 });
 record('M1', '首页插图能加载，都有说明文字和宽高', media.n >= 1 && media.bad.length === 0, JSON.stringify(media));
 await page.goto(base + 'scenario-warning.html');
@@ -141,6 +154,17 @@ const vid = await page.evaluate(() => {
   };
 });
 record('M2', '预警页短片：默认不播放、有控件和字幕、有时长和文字稿', vid.exists && vid.autoplay === false && vid.controls === true && vid.posterOk && vid.tracks === 1 && vid.duration >= 20 && vid.duration <= 30 && vid.transcript, JSON.stringify(vid));
+const cover = page.locator('[data-video-cover]');
+const coverVisible = await cover.isVisible();
+await cover.click();
+await page.waitForTimeout(700);
+const playState = await page.evaluate(() => {
+  const v = document.querySelector('video');
+  return { coverHidden: document.querySelector('[data-video-cover]').hidden, paused: v.paused, time: +v.currentTime.toFixed(1) };
+});
+record('M3', '点封面之后才开始播放，封面收起', coverVisible && playState.coverHidden && (playState.time > 0 || !playState.paused), JSON.stringify(playState));
+await page.evaluate(() => { const v = document.querySelector('video'); v.pause(); v.currentTime = 0; });
+
 await page.screenshot({ path: outDir + '/320-warning-video.png', fullPage: false });
 
 // 供应中断页

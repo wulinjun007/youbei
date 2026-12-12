@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>搜索 · 有备（工作名）原型</title>
+<meta name="description" content="在应急场景、学习练习、准备工具和求助入口里搜索。不需要联网搜索，输入在你自己的设备上处理。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Cpath d='M32 9l18 7v12c0 12-8 22-18 27-10-5-18-15-18-27V16z' fill='%23fff'/%3E%3Cpath d='M24 31l6 6 11-12' fill='none' stroke='%230071e3' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body data-mode="search">
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="proto">
+  <div class="wrap">
+    <p><strong>原型演示</strong>：页面内容未经专业审核，不能用于真实紧急情况。</p>
+    <button type="button" class="btn" data-review-toggle aria-pressed="false">评审视图：关</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">有备</a>
+    <nav class="modes" aria-label="使用模式">
+      <a href="learn.html" data-mode="learn">学习</a>
+      <a href="prepare.html" data-mode="prepare">准备</a>
+      <a href="emergency.html" class="emg" data-mode="emergency"><span class="long">应急查阅</span><span class="short">应急</span></a>
+      <a href="resources.html" data-mode="resources">资源</a>
+      <a href="search.html" data-mode="search">搜索</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="meta" data-offline-note hidden>你现在是离线状态，看到的是此前保存的副本，不反映最新情况。请核对页面底部的更新时间。</p>
+
+  <h1>搜索</h1>
+  <p>只在这个站点的内容里查找，不联网搜索，输入的内容不会离开你的设备。可以搜“停电”“验证码”“集合点”这样的词，也可以搜“冰箱里的食物还能不能吃”这样的问题。</p>
+
+  <form class="searchbar" role="search" action="search.html" method="get" data-search-form>
+    <label class="visually-hidden" for="q">搜索本站内容</label>
+    <input id="q" name="q" type="search" autocomplete="off" placeholder="例如：预警、停电、96110、集合点">
+    <button class="btn primary" type="submit">搜索</button>
+  </form>
+  <p class="meta" role="status" data-search-count></p>
+
+  <div data-search-list>
+    <section class="search-group">
+      <h2>应急场景</h2>
+      <a class="search-item" href="scenario-warning.html" data-keywords="预警 橙色 红色 黄色 蓝色 暴雨 台风 天气 短信 停课 转移 四色 等级 外出">
+        <strong>收到了橙色或红色预警信号</strong><span>核对发布单位、时间和范围；四色等级；不要外出；求助电话；常见问题。</span>
+      </a>
+      <a class="search-item" href="scenario-warning.html#s5" data-keywords="预警 行动 第一步 外出 地下车库 地铁 隧道 低洼">
+        <strong>预警来了，优先做什么</strong><span>五条关键行动，按顺序排列。</span>
+      </a>
+      <a class="search-item" href="scenario-warning.html#faq" data-keywords="预警 截图 转发 外地 停课 停工 手机没电 老人 常见问题">
+        <strong>预警的常见问题</strong><span>转发的截图算不算、外地有没有用、会不会停课、手机没电怎么办。</span>
+      </a>
+      <a class="search-item" href="scenario-outage.html" data-keywords="停电 停水 停气 断网 燃气 漏水 电 水 网络 冰箱 物业 报修">
+        <strong>停水、停电、停气或断网了</strong><span>先弄清范围；用家里的储备；着火打 119；不紧急打 12345。</span>
+      </a>
+      <a class="search-item" href="scenario-outage.html#faq" data-keywords="停电 冰箱 食物 取暖 炭火 一氧化碳 医疗设备 恢复 常见问题">
+        <strong>停水停电的常见问题</strong><span>冰箱食物、室内取暖、医疗设备、多久恢复；没有依据的条目明确说不回答。</span>
+      </a>
+      <a class="search-item" href="scenario-scam.html" data-keywords="诈骗 反诈 转账 验证码 密码 屏幕共享 96110 110 公检法 客服 领导 机票 退款 银行卡">
+        <strong>有人要我转账、下载或共享屏幕</strong><span>挂断、不转账、不给验证码；三类最常见的开场；已经转了钱怎么办。</span>
+      </a>
+      <a class="search-item" href="scenario-scam.html#money" data-keywords="被骗 转账 止付 冻结 报警 证据 聊天记录">
+        <strong>已经转了钱，第一步做什么</strong><span>报警，同时联系银行和支付平台；保留证据。</span>
+      </a>
+      <a class="search-item" href="channels.html" data-keywords="电话 号码 110 119 120 122 12345 12308 96110 报警 急救 火警 求助 热线">
+        <strong>不知道该打哪个电话</strong><span>110、119、120、122、12345、96110、12308 各自管什么。</span>
+      </a>
+    </section>
+
+    <section class="search-group">
+      <h2>学习与准备</h2>
+      <a class="search-item" href="learn.html" data-keywords="学习 练习 判断 电话 诈骗 分支 反馈 测验">
+        <strong>这样的电话，要不要信</strong><span>分支判断练习：每一步选一个做法，再看反馈；三道迁移练习。</span>
+      </a>
+      <a class="search-item" href="learn.html#answer-key" data-keywords="答案 关键判断 诈骗 停止信号">
+        <strong>练习里的关键判断</strong><span>每一步容易错在哪里，以及更稳妥的做法。</span>
+      </a>
+      <a class="search-item" href="prepare.html#contact" data-keywords="家庭 联络 计划 集合点 联系人 外地 失联 电话 填写 本机">
+        <strong>家庭联络计划</strong><span>成员电话、两个集合点、外地联系人、失联时的约定；只保存在本机。</span>
+      </a>
+      <a class="search-item" href="prepare.html#supplies" data-keywords="物资 清单 储备 饮用水 方便食品 手电筒 收音机 哨子 灭火器 口罩">
+        <strong>应急物资清单</strong><span>应急管理部基础版 11 项，勾选状态只保存在本机。</span>
+      </a>
+      <a class="search-item" href="prepare.html#offline" data-keywords="离线 下载 打印 应急卡 断网 保存">
+        <strong>离线资料</strong><span>断网时怎么保存、怎么打印、多久重新获取。</span>
+      </a>
+      <a class="search-item" href="prepare.html#trip" data-keywords="户外 徒步 行前 检查 天气 路线 折返 雷">
+        <strong>行前检查（去户外之前）</strong><span>六项出发前检查；这一项还是草稿，需要山地救援背景的审阅者。</span>
+      </a>
+      <a class="search-item" href="offline.html" data-keywords="离线 应急卡 单个文件 打印 电话 断网">
+        <strong>离线应急卡（单个文件）</strong><span>保存到手机或电脑，断网也能打开；不包含实时信息。</span>
+      </a>
+    </section>
+
+    <section class="search-group">
+      <h2>工具与说明</h2>
+      <a class="search-item" href="resources.html" data-keywords="开源 GitHub 项目 全球 官方 资源 国外 红十字 Kiwix">
+        <strong>资源目录：开源项目与全球官方资源</strong><span>30 个相关开源项目、15 个国家和地区的官方备灾资源，以及它们的局限。</span>
+      </a>
+      <a class="search-item" href="states.html" data-keywords="异常 信息不足 地区 未知 网络 中断 渠道 失效 冲突 暂停 撤回">
+        <strong>异常状态：信息不够、条件不对时</strong><span>七种状态下页面是什么样，系统做什么、不能做什么。</span>
+      </a>
+      <a class="search-item" href="unpublished.html" data-keywords="未发布 暂停 撤回 占位 审核 看不到">
+        <strong>占位页的三种状态</strong><span>没通过审核、被暂停、已撤回时，公众看到什么。</span>
+      </a>
+      <a class="search-item" href="about.html#evidence" data-keywords="依据 证据 台账 来源 法规 核对">
+        <strong>依据与证据台账</strong><span>每一条建议对应的官方原文、核对日期和限制。</span>
+      </a>
+      <a class="search-item" href="about.html#review" data-keywords="审核 状态 草稿 已审核 复核 暂停">
+        <strong>审核状态说明</strong><span>草稿、待审、专业审阅中、已审核、复核中、暂停、已撤回各是什么意思。</span>
+      </a>
+      <a class="search-item" href="about.html#privacy" data-keywords="隐私 数据 本机 定位 收集 上传">
+        <strong>隐私与数据</strong><span>不收集浏览数据；填写内容只在本机；不请求定位。</span>
+      </a>
+      <a class="search-item" href="about.html#a11y" data-keywords="无障碍 读屏 键盘 放大 对比度">
+        <strong>无障碍说明</strong><span>键盘操作、文字放大、对比度和读屏的支持情况。</span>
+      </a>
+      <a class="search-item" href="about.html#report" data-keywords="纠错 反馈 报告 打不通 错误">
+        <strong>纠错与反馈</strong><span>发现内容有错、电话打不通时怎么告诉我们。</span>
+      </a>
+    </section>
+  </div>
+
+  <div class="search-empty" data-search-empty hidden>
+    <p><strong>没有找到。</strong>换一个更短的词试试，例如“预警”“停电”“验证码”。</p>
+    <p>也可以直接从<a href="emergency.html">应急查阅</a>或<a href="channels.html">求助入口</a>开始。</p>
+  </div>
+
+  <p class="meta">这个搜索只查标题、摘要和关键词，不理解同义词之外的意思；没有结果时不猜测。</p>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>版本 0.1.0（原型）· 页面更新 2026-12-13 · 核对 2026-12-06 · <span class="badge">全部内容：草稿，未经专业审核</span></p>
+    <ul>
+      <li><a href="about.html#evidence">依据与证据台账</a></li>
+      <li><a href="about.html#review">审核状态说明</a></li>
+      <li><a href="about.html#privacy">隐私与数据</a></li>
+      <li><a href="about.html#a11y">无障碍说明</a></li>
+      <li><a href="about.html#report">纠错与反馈</a></li>
+      <li><a href="#main">返回顶部</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

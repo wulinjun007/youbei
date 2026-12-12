@@ -52,7 +52,7 @@ const css = `
 
 const slides = [
   {
-    html: `<p class="eyebrow">有备 · 60 秒</p>
+    html: `<p class="eyebrow">有备 · 24 秒</p>
       <h1>收到了橙色或红色预警<br>先核对，再行动。</h1>
       <p class="lead">这支短片只用已经核对过的内容。它是草稿示例，不能用于真实紧急情况。</p>
       <div class="foot"><span class="dot">草稿示例 · 未经专业审核</span><span>1 / 6</span></div>`,
@@ -126,7 +126,9 @@ for (let i = 0; i < slides.length; i++) {
   await page.screenshot({ path: join(FRAMES, 'slide' + i + '.png') });
   console.log('frame', i);
 }
-await page.setContent(page_html(slides[0].html), { waitUntil: 'load' });
+// 封面单独排版：隐藏底部页码，底部留出一条空白，给网页上的播放栏用
+const posterHtml = page_html(slides[0].html).replace('</style>', '.foot,.lead{display:none}</style>');
+await page.setContent(posterHtml, { waitUntil: 'load' });
 await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: join(OUT, 'warning-poster.jpg'), type: 'jpeg', quality: 82 });
 await browser.close();

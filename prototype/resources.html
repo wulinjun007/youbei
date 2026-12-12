@@ -24,8 +24,9 @@
     <nav class="modes" aria-label="使用模式">
       <a href="learn.html" data-mode="learn">学习</a>
       <a href="prepare.html" data-mode="prepare">准备</a>
-      <a href="emergency.html" class="emg" data-mode="emergency">应急查阅</a>
+      <a href="emergency.html" class="emg" data-mode="emergency"><span class="long">应急查阅</span><span class="short">应急</span></a>
       <a href="resources.html" data-mode="resources">资源</a>
+      <a href="search.html" data-mode="search">搜索</a>
     </nav>
   </div>
 </header>
@@ -45,8 +46,11 @@
     <p class="meta">核对日期：2026-12-13。星标数是当天的接口数据，会变化。</p>
   </div>
 
+  <nav class="toc" aria-label="本页目录">
+    <a href="#open-source">开源项目</a><a href="#official">全球官方资源</a><a href="#impact">这份目录改变了什么</a><a href="#basis">依据与版本</a>
+  </nav>
   <section class="block">
-    <h2>开源项目</h2>
+    <h2 id="open-source">开源项目</h2>
     <p class="meta">按用途分组。许可证一栏以仓库声明为准；“无许可证”表示没有许可证文件，代码不能合法复用。标“需核对”的是仓库声明了自定义条款，需要读原文才能判断。</p>
 
     <div class="resource-group">
@@ -178,7 +182,7 @@
   </section>
 
   <section class="block">
-    <h2>全球官方资源</h2>
+    <h2 id="official">全球官方资源</h2>
     <p class="meta">只列本次真正读到页面内容的条目；被拦截或超时的单列在最后。境外材料只作方法参照。</p>
 
     <div class="resource-group">
@@ -264,7 +268,7 @@
   </section>
 
   <section class="block">
-    <h2>这份目录改变了什么</h2>
+    <h2 id="impact">这份目录改变了什么</h2>
     <ul>
       <li><strong>方向被确认。</strong>英国、欧盟都把“3 天”作为家庭储备的默认值，与我国应急管理部清单一致。这是趋同，不是我们的依据来源；依据仍然只引 E-04a。</li>
       <li><strong>离线做法有成熟方案。</strong>规模化离线内容时，评估 ZIM 格式与 Kiwix 阅读器，而不是继续自制单文件。</li>
@@ -275,7 +279,7 @@
   </section>
 
   <section class="block">
-    <h2>依据与版本</h2>
+    <h2 id="basis">依据与版本</h2>
     <ul>
       <li>开源项目：GitHub 官方检索接口（2026-12-13），30 个仓库的元数据与说明文件，保存在方案文档 08 与 `research/github/`。</li>
       <li>官方资源：本次逐页访问的记录，保存在 `research/global/`。</li>
@@ -297,6 +301,7 @@
       <li><a href="about.html#privacy">隐私与数据</a></li>
       <li><a href="about.html#a11y">无障碍说明</a></li>
       <li><a href="about.html#report">纠错与反馈</a></li>
+      <li><a href="#main">返回顶部</a></li>
     </ul>
   </div>
 </footer>
