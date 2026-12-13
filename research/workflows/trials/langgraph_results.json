@@ -1,0 +1,35 @@
+{
+ "model": "qwen2.5-coder:7b",
+ "task": "把这条预警改写成三条行动和求助入口，不新增事实：“市气象台 18:40 发布暴雨橙色预警，预计未来 3 小时本市西部降雨量将达 50 毫米以上。”",
+ "results": {
+  "first_interrupt": {
+   "seconds": 8.13,
+   "draft_calls": 1,
+   "review": "缺少求助入口；缺少来源",
+   "draft_len": 191,
+   "at_human": true
+  },
+  "resume_approve": {
+   "seconds": 0.01,
+   "draft_calls": 1,
+   "has_final": true,
+   "no_redraft": true
+  },
+  "reject_loop": {
+   "draft_calls_before": 2,
+   "draft_calls_after": 3,
+   "redrafted": true,
+   "again_at_human": true
+  },
+  "timeout_fallback": {
+   "timed_out": true,
+   "review": "通过",
+   "uses_fallback": true
+  },
+  "timeout_final": {
+   "has_final": true,
+   "timed_out": true
+  }
+ },
+ "total_draft_calls": 4
+}

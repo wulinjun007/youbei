@@ -1,0 +1,20 @@
+{
+ "local": {
+  "ok": true,
+  "seconds": 2.08,
+  "model": "local-qwen",
+  "content": "收到橙色预警后，应先核对预警信息的准确性和适用范围。"
+ },
+ "remote_broken_fallback": {
+  "ok": true,
+  "seconds": 0.95,
+  "model": "ollama/qwen2.5-coder:7b",
+  "content": "收到橙色预警后，应先核对预警信息的准确性。"
+ },
+ "no_key": {
+  "ok": false,
+  "status": 401,
+  "seconds": 0.02,
+  "body": "{\"error\":{\"message\":\"Authentication Error, No api key passed in.\",\"type\":\"auth_error\",\"param\":null,\"code\":\"401\"}}"
+ }
+}

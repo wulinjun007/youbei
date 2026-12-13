@@ -1,0 +1,110 @@
+{
+ "id": "trial-fail",
+ "name": "trial broken url",
+ "active": false,
+ "nodes": [
+  {
+   "parameters": {},
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "id": "n1",
+   "name": "Manual"
+  },
+  {
+   "parameters": {
+    "jsCode": "return [{json:{prompt:'用三句话说明收到暴雨橙色预警后先做什么。'}}];"
+   },
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ],
+   "id": "n2",
+   "name": "Prompt"
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://127.0.0.1:9/api/chat",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { \"model\": \"qwen2.5-coder:7b\", \"stream\": false, \"messages\": [{\"role\": \"user\", \"content\": $json.prompt}], \"options\": {\"num_predict\": 120} } }}",
+    "options": {
+     "timeout": 20000,
+     "response": {
+      "response": {
+       "neverError": true
+      }
+     }
+    }
+   },
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    0
+   ],
+   "id": "n3",
+   "name": "Ollama",
+   "retryOnFail": true,
+   "maxTries": 2,
+   "waitBetweenTries": 1000,
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "jsCode": "const d=$json; const text=(d.message&&d.message.content)||''; return [{json:{ok:!!text,degraded:!text,output:text||'降级：模型不可用，返回本地模板。',error:d.error||null}}];"
+   },
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    660,
+    0
+   ],
+   "id": "n4",
+   "name": "Normalize"
+  }
+ ],
+ "connections": {
+  "Manual": {
+   "main": [
+    [
+     {
+      "node": "Prompt",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prompt": {
+   "main": [
+    [
+     {
+      "node": "Ollama",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ollama": {
+   "main": [
+    [
+     {
+      "node": "Normalize",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {},
+ "pinData": {}
+}

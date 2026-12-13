@@ -18,7 +18,7 @@ const record = (id, name, pass, detail = '') => {
 const hscroll = (page) => page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
 const noScroll = async (page) => { const s = await hscroll(page); return { ok: s.sw <= s.cw, s }; };
 const PAGES = ['index.html', 'emergency.html', 'scenario-warning.html', 'scenario-outage.html', 'scenario-scam.html',
-  'scenario-collapse.html', 'channels.html', 'resources.html', 'search.html', 'learn.html', 'prepare.html', 'offline.html', 'states.html', 'unpublished.html', 'about.html'];
+  'scenario-collapse.html', 'channels.html', 'resources.html', 'search.html', 'validation.html', 'learn.html', 'prepare.html', 'offline.html', 'states.html', 'unpublished.html', 'about.html'];
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const errors = [];
@@ -164,6 +164,13 @@ const playState = await page.evaluate(() => {
 });
 record('M3', '点封面之后才开始播放，封面收起', coverVisible && playState.coverHidden && (playState.time > 0 || !playState.paused), JSON.stringify(playState));
 await page.evaluate(() => { const v = document.querySelector('video'); v.pause(); v.currentTime = 0; });
+await page.goto(base + 'validation.html');
+await page.waitForFunction(() => { const v = document.querySelector('video'); return v && v.readyState >= 1; }, null, { timeout: 8000 }).catch(() => {});
+const v2 = await page.evaluate(() => {
+  const v = document.querySelector('video');
+  return { exists: !!v, duration: v ? Math.round(v.duration || 0) : 0, tracks: v ? v.querySelectorAll('track[kind="captions"]').length : 0, poster: v ? v.getAttribute('poster') : '', transcript: document.body.textContent.includes('视频文字稿') };
+});
+record('M4', '验证页短片：20 秒、有字幕和文字稿', v2.exists && v2.duration >= 18 && v2.duration <= 22 && v2.tracks === 1 && v2.poster.endsWith('.jpg') && v2.transcript, JSON.stringify(v2));
 
 await page.screenshot({ path: outDir + '/320-warning-video.png', fullPage: false });
 

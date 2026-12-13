@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-labelledby="dtTitle dtDesc">
+  <title id="dtTitle">收到预警后的三个判断</title>
+  <desc id="dtDesc">先问是不是官方发布，再问是否在影响范围内，最后问政府有没有停课停业转移指令；都不满足时留在室内并避开地下空间。</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1b1813"/>
+    </marker>
+  </defs>
+  <rect width="640" height="440" fill="#f7f2e8"/>
+  <text x="28" y="40" font-family="Songti SC, Noto Serif CJK SC, serif" font-size="24" font-weight="700" fill="#1b1813">收到预警，先问三个问题</text>
+  <text x="28" y="62" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" fill="#5f584d">答不上来，就先去核对，不要先行动。</text>
+
+  <g font-family="-apple-system, PingFang SC, sans-serif">
+    <g>
+      <rect x="28" y="86" width="268" height="60" fill="none" stroke="#1b1813" stroke-width="1.5"/>
+      <text x="44" y="112" font-size="16" font-weight="700" fill="#1b1813">① 是官方发布的吗？</text>
+      <text x="44" y="133" font-size="12" fill="#5f584d">气象台站、属地政府、应急管理部门</text>
+    </g>
+    <path d="M296 116 H 340" stroke="#1b1813" stroke-width="1.5" marker-end="url(#ar)"/>
+    <rect x="344" y="86" width="268" height="60" fill="#f6e2dc" stroke="#a4161a" stroke-width="1.5"/>
+    <text x="360" y="112" font-size="15" font-weight="700" fill="#7e2118">否：先到官方渠道核对</text>
+    <text x="360" y="133" font-size="12" fill="#5f584d">没有发布单位和时间的截图，不算数</text>
+
+    <path d="M162 146 V 174" stroke="#1b1813" stroke-width="1.5" marker-end="url(#ar)"/>
+    <g>
+      <rect x="28" y="178" width="268" height="60" fill="none" stroke="#1b1813" stroke-width="1.5"/>
+      <text x="44" y="204" font-size="16" font-weight="700" fill="#1b1813">② 在你所在的范围内吗？</text>
+      <text x="44" y="225" font-size="12" fill="#5f584d">看预警写明的可能影响范围</text>
+    </g>
+    <path d="M296 208 H 340" stroke="#1b1813" stroke-width="1.5" marker-end="url(#ar)"/>
+    <rect x="344" y="178" width="268" height="60" fill="none" stroke="#8f8574" stroke-width="1.2" stroke-dasharray="5 5"/>
+    <text x="360" y="204" font-size="15" font-weight="700" fill="#1b1813">否：按你所在地的发布行动</text>
+    <text x="360" y="225" font-size="12" fill="#5f584d">不要拿别处的预警吓自己</text>
+
+    <path d="M162 238 V 266" stroke="#1b1813" stroke-width="1.5" marker-end="url(#ar)"/>
+    <g>
+      <rect x="28" y="270" width="268" height="60" fill="none" stroke="#1b1813" stroke-width="1.5"/>
+      <text x="44" y="296" font-size="16" font-weight="700" fill="#1b1813">③ 政府发了什么指令？</text>
+      <text x="44" y="317" font-size="12" fill="#5f584d">停课、停业、转移、封控</text>
+    </g>
+    <path d="M296 300 H 340" stroke="#1b1813" stroke-width="1.5" marker-end="url(#ar)"/>
+    <rect x="344" y="270" width="268" height="60" fill="#e8f6ec" stroke="#14602f" stroke-width="1.5"/>
+    <text x="360" y="296" font-size="15" font-weight="700" fill="#14602f">是：照做，不再自己判断去留</text>
+    <text x="360" y="317" font-size="12" fill="#5f584d">个人应当服从指挥和安排</text>
+
+    <path d="M162 330 V 360" stroke="#1b1813" stroke-width="1.5" marker-end="url(#ar)"/>
+    <rect x="28" y="364" width="584" height="52" fill="#1b1813"/>
+    <text x="44" y="388" font-size="15" font-weight="700" fill="#f5f0e6">没有指令：留在室内，避开地下车库、地下商场、隧道和低洼地带</text>
+    <text x="44" y="407" font-size="12" fill="#d8cfbe">有人受伤打 120；有人被困打 110；着火打 119。</text>
+  </g>
+</svg>

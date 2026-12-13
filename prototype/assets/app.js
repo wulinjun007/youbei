@@ -372,6 +372,21 @@
     update();
   });
 
+
+  /* 13. 进入视口的轻微动效：只在支持且用户未要求减少动态时启用 */
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var revealables = doc.querySelectorAll('.home-section, .page-summary, figure.figure');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    Array.prototype.forEach.call(revealables, function (el) {
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
+
   /* 9. 离线：仅在以 http(s) 打开时注册缓存；以本地文件方式打开时由浏览器直接保存页面 */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     navigator.serviceWorker.register('sw.js').catch(function () { /* 离线缓存不可用时，页面仍可正常阅读 */ });

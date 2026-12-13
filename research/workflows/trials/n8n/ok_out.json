@@ -1,0 +1,168 @@
+n8n Task Broker ready on 127.0.0.1, port 5679
+Failed to start Python task runner in internal mode. because its virtual environment is missing from this system. Launching a Python runner in internal mode is intended only for debugging and is not recommended for production. Users are encouraged to deploy in external mode. See: https://docs.n8n.io/hosting/configuration/task-runners/#setting-up-external-mode
+[license SDK] Skipping renewal on init: renewOnInit is disabled in config
+[license SDK] Skipping renewal on init: license cert is not initialized
+Registered runner "JS Task Runner" (9bjiX_geI46zde-6wYHiV) 
+{
+  "data": {
+    "version": 1,
+    "startData": {},
+    "resultData": {
+      "runData": {
+        "Manual": [
+          {
+            "startTime": 1797180981318,
+            "executionIndex": 0,
+            "source": [],
+            "hints": [],
+            "executionTime": 1,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {},
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "Prompt": [
+          {
+            "startTime": 1797180981320,
+            "executionIndex": 1,
+            "source": [
+              {
+                "previousNode": "Manual",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 565,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "prompt": "用三句话说明收到暴雨橙色预警后先做什么。"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "Ollama": [
+          {
+            "startTime": 1797180981885,
+            "executionIndex": 2,
+            "source": [
+              {
+                "previousNode": "Prompt",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 4050,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "model": "qwen2.5-coder:7b",
+                      "created_at": "2026-12-13T16:56:25.925116Z",
+                      "message": {
+                        "role": "assistant",
+                        "content": "收到暴雨橙色预警后，首先应密切关注天气变化，了解预警的详细信息和可能的影响。其次，应采取必要的防范措施，比如关闭门窗，检查屋顶和排水系统，避免积水造成伤害。最后，保持通讯畅通，以便及时获取最新的灾害信息，并准备应急物资，以备不时之需。"
+                      },
+                      "done": true,
+                      "done_reason": "stop",
+                      "total_duration": 4003992541,
+                      "load_duration": 6189000,
+                      "prompt_eval_count": 42,
+                      "prompt_eval_cached_count": 41,
+                      "prompt_eval_duration": 61411000,
+                      "eval_count": 70,
+                      "eval_duration": 3931978000
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "Normalize": [
+          {
+            "startTime": 1797180985935,
+            "executionIndex": 3,
+            "source": [
+              {
+                "previousNode": "Ollama",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 5,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "ok": true,
+                      "degraded": false,
+                      "output": "收到暴雨橙色预警后，首先应密切关注天气变化，了解预警的详细信息和可能的影响。其次，应采取必要的防范措施，比如关闭门窗，检查屋顶和排水系统，避免积水造成伤害。最后，保持通讯畅通，以便及时获取最新的灾害信息，并准备应急物资，以备不时之需。",
+                      "error": null
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "lastNodeExecuted": "Normalize"
+    },
+    "executionData": {
+      "contextData": {},
+      "nodeExecutionStack": [],
+      "metadata": {},
+      "waitingExecution": {},
+      "waitingExecutionSource": {},
+      "runtimeData": {
+        "version": 1,
+        "establishedAt": 1797180981317,
+        "source": "cli",
+        "triggerNode": {
+          "name": "Manual",
+          "type": "n8n-nodes-base.manualTrigger"
+        }
+      }
+    },
+    "resumeToken": "85ded8d4f0eca1c69409da5288164dacee14f68e703fdb462e91103566e6db94"
+  },
+  "mode": "cli",
+  "startedAt": "2026-12-13T16:56:21.317Z",
+  "stoppedAt": "2026-12-13T16:56:25.941Z",
+  "storedAt": "db",
+  "status": "success",
+  "finished": true
+}

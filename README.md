@@ -36,6 +36,13 @@ docs/
   06-专业审阅、用户验证与受限条件测试计划.md   （文末附原型测试记录）
   07-内容维护、纠错撤回和分阶段实施.md
   08-相关开源项目与全球官方资源台账.md
+  09-需求重写与专家标准.md
+  10-角色分层与AI工作流.md
+  11-GitHub自动化工作台20个.md
+  12-第一性原理追问.md
+  13-百倍能力分析.md
+  14-风险登记与思维模型审计.md
+  15-视觉改版五次迭代.md
 templates/
   scenario-template.md            空白的场景内容模板
 prototype/                        可交互原型：13 个页面，纯 HTML、CSS、脚本，无框架
@@ -53,15 +60,17 @@ prototype/                        可交互原型：13 个页面，纯 HTML、CS
   unpublished.html                占位页的三种状态
   resources.html                  资源：相关开源项目与全球官方资源（核对 2026-12-13）
   search.html                     站内搜索（静态索引，不联网）
+  validation.html                 价值与验证：指标、设计、停止规则（最后一页）
   about.html                      关于与依据、隐私、无障碍、人工智能的使用
   assets/style.css、assets/app.js、sw.js
   assets/img/                     三张自己绘制的 SVG 插图
-  assets/video/                   24 秒说明短片（mp4）、封面、中文字幕
+  assets/video/                   24 秒预警短片 + 20 秒审核闭环短片（mp4）、封面、中文字幕
 tools/                            核查与测试用的脚本
   flk.py                          国家法律法规数据库的检索、取文、修改决定排查
   govsearch.sh、get.sh、h2t.py     国务院文件库检索；下载页面；把 HTML、docx 转成文字
   check_site.py                   原型的静态检查（含图片、视频、字幕与体积）
-  make_media.mjs                  生成说明短片的画面、封面与字幕（需要 ffmpeg）
+  make_media.mjs                  生成预警短片的画面、封面与字幕（需要 ffmpeg）
+  make_review_video.mjs           生成审核闭环短片
   e2e.mjs                         原型的真实操作测试与自动无障碍扫描
 research/
   fetched/<编号>/                 已核对条目的原文摘录，只用于审计

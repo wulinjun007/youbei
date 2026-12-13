@@ -1,0 +1,164 @@
+n8n Task Broker ready on 127.0.0.1, port 5679
+Failed to start Python task runner in internal mode. because its virtual environment is missing from this system. Launching a Python runner in internal mode is intended only for debugging and is not recommended for production. Users are encouraged to deploy in external mode. See: https://docs.n8n.io/hosting/configuration/task-runners/#setting-up-external-mode
+[license SDK] Skipping renewal on init: renewOnInit is disabled in config
+[license SDK] Skipping renewal on init: license cert is not initialized
+Registered runner "JS Task Runner" (lL6NjTcoaoe5V1C2ZZGf3) 
+{
+  "data": {
+    "version": 1,
+    "startData": {},
+    "resultData": {
+      "runData": {
+        "Manual": [
+          {
+            "startTime": 1797180988267,
+            "executionIndex": 0,
+            "source": [],
+            "hints": [],
+            "executionTime": 1,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {},
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "Prompt": [
+          {
+            "startTime": 1797180988268,
+            "executionIndex": 1,
+            "source": [
+              {
+                "previousNode": "Manual",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 543,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "prompt": "用三句话说明收到暴雨橙色预警后先做什么。"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "Ollama": [
+          {
+            "startTime": 1797180988811,
+            "executionIndex": 2,
+            "source": [
+              {
+                "previousNode": "Prompt",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 1057,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "error": {
+                        "message": "connect ECONNREFUSED 127.0.0.1:9",
+                        "name": "Error",
+                        "stack": "Error: connect ECONNREFUSED 127.0.0.1:9\n    at AxiosError.from (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/node_modules/axios/dist/node/axios.cjs:1577:24)\n    at RedirectableRequest.handleRequestError (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/node_modules/axios/dist/node/axios.cjs:4792:25)\n    at RedirectableRequest.emit (node:events:526:24)\n    at ClientRequest.eventHandlers.<computed> (/private/tmp/yb-workflows/node_modules/follow-redirects/index.js:56:24)\n    at ClientRequest.emit (node:events:514:28)\n    at emitErrorEvent (node:_http_client:114:11)\n    at Socket.socketErrorListener (node:_http_client:766:5)\n    at Socket.emit (node:events:526:24)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at Axios.request (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/node_modules/axios/dist/node/axios.cjs:6308:43)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at requestWithResponseLimit (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:52:10)\n    at invokeWithChallengeAuth (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:30:10)\n    at invokeAxios (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:10:10)\n    at sendLegacyRequest (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/src/http/legacy-request.ts:103:6)\n    at executeLegacyRequest (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/src/http/legacy-request.ts:57:10)\n    at Object.requestLegacy (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/src/http/outbound-http.ts:229:13)\n    at proxyRequestToAxios (/private/tmp/yb-workflows/node_modules/n8n-core/src/execution-engine/node-execution-context/utils/request-helpers/legacy-request-adapter.ts:36:9)\n    at Object.request (/private/tmp/yb-workflows/node_modules/n8n-core/src/execution-engine/node-execution-context/utils/request-helpers/factory.ts:165:11)",
+                        "code": "ECONNREFUSED"
+                      }
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "Normalize": [
+          {
+            "startTime": 1797180989868,
+            "executionIndex": 3,
+            "source": [
+              {
+                "previousNode": "Ollama",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 7,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "ok": false,
+                      "degraded": true,
+                      "output": "降级：模型不可用，返回本地模板。",
+                      "error": {
+                        "message": "connect ECONNREFUSED 127.0.0.1:9",
+                        "name": "Error",
+                        "stack": "Error: connect ECONNREFUSED 127.0.0.1:9\n    at AxiosError.from (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/node_modules/axios/dist/node/axios.cjs:1577:24)\n    at RedirectableRequest.handleRequestError (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/node_modules/axios/dist/node/axios.cjs:4792:25)\n    at RedirectableRequest.emit (node:events:526:24)\n    at ClientRequest.eventHandlers.<computed> (/private/tmp/yb-workflows/node_modules/follow-redirects/index.js:56:24)\n    at ClientRequest.emit (node:events:514:28)\n    at emitErrorEvent (node:_http_client:114:11)\n    at Socket.socketErrorListener (node:_http_client:766:5)\n    at Socket.emit (node:events:526:24)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at Axios.request (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/node_modules/axios/dist/node/axios.cjs:6308:43)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at requestWithResponseLimit (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:52:10)\n    at invokeWithChallengeAuth (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:30:10)\n    at invokeAxios (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:10:10)\n    at sendLegacyRequest (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/src/http/legacy-request.ts:103:6)\n    at executeLegacyRequest (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/src/http/legacy-request.ts:57:10)\n    at Object.requestLegacy (/private/tmp/yb-workflows/node_modules/@n8n/backend-network/src/http/outbound-http.ts:229:13)\n    at proxyRequestToAxios (/private/tmp/yb-workflows/node_modules/n8n-core/src/execution-engine/node-execution-context/utils/request-helpers/legacy-request-adapter.ts:36:9)\n    at Object.request (/private/tmp/yb-workflows/node_modules/n8n-core/src/execution-engine/node-execution-context/utils/request-helpers/factory.ts:165:11)",
+                        "code": "ECONNREFUSED"
+                      }
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "lastNodeExecuted": "Normalize"
+    },
+    "executionData": {
+      "contextData": {},
+      "nodeExecutionStack": [],
+      "metadata": {},
+      "waitingExecution": {},
+      "waitingExecutionSource": {},
+      "runtimeData": {
+        "version": 1,
+        "establishedAt": 1797180988266,
+        "source": "cli",
+        "triggerNode": {
+          "name": "Manual",
+          "type": "n8n-nodes-base.manualTrigger"
+        }
+      }
+    },
+    "resumeToken": "666b71f174d52dee894750b6ae8da9b18c1ef40ffd9a7c031c04d541f8daa440"
+  },
+  "mode": "cli",
+  "startedAt": "2026-12-13T16:56:28.266Z",
+  "stoppedAt": "2026-12-13T16:56:29.876Z",
+  "storedAt": "db",
+  "status": "success",
+  "finished": true
+}

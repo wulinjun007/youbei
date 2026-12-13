@@ -40,7 +40,7 @@
    "id": "A2b",
    "name": "320×640 的第一屏里能看到标题、适用条件和前几条行动",
    "pass": true,
-   "detail": "标题 164，行动 441，第 5 条 766，求助 905（屏高 640）"
+   "detail": "标题 166，行动 447，第 5 条 772，求助 910（屏高 640）"
   },
   {
    "id": "1.4.4",
@@ -52,7 +52,7 @@
    "id": "2.4.11 / 1.4.4",
    "name": "文字放大 200% 后，顶部导航不固定、不占大半屏，链接文字不逐字折断",
    "pass": true,
-   "detail": "{\"position\":\"static\",\"headerHeight\":356,\"viewport\":640,\"nowrap\":true,\"tall\":[\"有备\",\"学习\",\"准备\",\"应急查阅应急\",\"资源\",\"搜索\"]}"
+   "detail": "{\"position\":\"static\",\"headerHeight\":358,\"viewport\":640,\"nowrap\":true,\"tall\":[\"有备\",\"学习\",\"准备\",\"应急查阅应急\",\"资源\",\"搜索\"]}"
   },
   {
    "id": "A5a",
@@ -133,6 +133,12 @@
    "detail": "{\"coverHidden\":true,\"paused\":false,\"time\":0.7}"
   },
   {
+   "id": "M4",
+   "name": "验证页短片：20 秒、有字幕和文字稿",
+   "pass": true,
+   "detail": "{\"exists\":true,\"duration\":20,\"tracks\":1,\"poster\":\"assets/video/review-loop-poster.jpg\",\"transcript\":true}"
+  },
+  {
    "id": "A9",
    "name": "供应中断页：未核对的五项内容默认折叠，并写明核对之前不发布",
    "pass": true,
@@ -158,13 +164,13 @@
   },
   {
    "id": "A1 全站",
-   "name": "全部 15 个页面在 320 像素下不横向滚动",
+   "name": "全部 16 个页面在 320 像素下不横向滚动",
    "pass": true,
    "detail": "都没有溢出"
   },
   {
    "id": "1.4.4 全站",
-   "name": "全部 15 个页面在 320 像素、文字放大 200% 时不横向滚动",
+   "name": "全部 16 个页面在 320 像素、文字放大 200% 时不横向滚动",
    "pass": true,
    "detail": "都没有溢出"
   },
@@ -178,7 +184,7 @@
    "id": "2.4.11",
    "name": "宽屏（1280 像素）上导航固定在顶部，只有一行高",
    "pass": true,
-   "detail": "{\"position\":\"sticky\",\"height\":47,\"rows\":2}"
+   "detail": "{\"position\":\"sticky\",\"height\":55,\"rows\":2}"
   },
   {
    "id": "B1a",
@@ -238,7 +244,7 @@
    "id": "B5c",
    "name": "可以导出为文本并带走",
    "pass": true,
-   "detail": "家庭联络计划 / 导出时间：2026/12/13 06:36:21 /  / 成员一：（示例）小林"
+   "detail": "家庭联络计划 / 导出时间：2026/12/14 01:02:01 /  / 成员一：（示例）小林"
   },
   {
    "id": "B5d",
@@ -274,7 +280,7 @@
    "id": "C1",
    "name": "自动扫描（axe，WCAG 2.0/2.1/2.2 的 A 与 AA）：没有严重或关键级别的问题",
    "pass": true,
-   "detail": "共 21 次扫描，0 项违规，其中严重或关键 0 项"
+   "detail": "共 22 次扫描，0 项违规，其中严重或关键 0 项"
   },
   {
    "id": "A12",
@@ -293,6 +299,7 @@
   "light/channels.html": [],
   "light/resources.html": [],
   "light/search.html": [],
+  "light/validation.html": [],
   "light/learn.html": [],
   "light/prepare.html": [],
   "light/offline.html": [],

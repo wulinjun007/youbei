@@ -1,0 +1,36 @@
+{
+ "full_name": "windmill-labs/windmill",
+ "description": "Code-first platform for workflows, apps and AI agents, on the fastest self-hostable orchestrator (benchmarked against Airflow, Prefect and Temporal). Business teams build with AI, engineers control what ships. Open-source alternative to Lovable, Retool and n8n.",
+ "html_url": "https://github.com/windmill-labs/windmill",
+ "homepage": "https://windmill.dev",
+ "language": "Rust",
+ "stargazers_count": 19085,
+ "forks_count": 1197,
+ "open_issues_count": 852,
+ "created_at": "2022-05-05T02:21:17Z",
+ "pushed_at": "2026-12-13T10:17:43Z",
+ "archived": false,
+ "default_branch": "main",
+ "topics": [
+  "ai-agents",
+  "airflow-alternative",
+  "internal-tools",
+  "open-source",
+  "orchestration",
+  "postgresql",
+  "python",
+  "rust",
+  "self-hostable",
+  "self-hosted",
+  "typescript",
+  "vibe-coding",
+  "workflow-engine"
+ ],
+ "license": {
+  "key": "other",
+  "name": "Other",
+  "spdx_id": "NOASSERTION",
+  "url": null,
+  "node_id": "MDc6TGljZW5zZTA="
+ }
+}

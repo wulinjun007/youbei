@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="rlTitle rlDesc">
+  <title id="rlTitle">一页内容从证据到发布的闭环</title>
+  <desc id="rlDesc">证据核对、起草、双人审阅、任务测试、发布五步；审阅或测试不通过会退回起草；发布后靠复核和反馈回到证据。</desc>
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1b1813"/>
+    </marker>
+  </defs>
+  <rect width="640" height="400" fill="#f7f2e8"/>
+  <text x="28" y="42" font-family="Songti SC, Noto Serif CJK SC, serif" font-size="24" font-weight="700" fill="#1b1813">一页内容，从证据到发布</text>
+  <text x="28" y="64" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" fill="#5f584d">每一步都可能退回；退回不是失败，是防线。</text>
+
+  <g font-family="-apple-system, PingFang SC, sans-serif" font-size="14">
+    <g>
+      <rect x="28" y="96" width="104" height="72" fill="none" stroke="#1b1813" stroke-width="1.5"/>
+      <text x="44" y="126" font-weight="700" fill="#1b1813">1 证据</text>
+      <text x="44" y="148" font-size="11" fill="#5f584d">原文/版本/日期</text>
+    </g>
+    <path d="M132 132 H 152" stroke="#1b1813" stroke-width="1.5" marker-end="url(#ar2)"/>
+    <g>
+      <rect x="156" y="96" width="104" height="72" fill="none" stroke="#1b1813" stroke-width="1.5"/>
+      <text x="172" y="126" font-weight="700" fill="#1b1813">2 起草</text>
+      <text x="172" y="148" font-size="11" fill="#5f584d">十段 + 30 秒版</text>
+    </g>
+    <path d="M260 132 H 280" stroke="#1b1813" stroke-width="1.5" marker-end="url(#ar2)"/>
+    <g>
+      <rect x="284" y="96" width="104" height="72" fill="none" stroke="#1b1813" stroke-width="1.5"/>
+      <text x="300" y="126" font-weight="700" fill="#1b1813">3 双人审阅</text>
+      <text x="300" y="148" font-size="11" fill="#5f584d">分歧要记录</text>
+    </g>
+    <path d="M388 132 H 408" stroke="#1b1813" stroke-width="1.5" marker-end="url(#ar2)"/>
+    <g>
+      <rect x="412" y="96" width="104" height="72" fill="none" stroke="#1b1813" stroke-width="1.5"/>
+      <text x="428" y="126" font-weight="700" fill="#1b1813">4 任务测试</text>
+      <text x="428" y="148" font-size="11" fill="#5f584d">找得到/看得懂</text>
+    </g>
+    <path d="M516 132 H 536" stroke="#1b1813" stroke-width="1.5" marker-end="url(#ar2)"/>
+    <g>
+      <rect x="540" y="96" width="72" height="72" fill="#1b1813"/>
+      <text x="552" y="128" font-weight="700" fill="#f5f0e6">5 发布</text>
+      <text x="552" y="150" font-size="11" fill="#d8cfbe">带版本</text>
+    </g>
+
+    <path d="M336 168 V 210 H 208 V 172" fill="none" stroke="#a3331f" stroke-width="1.5" marker-end="url(#ar2)"/>
+    <text x="226" y="204" font-size="12" fill="#8a2f1d">审阅/测试不通过：退回起草，写明理由</text>
+
+    <path d="M576 168 V 244 H 80 V 172" fill="none" stroke="#1b1813" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#ar2)"/>
+    <text x="352" y="238" font-size="12" fill="#5f584d" text-anchor="middle">复核：法规变化、渠道失效、用户反馈</text>
+
+    <rect x="28" y="286" width="584" height="76" fill="#f6e2dc" stroke="#a4161a" stroke-width="1.5"/>
+    <text x="44" y="312" font-weight="700" fill="#7e2118">撤回不是删除</text>
+    <text x="44" y="334" font-size="12" fill="#5f584d">页面换成说明：为什么、从什么时候、现在去哪里；离线包下次联网更新；公开处理记录。</text>
+    <text x="44" y="352" font-size="12" fill="#5f584d">错误内容的目标时限：24 小时内暂停，72 小时内给出处理。</text>
+  </g>
+</svg>
